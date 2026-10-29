@@ -1,0 +1,9 @@
+.venv/
+.uv-cache/
+competition-kit/
+artifacts/
+submissions/
+*.zip
+__pycache__/
+*.pyc
+

@@ -1,0 +1,5 @@
+# Pinned to the working Windows setup used for Track 1.
+neuralbench==0.4.0
+benchopt==1.10.0
+exca==0.5.29
+
