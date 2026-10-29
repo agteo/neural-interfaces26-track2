@@ -36,25 +36,27 @@ The launcher intentionally differs from the generic CLI:
 
 Completed on 2026-10-29: `test/bal_acc_stream_mean = 0.29919`, selected
 checkpoint retained, 78.0 seconds reported training time. The score is below
-the 33.3% constant-class reference, so package this checkpoint once to verify
-the competition path, then diagnose it before launching seed replications.
+the 33.3% constant-class reference, but so is the organizer's 32.6% public
+EEGNet reference. The preliminary submission was accepted. Continue with the
+fixed seed series before diagnosing or changing this baseline.
 
 **Exit criterion:** the checkpoint exists and the complete baseline record is
 filled in. A seed-33 score alone is not a model-selection result.
 
 ## Phase 2 — baseline replication
 
-Create exact copies of the NB-001 launcher for seeds 34 and 35 only after a
-seed-33 candidate reaches at least the constant-class reference. Change only
-seed identifiers and output/ledger IDs. Report the three-seed mean and sample
-standard deviation of `test/bal_acc_stream_mean`.
+Completed: seed 34 (`0.28905`) and seed 35 (`0.35608`) used the same protocol
+as NB-001. The seed-33/34/35 mean is `0.31477` with sample SD `0.03613` for
+`test/bal_acc_stream_mean`. The variance makes single-run architecture claims
+unsafe, but the frozen EEGNet baseline is now sufficient for controlled
+comparison.
 
 ## Phase 3 — controlled research
 
-Run one predeclared change against the frozen baseline. Promote it only after
-the matched three-seed comparison is favourable. Start with CTNet or an
-explicitly documented within-session adaptation hypothesis; avoid a broad
-hyperparameter search against the public proxy.
+NB-004's CTNet seed-33 screen scored `0.34905` under the identical data,
+split, budget, and checkpoint policy. It is above the EEGNet series mean, so
+the next controlled experiments are matched CTNet seeds 34 and 35. Avoid a
+broad hyperparameter search against the public proxy.
 
 ## Competition path
 

@@ -17,24 +17,45 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 
 def command_output(command: list[str]) -> str | None:
-    """Return a short command result without making provenance collection fatal."""
+    """Return a short command result without making provenance
+    collection fatal.
+
+    Provenance collection must not prevent an otherwise valid training run.
+    """
     try:
-        return subprocess.check_output(command, cwd=PROJECT_ROOT, text=True).strip()
+        return subprocess.check_output(
+            command, cwd=PROJECT_ROOT, text=True
+        ).strip()
     except (OSError, subprocess.CalledProcessError):
         return None
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--debug", action="store_true", help="Use NeuralBench's small smoke-test run")
-    parser.add_argument("--retry", action="store_true", help="Retry a previously failed cache entry")
-    parser.add_argument("--force", action="store_true", help="Recompute an existing baseline cache entry")
+    parser.add_argument(
+        "--debug",
+        action="store_true",
+        help="Use NeuralBench's small smoke-test run",
+    )
+    parser.add_argument(
+        "--retry",
+        action="store_true",
+        help="Retry a previously failed cache entry",
+    )
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help="Recompute an existing baseline cache entry",
+    )
     args = parser.parse_args()
 
     install_windows_resource_shim()
 
     from neuralbench.config_manager import get_config
-    from neuralbench.experiment_config import apply_cluster, build_experiment_configs
+    from neuralbench.experiment_config import (
+        apply_cluster,
+        build_experiment_configs,
+    )
     from neuralbench.main import BenchmarkAggregator
     from neuralbench.plots._constants import DEFAULT_EVAL_MODE
 
@@ -48,7 +69,9 @@ def main() -> None:
     )
     configs = [config for config in configs if config.get("seed") == 33]
     if len(configs) != 1:
-        raise RuntimeError(f"Expected one seed-33 EEGNet config, got {len(configs)}")
+        raise RuntimeError(
+            f"Expected one seed-33 EEGNet config, got {len(configs)}"
+        )
 
     config = configs[0]
     config["seed"] = 33
@@ -79,7 +102,13 @@ def main() -> None:
                 "platform": platform.platform(),
                 "python": sys.version,
                 "project_commit": command_output(["git", "rev-parse", "HEAD"]),
-                "nvidia_smi": command_output(["nvidia-smi", "--query-gpu=name,driver_version", "--format=csv,noheader"]),
+                "nvidia_smi": command_output(
+                    [
+                        "nvidia-smi",
+                        "--query-gpu=name,driver_version",
+                        "--format=csv,noheader",
+                    ]
+                ),
             },
             indent=2,
         ),

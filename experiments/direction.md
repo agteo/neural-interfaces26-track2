@@ -30,17 +30,18 @@ prepared PROTEUS cache
 Use `NB-001` for this baseline. Do not tune preprocessing or architecture
 until its checkpoint and run record are preserved.
 
-NB-001 completed with `test/bal_acc_stream_mean = 0.29919`. Retain it for the
-first package/replay, but do not replicate it as a scientific baseline: it is
-below the 33.3% constant-class reference. First verify the package, then
-diagnose learning mechanics and compare against the official references.
+NB-001 completed with `test/bal_acc_stream_mean = 0.29919` and its preliminary
+submission was accepted. The organizer's reported public EEGNet mean is 32.6%,
+which is itself below the 33.3% constant-class reference. Therefore this
+single seed is not a diagnosis: complete the unchanged seeds 34 and 35 before
+altering the baseline.
 
 ## Direction 2 — measure variance before claiming improvement
 
-Repeat the unchanged baseline on seeds 34 and 35. Compare mean and spread of
-`test/bal_acc_stream_mean`; a single run is only a smoke-test-quality result.
-Keep windowing, filtering, split, training budget, and checkpoint-selection
-policy fixed during the series.
+The fixed EEGNet series is complete: seeds 33/34/35 yielded streamed balanced
+accuracies of `0.29919`, `0.28905`, and `0.35608`, respectively (mean
+`0.31477`, sample SD `0.03613`). Keep windowing, filtering, split, training
+budget, and checkpoint-selection policy fixed for architecture comparisons.
 
 ## Direction 3 — test one hypothesis at a time
 
@@ -48,7 +49,8 @@ After the seed series, start with low-cost, contract-safe comparisons:
 
 1. EEGNet data-normalisation or augmentation ablations applied inside the
    model, if their inference behaviour is fully reproducible.
-2. A stronger spatial-temporal model (CTNet is the first official reference).
+2. A stronger spatial-temporal model (CTNet is the next predeclared screen and
+   the first official reference).
 3. A pretrained representation such as REVE only after the end-to-end baseline
    is stable and its preprocessing/checkpoint provenance is recorded.
 4. Stateful within-session adaptation only with an explicit `reset_state()`
