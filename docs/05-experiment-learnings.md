@@ -13,8 +13,10 @@
   window normalization is a strong, simple baseline: NB-025 reached official
   cell-mean balanced accuracy `0.35090`.
 - A fixed filter-bank log-covariance representation made the first substantial
-  official-contract gain: NB-026 reached `0.41882` cell-mean balanced
-  accuracy, `+0.06792` above NB-025. Replication is required before promotion.
+  official-contract gain: NB-026 reached `0.41882` and the independent NB-027
+  seed reached `0.43074` cell-mean balanced accuracy. The third unchanged
+  seed, NB-028, reached `0.41574`. The three-seed mean is `0.42177` with
+  sample standard deviation `0.00792`, `+0.07087` above NB-025.
 
 ## What did not work
 
@@ -52,8 +54,14 @@
 
 ## Current decision
 
-NB-026 is the leading official-contract candidate, pending its exact seed-43
-replication. It remains static, global, and submission-safe: no state,
-metadata, or test-time fitting. If replication fails, retain NB-025 as the
-stable baseline and investigate self-supervised/pretrained representations
-rebuilt with causal inference rather than public-score ensemble tuning.
+The filter-bank log-covariance family is the leading official-contract
+submission candidate. It is static, global, and submission-safe: no state,
+metadata, or test-time fitting. Its three unchanged seeds are consistently
+well above the official baseline. Package a single, fully reproducible member
+first; consider a bounded ensemble only after checking the official submission
+rules and its fixed compute budget.
+
+The NB-027 single-model package was accepted by Codabench warm-up and reported
+approximately `0.43` cell-mean balanced accuracy, consistent with the local
+public validation. Treat that as an integration confirmation, not a signal for
+additional warm-up score tuning.

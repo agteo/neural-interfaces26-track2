@@ -27,3 +27,13 @@ benchopt run tracks/bci_decoding --config experiments/configs/training_nb027_see
 Promote the family only if the independent result remains meaningfully above
 NB-025 (`0.3508993403`). Then run one final seed before considering a
 submission or bounded ensemble.
+
+## Result
+
+NB-027 completed with `balanced_accuracy_cell_mean = 0.4307397880` across 8
+cells in `123.6081 s`. Session mean was `0.4298806162`, pooled balanced
+accuracy was `0.4288685802`, and accuracy was `0.4278145695`.
+
+This is `+0.0119178524` above NB-026 and `+0.0798404477` above the matched
+NB-025 window-normalization control. The family passes its replication gate;
+the next action is one final, unchanged seed before considering promotion.

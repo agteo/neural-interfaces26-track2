@@ -1,0 +1,8 @@
+# NB-029: predeclared supervised spatial-filter test against FilterBankLogCov.
+objective:
+  - BCI-decoding[training=True]
+dataset:
+  - BCI[study=dreyer2026proteus]
+solver:
+  - FilterBankCSP
+seed: 45
