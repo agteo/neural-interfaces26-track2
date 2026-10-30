@@ -81,6 +81,72 @@ three-member ensemble (NB-016), with weights fixed solely from checkpoint
 validation metadata. If it does not improve on NB-013, move to architecture
 diversity rather than further public-test ensemble tuning.
 
+NB-016 scored `0.36167`, below NB-013. The equal-weight three-member ensemble
+is therefore frozen as the CTNet candidate; do not add members or tune weights
+on this public split. The next research branch must add independent
+architecture/representation diversity, beginning with a separately documented
+REVE screen rather than another CTNet ensemble variant.
+
+NB-017's REVE seed-33 screen reached `0.36866`, narrowly exceeding NB-013's
+`0.36700`. This supports the architecture-diversity hypothesis but is a
+one-seed result with different required preprocessing. The next gate is fixed
+REVE replication at seeds 34 and 35; do not tune REVE or test CTNet+REVE
+fusion until that series is complete.
+
+The fixed REVE seed series completed at `0.37184 ± 0.01746`, above CTNet's
+`0.35479 ± 0.00577`. REVE is now the strongest single-model family, though its
+variance is higher. The next experiment is a direct three-REVE mean-logit
+ensemble, which is contract-safe because every member shares the same REVE
+preprocessing. Defer CTNet+REVE fusion: their preprocessing paths differ and
+must be reproduced independently inside a future submission/evaluation wrapper.
+
+The corrected NB-020 three-REVE ensemble scored `0.38551`. It improves on the
+family mean and the CTNet ensemble, so seed diversity is useful, but it falls
+short of NB-018's `0.39067`. Freeze uniform REVE logit averaging and retain
+NB-018 as the leading submission candidate. Any further REVE ensemble must
+derive its rule entirely from validation data (for example, validation-fixed
+weights or calibrated probabilities) before one final public evaluation.
+
+NB-022 is that final bounded ensemble check: validation-balanced-accuracy
+weights combined with probability, rather than raw-logit, averaging. This
+addresses different confidence scales without choosing parameters from the
+public-test score. If it does not beat NB-018, close this three-member REVE
+ensemble branch.
+
+NB-022 scored `0.3855048`, effectively tied with NB-020's `0.3855056` and
+below NB-018. The validation-derived weights were near-uniform, so the result
+does not support additional three-member weighting or calibration searches.
+That branch is closed; retain NB-018 as the REVE submission candidate.
+
+NB-023 confirms that CTNet and REVE can be safely aligned after their native
+preprocessing, and they have low prediction agreement (`0.41161`). However,
+the fixed equal-probability validation fusion (`0.55724`) is below standalone
+NB-018 REVE (`0.57326`). Treat the strong oracle bound as a future research
+lead, not a justification for public-split routing or weight tuning. Close the
+uncalibrated cross-family fusion path and retain NB-018.
+
+## Competition-contract correction
+
+The sealed task includes later sessions of represented participants as well as
+new participants, but `predict(X)` receives EEG only: no subject, session, run,
+or interface metadata. Participant-specific model dispatch is therefore not a
+valid submission strategy. The public data permits only a small chronological
+audit (P04 and P10 have sessions 1--3); use it to assess a *global* model's
+temporal robustness, not to choose participant heads. The next deployable
+branch is causal, label-free within-session adaptation, beginning with running
+input normalization. See `docs/03-competition-aligned-strategy.md`.
+
+Every competition-facing experiment must pass
+`docs/04-track2-compliance-checklist.md` before it is run or packaged. In
+particular, no whole-recording test scaling, hidden metadata, future-window
+look-ahead, cross-session state, or sealed-score tuning is permitted.
+
+The official-contract paired normalization experiment is complete. NB-025's
+stateless current-window normalization reached `0.35090`, exceeding NB-024's
+causal running-statistic version (`0.34018`) by `0.01071`. Keep stateless
+window normalization, close this running-state design, and shift to a
+different representation rather than tuning its EMA schedule.
+
 For each candidate, run a seed-33 screen, then a matched confirmation, then
 seeds 34 and 35 before promotion. Never select a model using the sealed split.
 
