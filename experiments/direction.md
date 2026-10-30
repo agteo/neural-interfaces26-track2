@@ -74,6 +74,13 @@ errors. Promote it only if its public streamed result clears the individual
 CTNet seed-series mean; otherwise keep the best single CTNet checkpoint as the
 submission candidate and move to a separately predeclared CTNet ablation.
 
+NB-013's three-member mean-logit ensemble reached `0.36700`; NB-015's equally
+weighted addition of seed 36 fell to `0.36170`. Close the unweighted
+add-a-seed branch. The next bounded CTNet test is a single validation-weighted
+three-member ensemble (NB-016), with weights fixed solely from checkpoint
+validation metadata. If it does not improve on NB-013, move to architecture
+diversity rather than further public-test ensemble tuning.
+
 For each candidate, run a seed-33 screen, then a matched confirmation, then
 seeds 34 and 35 before promotion. Never select a model using the sealed split.
 

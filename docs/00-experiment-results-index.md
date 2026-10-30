@@ -21,14 +21,6 @@ NeuralBench caches, checkpoints, and raw job logs remain outside Git.
 | NB-011 | PROTEUS / subject-disjoint public proxy | CTNet ensemble → EEGNet | ready | pending | stronger-teacher logit screen |
 | NB-012 | PROTEUS / subject-disjoint public proxy | CTNet ensemble → EEGNet | gated | pending | add feature supervision after NB-011 |
 
-## Current update — 2026-10-30
-
-NB-011 and NB-012 completed at `0.28369` and `0.28499`, respectively. Neither
-exceeded ordinary EEGNet seed 33 (`0.29919`), so the CTNet-to-EEGNet
-distillation branch is closed. NB-013 is the next ready experiment: a direct,
-inference-only three-checkpoint CTNet logit ensemble. The detailed learning
-record is [`01-distillation-retrospective.md`](01-distillation-retrospective.md).
-
 ## Interpretation guardrails
 
 - `Dreyer2026Proteus` is a public subject-disjoint development proxy, not the

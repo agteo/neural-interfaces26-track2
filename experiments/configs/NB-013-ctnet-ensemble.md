@@ -39,3 +39,10 @@ Promote only if the public result exceeds the individual CTNet seed-series
 mean (`0.35479`). A promotion warrants a dedicated Benchopt submission solver
 that packages all three checkpoints and performs the same mean-logit vote.
 Otherwise retain the best single CTNet (NB-005) as the submission candidate.
+
+## Result
+
+Completed on 2026-10-30 with `test/bal_acc_stream_mean = 0.3669995368`.
+This is `+0.01221` over the individual CTNet seed-series mean (`0.3547931015`)
+and is the current best public result. The ensemble used the recorded
+NB-004/005/006 checkpoint SHA-256 digests and mean-logit aggregation.
