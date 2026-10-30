@@ -49,12 +49,30 @@ After the seed series, start with low-cost, contract-safe comparisons:
 
 1. EEGNet data-normalisation or augmentation ablations applied inside the
    model, if their inference behaviour is fully reproducible.
-2. A stronger spatial-temporal model (CTNet is the next predeclared screen and
-   the first official reference).
-3. A pretrained representation such as REVE only after the end-to-end baseline
+2. A stronger spatial-temporal model (CTNet is the first official reference
+   and now the public baseline).
+3. Teacher–student distillation after CTNet's three-seed comparison: transfer
+   frozen CTNet logits to an EEGNet student using hard-label cross entropy plus
+   temperature-scaled KL loss. It targets generalization and compact inference,
+   not faster training; see `experiments/configs/NB-007-distillation.md`.
+4. A pretrained representation such as REVE only after the end-to-end baseline
    is stable and its preprocessing/checkpoint provenance is recorded.
-4. Stateful within-session adaptation only with an explicit `reset_state()`
+5. Stateful within-session adaptation only with an explicit `reset_state()`
    design and a proof that no state crosses session boundaries.
+
+CTNet has now completed its matched seed series at `0.35479 ± 0.00577`, above
+EEGNet's `0.31477 ± 0.03613`. It is the active public performance baseline.
+The full CTNet-to-EEGNet distillation branch is closed: NB-007 through NB-012
+all failed to exceed the ordinary EEGNet seed-33 result (`0.29919`), with the
+strongest ensemble-teacher attempt reaching only `0.28499`. Retain those runs
+as negative results; do not tune this formulation further.
+
+The next CTNet intervention is a no-training, direct logit ensemble of the
+three retained CTNet checkpoints. It preserves the preprocessing and streamed
+contract while testing whether independently seeded CTNets make complementary
+errors. Promote it only if its public streamed result clears the individual
+CTNet seed-series mean; otherwise keep the best single CTNet checkpoint as the
+submission candidate and move to a separately predeclared CTNet ablation.
 
 For each candidate, run a seed-33 screen, then a matched confirmation, then
 seeds 34 and 35 before promotion. Never select a model using the sealed split.

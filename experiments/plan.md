@@ -53,10 +53,26 @@ comparison.
 
 ## Phase 3 — controlled research
 
-NB-004's CTNet seed-33 screen scored `0.34905` under the identical data,
-split, budget, and checkpoint policy. It is above the EEGNet series mean, so
-the next controlled experiments are matched CTNet seeds 34 and 35. Avoid a
+Completed: CTNet scored `0.34905`, `0.36059`, and `0.35474` at seeds 33, 34,
+and 35, respectively. Its mean is `0.35479` with sample SD `0.00577`, compared
+with EEGNet's `0.31477 ± 0.03613`; CTNet is now the public baseline. Avoid a
 broad hyperparameter search against the public proxy.
+
+## Phase 4 — approved distillation branch
+
+The CTNet seed-series gate was met. The CTNet-to-EEGNet seed-33 distillation pilot
+using frozen teacher logits from training windows only. The student must use
+the unmodified streamed submission interface and cannot depend on the teacher
+at inference. This branch targets generalization and compact deployment, not
+faster training. Its complete protocol and leakage safeguards are in
+`experiments/configs/NB-007-distillation.md`.
+
+NB-007 scored `0.29878`, below matched EEGNet seed 33 (`0.29919`). The
+subsequent no-KD control and cached/ensemble/feature variants (NB-008--NB-012)
+did not reverse that result: the best ensemble-teacher score was `0.28499`.
+The distillation branch is closed. CTNet remains the public baseline; next,
+evaluate a direct three-checkpoint CTNet logit ensemble before considering a
+new CTNet-only ablation.
 
 ## Competition path
 
