@@ -1,0 +1,8 @@
+# NB-027: exact NB-026 replication with an independent global random seed.
+objective:
+  - BCI-decoding[training=True]
+dataset:
+  - BCI[study=dreyer2026proteus]
+solver:
+  - FilterBankLogCovSeed43
+seed: 43

@@ -12,6 +12,9 @@
 - Under the actual public Benchopt stream contract, stateless channel-wise
   window normalization is a strong, simple baseline: NB-025 reached official
   cell-mean balanced accuracy `0.35090`.
+- A fixed filter-bank log-covariance representation made the first substantial
+  official-contract gain: NB-026 reached `0.41882` cell-mean balanced
+  accuracy, `+0.06792` above NB-025. Replication is required before promotion.
 
 ## What did not work
 
@@ -49,8 +52,8 @@
 
 ## Current decision
 
-NB-025 is the current submission-contract baseline. NB-026 tests a genuinely
-different spectral-spatial representation without adding prohibited state or
-test-time fitting. If it fails, the next high-value branch is self-supervised
-or pretrained representation learning rebuilt with causal inference, rather
-than more public-score ensemble tuning.
+NB-026 is the leading official-contract candidate, pending its exact seed-43
+replication. It remains static, global, and submission-safe: no state,
+metadata, or test-time fitting. If replication fails, retain NB-025 as the
+stable baseline and investigate self-supervised/pretrained representations
+rebuilt with causal inference rather than public-score ensemble tuning.

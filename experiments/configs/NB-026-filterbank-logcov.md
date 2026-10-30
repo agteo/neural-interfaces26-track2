@@ -35,3 +35,14 @@ Promote only if the official `balanced_accuracy_cell_mean` exceeds NB-025's
 does not, retain NB-025 as the official-contract baseline and investigate
 self-supervised/pretrained representations rather than tuning filter bands on
 the public score.
+
+## Result
+
+NB-026 completed with `balanced_accuracy_cell_mean = 0.4188219356` across 8
+cells in `147.4123 s`. Session mean was `0.4179812207`, pooled balanced
+accuracy was `0.4172702559`, and accuracy was `0.4158940397`.
+
+This is `+0.0679225953` over NB-025, making the covariance representation the
+strongest official-contract result so far. It is a single global seed, so the
+next action is one exact seed-43 replication—not filter-band tuning and not an
+upload yet.
