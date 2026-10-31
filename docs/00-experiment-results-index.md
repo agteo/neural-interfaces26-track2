@@ -53,7 +53,7 @@ scores when choosing a package candidate.
 | NB-026–028 | full filter-bank log covariance | completed | mean `0.42177 ± 0.00792` | first validated static representation |
 | NB-029 | supervised filter-bank CSP | completed | `0.30880` | decisive negative result; close |
 | NB-030–032 | OAS filter-bank log covariance | completed | mean `0.43898 ± 0.01191` | leading static family; NB-032 packaged |
-| NB-033 | full + early/middle/late OAS views | ready | pending | one predeclared temporal representation test |
+| NB-033 | full + early/middle/late OAS views | completed | `0.38825` | below OAS by `0.05073`; close |
 
 NB-027's package was accepted by Codabench warm-up at approximately `0.43`
 cell-mean balanced accuracy. NB-032's OAS package has subsequently been

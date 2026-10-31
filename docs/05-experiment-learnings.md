@@ -27,6 +27,10 @@
   NB-031 confirmed it at `0.43462`, and NB-032 reached `0.45245`. The OAS
   three-seed mean is `0.43898 ± 0.01191`, `+0.01721` over the original family;
   promote it as the new leading submission candidate.
+- Fixed early/middle/late temporal covariance views failed: NB-033 reached
+  `0.38825`, `-0.05073` below the full-window OAS mean. The shorter segments
+  likely made covariance estimates noisier while expanding feature dimension;
+  keep full-window covariance and close this branch.
 
 ## What did not work
 

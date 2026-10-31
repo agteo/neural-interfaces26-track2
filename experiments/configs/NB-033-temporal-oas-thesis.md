@@ -43,3 +43,13 @@ benchopt run tracks/bci_decoding --config experiments/configs/training_nb033_tem
 Artifacts are written to `tracks/bci_decoding/outputs/TemporalOASLogCov`.
 `training_state.pt` supports resume; `weights.pt` is the only later inference
 artifact.
+
+## Result
+
+NB-033 completed with `balanced_accuracy_cell_mean = 0.3882476478` across 8
+cells in `142.5490 s`. Session mean was `0.3882101788`, pooled balanced
+accuracy was `0.3871534131`, and accuracy was `0.3854304636`.
+
+This is `-0.0507295915` below the predeclared OAS three-seed mean
+(`0.4389772394`). The temporal-view expansion does not pass its gate; do not
+run seed 50. Retain full-window OAS as the leading representation.

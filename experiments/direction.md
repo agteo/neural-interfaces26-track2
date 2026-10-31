@@ -172,10 +172,10 @@ estimator while retaining all spatial coordinates; it replicated at
 `0.43898 ± 0.01191` over NB-030--032. NB-032 is the strongest individual OAS
 seed (`0.45245`) and its self-contained package has been submitted.
 
-NB-033 is the one active representation test: concatenate the full-window OAS
-features with fixed early, middle, and late thirds of the same input window.
-It must beat the OAS family mean (`0.43898`) before an unchanged seed-50
-replication is justified. If it fails, retain OAS and pivot away from more
-minor covariance variants toward a separately predeclared higher-capacity
-representation, rather than tuning temporal boundaries on warm-up feedback.
+NB-033 tested full-window OAS features plus fixed early, middle, and late
+thirds. It reached only `0.38825`, `-0.05073` below the OAS mean, so close the
+temporal multi-view branch without a seed-50 replication. Retain full-window
+OAS and pivot away from shorter-window covariance variants toward a separately
+predeclared higher-capacity representation, rather than tuning temporal
+boundaries on warm-up feedback.
 
