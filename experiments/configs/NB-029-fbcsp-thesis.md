@@ -48,3 +48,14 @@ benchopt run tracks/bci_decoding --config experiments/configs/training_nb029_fbc
 The output folder will be `tracks/bci_decoding/outputs/FilterBankCSP`. Its
 `training_state.pt` permits safe resume after interruption; `weights.pt` is the
 only trained artifact needed for a later inference package.
+
+## Result
+
+NB-029 completed with `balanced_accuracy_cell_mean = 0.3088017357` across 8
+cells in `63.6838 s`. Session mean was `0.3085019518`, pooled balanced accuracy
+was `0.3087971182`, and accuracy was `0.3072847682`.
+
+This is `-0.1129671150` below the predeclared FilterBankLogCov reference
+(`0.4217688507`). The promotion criterion is not met; do not run the seed-46
+replication. Keep the simpler FilterBankLogCov representation as the candidate
+and treat supervised CSP projection as a closed negative branch.

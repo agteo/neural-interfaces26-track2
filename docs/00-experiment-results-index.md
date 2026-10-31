@@ -40,6 +40,27 @@ fixed-protocol seed-34/35 series before changing the baseline.
 The completed EEGNet seed series (33/34/35) has a mean streamed balanced
 accuracy of `0.31477` and sample SD of `0.03613`.
 
+## Official-contract Benchopt series
+
+The following Track 2 results use the public PROTEUS stream contract and its
+submission-facing cell-mean balanced accuracy. They supersede NeuralBench-only
+scores when choosing a package candidate.
+
+| ID | Model / representation | Status | Cell-mean balanced accuracy | Decision |
+|---|---|---|---:|---|
+| NB-024 | causal running-normalization EEGNet | completed | `0.34018` | below its stateless control; close |
+| NB-025 | stateless window-normalization EEGNet | completed | `0.35090` | official baseline |
+| NB-026–028 | full filter-bank log covariance | completed | mean `0.42177 ± 0.00792` | first validated static representation |
+| NB-029 | supervised filter-bank CSP | completed | `0.30880` | decisive negative result; close |
+| NB-030–032 | OAS filter-bank log covariance | completed | mean `0.43898 ± 0.01191` | leading static family; NB-032 packaged |
+| NB-033 | full + early/middle/late OAS views | ready | pending | one predeclared temporal representation test |
+
+NB-027's package was accepted by Codabench warm-up at approximately `0.43`
+cell-mean balanced accuracy. NB-032's OAS package has subsequently been
+submitted and reported approximately `0.45`, consistent with its local public
+result. These are integration confirmations on public warm-up data, not sealed
+generalization estimates.
+
 CTNet's completed seed series (33/34/35) has a mean streamed balanced accuracy
 of `0.35479` and sample SD of `0.00577`, a `0.04002` absolute mean improvement
 over EEGNet. CTNet is the new public baseline. NB-007's fixed `T=2.0`,

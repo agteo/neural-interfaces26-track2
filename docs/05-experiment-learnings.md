@@ -17,6 +17,16 @@
   seed reached `0.43074` cell-mean balanced accuracy. The third unchanged
   seed, NB-028, reached `0.41574`. The three-seed mean is `0.42177` with
   sample standard deviation `0.00792`, `+0.07087` above NB-025.
+- The supervised filter-bank CSP thesis did not transfer: NB-029 reached only
+  `0.30880` cell-mean balanced accuracy, `-0.11297` below the FilterBankLogCov
+  three-seed reference. Preserve full log-covariance features rather than
+  projecting them into this small supervised CSP basis.
+- Analytic per-window OAS covariance shrinkage is promising: NB-030 reached
+  `0.42985`, `+0.00809` above the original three-seed reference. It changes
+  only covariance estimation while retaining all log-covariance coordinates.
+  NB-031 confirmed it at `0.43462`, and NB-032 reached `0.45245`. The OAS
+  three-seed mean is `0.43898 ± 0.01191`, `+0.01721` over the original family;
+  promote it as the new leading submission candidate.
 
 ## What did not work
 
@@ -35,6 +45,9 @@
 - NB-024 running within-session normalization scored `0.34018`, below the
   matched stateless NB-025 control (`0.35090`). Keep current-window
   normalization but close that running-statistic design.
+- NB-029's one-vs-rest CSP projection removed too much useful information or
+  was too unstable for this multiclass cross-subject setting. Its loss is large
+  enough to close the branch without a second seed.
 
 ## Contract and engineering lessons
 
@@ -54,14 +67,18 @@
 
 ## Current decision
 
-The filter-bank log-covariance family is the leading official-contract
+The OAS filter-bank log-covariance family is the leading official-contract
 submission candidate. It is static, global, and submission-safe: no state,
-metadata, or test-time fitting. Its three unchanged seeds are consistently
-well above the official baseline. Package a single, fully reproducible member
-first; consider a bounded ensemble only after checking the official submission
-rules and its fixed compute budget.
+metadata, or test-time fitting. Its three unchanged seeds consistently improve
+on the original covariance estimator. Package NB-032, the strongest fully
+reproducible single model, before considering a bounded ensemble.
 
 The NB-027 single-model package was accepted by Codabench warm-up and reported
 approximately `0.43` cell-mean balanced accuracy, consistent with the local
 public validation. Treat that as an integration confirmation, not a signal for
 additional warm-up score tuning.
+
+The NB-032 OAS package was also submitted and reported approximately `0.45`,
+consistent with its local `0.45245` public result. The active research branch
+is one predeclared temporal multi-view OAS comparison (NB-033), not repeated
+warm-up tuning or another unprincipled ensemble sweep.

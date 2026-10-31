@@ -1,0 +1,8 @@
+# NB-033: fixed temporal multi-view OAS covariance representation.
+objective:
+  - BCI-decoding[training=True]
+dataset:
+  - BCI[study=dreyer2026proteus]
+solver:
+  - TemporalOASLogCov
+seed: 49

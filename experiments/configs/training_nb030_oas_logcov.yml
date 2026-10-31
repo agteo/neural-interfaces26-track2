@@ -1,0 +1,8 @@
+# NB-030: OAS-shrunk covariance estimate, otherwise exact FilterBankLogCov.
+objective:
+  - BCI-decoding[training=True]
+dataset:
+  - BCI[study=dreyer2026proteus]
+solver:
+  - FilterBankOASLogCov
+seed: 46

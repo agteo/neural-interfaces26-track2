@@ -1,0 +1,8 @@
+# NB-032: final exact NB-030 replication under a third independent seed.
+objective:
+  - BCI-decoding[training=True]
+dataset:
+  - BCI[study=dreyer2026proteus]
+solver:
+  - FilterBankOASLogCovSeed48
+seed: 48

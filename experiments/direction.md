@@ -157,3 +157,25 @@ versions, GPU/driver, elapsed time, metric, and exact code revision. Record
 the outcome in `experiments/ledger.csv` and add the corresponding
 `experiments/configs/NB-XXX.md` record before starting the next branch.
 
+## Current official-contract direction
+
+The research path has now moved from NeuralBench proxy architectures to the
+submission-facing Benchopt stream contract. The central finding is that a
+static, global spatial-covariance representation transfers much better than
+the earlier neural baselines under that contract.
+
+The original filter-bank log-covariance family (NB-026--028) reached
+`0.42177 ± 0.00792` cell-mean balanced accuracy. Supervised one-vs-rest CSP
+(NB-029) collapsed to `0.30880`, so do not pursue feature projection or a CSP
+parameter sweep. Analytic per-window OAS covariance shrinkage changed only the
+estimator while retaining all spatial coordinates; it replicated at
+`0.43898 ± 0.01191` over NB-030--032. NB-032 is the strongest individual OAS
+seed (`0.45245`) and its self-contained package has been submitted.
+
+NB-033 is the one active representation test: concatenate the full-window OAS
+features with fixed early, middle, and late thirds of the same input window.
+It must beat the OAS family mean (`0.43898`) before an unchanged seed-50
+replication is justified. If it fails, retain OAS and pivot away from more
+minor covariance variants toward a separately predeclared higher-capacity
+representation, rather than tuning temporal boundaries on warm-up feedback.
+
