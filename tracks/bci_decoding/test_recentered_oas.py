@@ -1,6 +1,7 @@
 """Checks for the NB-037 solver: causality, reset, and agreement with NB-036.
 
-Synthetic data only (no dataset, no training).  Run with
+Synthetic data only (no dataset, no training).  Run with either
+``python tracks/bci_decoding/test_recentered_oas.py`` (no pytest needed) or
 ``pytest tracks/bci_decoding/test_recentered_oas.py``.
 """
 
@@ -8,7 +9,6 @@ import copy
 import sys
 from pathlib import Path
 
-import pytest
 import torch
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -87,5 +87,21 @@ def test_state_not_in_weights():
 
 def test_unfit_model_refuses_to_predict():
     model = SessionRecenteredOASLogCov(N_CHANS, N_TIMES, N_CLASSES, 120.0, "cpu")
-    with pytest.raises(RuntimeError):
+    try:
         model.predict(windows(1))
+    except RuntimeError:
+        return
+    raise AssertionError("an unfit model must raise RuntimeError")
+
+
+if __name__ == "__main__":
+    failed = 0
+    for name, fn in sorted(globals().items()):
+        if name.startswith("test_") and callable(fn):
+            try:
+                fn()
+                print(f"PASS {name}")
+            except Exception as err:  # noqa: BLE001 - report every failure
+                failed += 1
+                print(f"FAIL {name}: {err!r}")
+    sys.exit(1 if failed else 0)

@@ -127,3 +127,17 @@ warm-up tuning or another unprincipled ensemble sweep.
   a local replay. Unset it before training and package into fresh folders.
 - NB-037 (`experiments/configs/NB-037-session-recentered-solver.md`) packages the
   NB-036 primary; not yet run.
+
+## NB-037 streamed solver (2026-11-01)
+
+- The NB-036 primary, implemented as a self-contained `Solver` with
+  `reset_state()`-cleared session state and a deterministic head, scored
+  official cell-mean `0.515352` (8 cells; session mean `0.514627`). That is
+  `+0.0629` over NB-032 (`0.4525`) and `+0.0764` over the OAS family mean
+  (`0.4390`), and it matches NB-036's public-test `0.5058` to within noise, so the
+  streamed path agrees with the CV path.
+- It is seed-free (no seed spread), trained on the 6 train-split subjects only,
+  and ran in about 15 s of Benchopt time.
+- New leading submission candidate. Not yet locally replayed as a package or
+  submitted to warm-up.
+- See `experiments/configs/NB-037-session-recentered-solver.md`.

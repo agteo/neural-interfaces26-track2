@@ -122,9 +122,12 @@ stale `COMPET_SUBMISSION_DIR` first):
 $env:TRACK2_DATA_DIR = "C:\Users\alext\Documents\BCI\data"
 $env:NEURALBENCH_EXTRACT_CPUS = "1"
 Remove-Item Env:COMPET_SUBMISSION_DIR -ErrorAction SilentlyContinue
-.venv\Scripts\python.exe -m pytest tracks\bci_decoding\test_recentered_oas.py -q
+.venv\Scripts\python.exe tracks\bci_decoding\test_recentered_oas.py
 benchopt run tracks/bci_decoding --config experiments/configs/training_nb037_session_recentered.yml
 ```
+
+Completed 2026-11-01: official cell-mean `0.5154` (NB-032: `0.4525`); acceptance
+criteria pass. Next: package from a fresh folder, local replay, then NB-038.
 
 ## Competition path
 

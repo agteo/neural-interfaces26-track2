@@ -1,6 +1,6 @@
 # NB-037 — NB-036 primary as a streamed Track 2 solver
 
-Status: **designed, not run.**
+Status: **completed** (run manually 2026-11-01). All acceptance criteria passed.
 
 ## Question
 
@@ -67,7 +67,7 @@ the val windows passed to `fit`; that is out of scope here.
 $env:TRACK2_DATA_DIR = "C:\Users\alext\Documents\BCI\data"
 $env:NEURALBENCH_EXTRACT_CPUS = "1"
 Remove-Item Env:COMPET_SUBMISSION_DIR -ErrorAction SilentlyContinue
-.venv\Scripts\python.exe -m pytest tracks\bci_decoding\test_recentered_oas.py -q
+.venv\Scripts\python.exe tracks\bci_decoding\test_recentered_oas.py
 benchopt run tracks/bci_decoding --config experiments/configs/training_nb037_session_recentered.yml
 ```
 
@@ -102,4 +102,79 @@ again.
 
 ## Result
 
-Pending.
+NB-037 completed through the official Benchopt stream (one window per
+`predict`, a deep-copied model reset per session), seed 37, 2026-11-01. Run
+artifacts: `tracks/bci_decoding/outputs/benchopt_run_2026-11-01_14h52m42.parquet`
+and `.../SessionRecenteredOASLogCov/` (`submission.py`, `weights.pt`, SHA-256
+`7153195B63A97853B3914FCE54E2D05F911EC67298EAD48533B8A51A8251572B`).
+
+| Metric | Value |
+|---|---:|
+| `balanced_accuracy_cell_mean` (8 cells) | **0.515352** |
+| session mean | 0.514627 |
+| pooled balanced accuracy | 0.514442 |
+| accuracy | 0.513907 |
+| Benchopt `time` | 14.63 s |
+
+| Reference | Cell-mean | NB-037 difference |
+|---|---:|---:|
+| NB-032 OAS seed 48 (packaged, best seed) | 0.452454 | +0.0629 |
+| OAS three-seed mean (NB-030--032) | 0.438977 | +0.0764 |
+| NB-025 stateless window-norm EEGNet | 0.350900 | +0.1645 |
+| NB-036 public-test value (fit on 8 subjects) | 0.5058 | +0.0096 |
+
+### Acceptance criteria
+
+1. Unit tests: all five passed (run by the user before the experiment).
+   **Pass.**
+2. Official cell-mean above NB-032's `0.4525` **and** within `0.05` of NB-036's
+   public-test `0.5058`: `0.5154` is `+0.063` above NB-032 and `+0.010` above
+   NB-036's value. **Pass.** The streamed one-window path reproduces the CV path;
+   there is no sign of a path mismatch.
+3. Completes in minutes: the whole run (extraction, fit and the stream) finished
+   in under about one minute of wall time. **Pass.** The per-window inference
+   time was not recorded separately.
+
+### Findings
+
+- The NB-036 gain carries through to the real stream: `0.5154` against the
+  `0.4525` of the best static OAS model, with the deterministic head and
+  only the 6 train-split subjects (NB-036's public-test number used 8).
+- It lands slightly above NB-036's `0.5058`, within the noise expected from 4
+  test sessions (2 subjects). Do not read the `+0.010` as a real improvement.
+- The model is seed-free: re-running gives the same weights, so there is no
+  seed spread to report (unlike NB-030--032's `0.012` SD).
+- `weights.pt` is 367 KB.
+
+### Caveats
+
+- The public test split has 2 subjects and 8 cells and carries the usual
+  selection risk: it was the single untouched check for NB-036, and NB-037 reads
+  it again. NB-036 and NB-037 were not tuned on it, but any further variant
+  must be judged by LOSO, not by this number.
+- This is cross-subject, class-balanced public data. The sealed set mixes later
+  sessions of known participants with new participants; the gain there is
+  unmeasured. Re-centering assumes roughly balanced classes within a session.
+- The platform warm-up score has not been obtained.
+
+## Decision
+
+**Package NB-037 as the new leading submission candidate** (replacing NB-032,
+`0.4525`). Packaging steps, in a *fresh* folder (see the staging-folder warning
+above): copy `submission.py` and `weights.pt` from
+`tracks/bci_decoding/outputs/SessionRecenteredOASLogCov/`, leave out any
+`training_state.pt`, replay it locally with `COMPET_SUBMISSION_DIR` pointing at
+that folder and `-s <folder>\submission.py` (the `docs/07` command), then ZIP the
+two root files and record the ZIP hash. Spend a warm-up submission only after the
+local replay reproduces `0.5154`. Then proceed to NB-038 (bounded refinements on
+LOSO only).
+
+## Packaging and local replay (2026-11-01)
+
+A fresh folder `submissions/NB-037-session-recentered/` holds an inference-only
+`submission.py` and the unchanged `weights.pt` (SHA-256 `7153195B...251572B`).
+Inference-only replay (`-d "BCI[study=dreyer2026proteus]"`, default
+`training=False`) gave `balanced_accuracy_cell_mean = 0.515352`, identical to
+the training run. ZIP: `submissions/NB-037-session-recentered.zip`, SHA-256
+`B289B34265231BC230B1FE600245A036B1064F12F767C79EE43F4D2B96A43475`, root entries
+`submission.py` and `weights.pt`. Details: `docs/08-nb037-session-recentered-submission-package.md`.

@@ -297,3 +297,30 @@ on LOSO) starts only after NB-037's stream result is in.
 Operational lesson: leave `COMPET_SUBMISSION_DIR` unset for training runs. A
 stale value made the NB-033 run overwrite the `NB-032-oas-logcov` staging folder
 (the uploaded ZIP is intact). Package from fresh folders.
+
+### Outcome of NB-037 (2026-11-01)
+
+The NB-036 primary survived implementation as a streamed solver: official
+cell-mean `0.5154` against NB-032's `0.4525` (`+0.063`), in line with NB-036's
+public-test `0.5058`. All pre-declared acceptance criteria pass
+(`experiments/configs/NB-037-session-recentered-solver.md`). It replaces NB-032
+as the leading submission candidate.
+
+Order of work now:
+
+1. **Package and replay NB-037** from a fresh folder (local replay must
+   reproduce `0.5154`), record the ZIP hash, then use one warm-up submission as an
+   integration check. Treat the warm-up score as confirmation, not tuning signal.
+2. **NB-038 -- bounded refinements, LOSO-judged only:** `n0` in a small
+   pre-declared set (including 0 and 10), dropping the 45--70 Hz band, and one C
+   re-tune under re-centering, with a pre-declared primary. Do not judge them on
+   the public test split again.
+3. Later, lower priority: prior balancing, subject-level bagging, the deployed
+   AdamW head under LOSO, and a train+val final fit.
+
+NB-037 is packaged (`docs/08-nb037-session-recentered-submission-package.md`):
+an inference-only `submission.py` replayed locally at `0.515352`, matching the
+training run. The ZIP awaits a warm-up submission as an integration check; NB-038
+(LOSO-judged refinements) is next. Also: `docs/07`'s replay command used
+`training.yml` (`training=True`), which retrains and overwrites the folder; the
+inference-only replay is documented in `docs/08`.

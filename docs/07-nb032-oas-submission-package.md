@@ -29,8 +29,11 @@ downloads, or writes occur.
 
 ## Final local replay command
 
-Run this yourself before upload; it replays the exact staging folder against
-the public Track 2 workflow without enabling training:
+Run this yourself before upload. **Correction (2026-11-01):** the command below
+uses `training.yml`, which selects `training=True`; it retrains and rewrites the
+staging folder rather than replaying it. For an inference-only replay use
+`benchopt run tracks/bci_decoding -d "BCI[study=dreyer2026proteus]" -s <folder>\submission.py`
+(see `docs/08`). Original text:
 
 ```powershell
 $env:TRACK2_DATA_DIR = "C:\Users\alext\Documents\BCI\data"

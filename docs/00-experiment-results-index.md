@@ -56,7 +56,7 @@ scores when choosing a package candidate.
 | NB-033 | full + early/middle/late OAS views | completed | `0.38825` | below OAS by `0.05073`; close |
 | NB-034–035 | convex heads, tangent space, PCA, band ablations (LOSO CV, 8 dev subjects) | completed | best LOSO `0.4991` (fold SD `0.126`) | no significant gain over log-Euclidean `0.4868`; no promotion; proceed to NB-036 |
 | NB-036 | causal session re-centering (affine-invariant whitening, LOSO CV) | completed | LOSO `0.5408` (+`0.0540` vs `0.4868`, SE `0.015`, 7/8 folds) | first significant gain; promote to packaging candidate |
-| NB-037 | NB-036 primary as a streamed Solver | designed | – | acceptance: official cell-mean > `0.4525` and within `0.05` of `0.5058` |
+| NB-037 | NB-036 primary as a streamed Solver (deterministic head) | completed, packaged | `0.51535` | +`0.0629` over NB-032; ZIP replayed locally at `0.515352`; warm-up pending |
 
 NB-027's package was accepted by Codabench warm-up at approximately `0.43`
 cell-mean balanced accuracy. NB-032's OAS package has subsequently been
