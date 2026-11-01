@@ -109,7 +109,19 @@ def main(
             "exists"
         ),
     )
+    parser.add_argument(
+        "--preflight",
+        action="store_true",
+        help="Resolve and print the exact experiment configuration, then exit.",
+    )
+    parser.add_argument(
+        "--collect",
+        action="store_true",
+        help="Read and record a completed cached result without launching work.",
+    )
     args = parser.parse_args()
+    if args.preflight and args.collect:
+        parser.error("choose either --preflight or --collect")
 
     install_windows_resource_shim()
 
@@ -129,13 +141,31 @@ def main(
         retry=args.retry,
         force=args.force,
     )
-    configs = [config for config in configs if config.get("seed") == seed]
-    if len(configs) != 1:
+    matching_configs = [config for config in configs if config.get("seed") == seed]
+    if len(matching_configs) == 1:
+        config = matching_configs[0]
+    elif len(matching_configs) == 0:
+        # NeuralBench publishes its default comparison grid for seeds 33--35.
+        # Additional replication seeds keep the identical model/task template
+        # and explicitly replace both random seeds below.
+        template_configs = [config for config in configs if config.get("seed") == 33]
+        if len(template_configs) != 1:
+            raise RuntimeError(
+                f"Could not find the seed-33 {model} template for seed {seed}"
+            )
+        config = template_configs[0]
+        configs = [config]
+    else:
         raise RuntimeError(
-            f"Expected one seed-{seed} {model} config, got {len(configs)}"
+            f"Expected at most one seed-{seed} {model} config, got "
+            f"{len(matching_configs)}"
         )
-
-    config = configs[0]
+    # ``build_experiment_configs`` returns NeuralBench's whole default seed
+    # grid. This launcher is intentionally one experiment per invocation;
+    # never leave unselected configs in the aggregator (especially important
+    # for models whose untouched configs retain Submitit/Windows-incompatible
+    # execution settings).
+    configs = [config]
     config["seed"] = seed
     config["data.seed"] = seed
     config["delete_checkpoints_on_exit"] = False
@@ -144,6 +174,32 @@ def main(
     # Inline execution keeps the Windows shim active and avoids long Exca
     # paths.
     apply_cluster(config, None)
+
+    if args.preflight:
+        print(
+            json.dumps(
+                {
+                    "status": "preflight-passed",
+                    "experiment_id": experiment_id,
+                    "seed": seed,
+                    "model": model,
+                    "task": config["task_name"],
+                    "public_split": {
+                        "split_by": config["data.study.split.split_by"],
+                        "valid_random_state": config[
+                            "data.study.split.valid_random_state"
+                        ],
+                        "test_random_state": config[
+                            "data.study.split.test_random_state"
+                        ],
+                    },
+                    "resume_enabled": not args.no_resume and not args.force,
+                },
+                indent=2,
+            ),
+            flush=True,
+        )
+        return
 
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     save_dir = Path(get_config()["SAVE_DIR"])
@@ -192,7 +248,21 @@ def main(
         device="eeg",
         eval_mode=DEFAULT_EVAL_MODE,
     )
-    aggregator.prepare()
+    if not args.collect:
+        aggregator.prepare()
+    # ``prepare`` submits or reuses Exca's cached job, but intentionally does
+    # not collect its result. Collect it here so every launcher prints and
+    # records the actual metric on both fresh runs and safe reruns.
+    results = aggregator.run(cached_only=True)
+    if len(results) != 1:
+        raise RuntimeError(
+            f"Expected one completed {experiment_id} result, got {len(results)}"
+        )
+    result = results[0]
+    (record_dir / "result.json").write_text(
+        json.dumps(result, indent=2, default=str), encoding="utf-8"
+    )
+    print(json.dumps(result, indent=2, default=str), flush=True)
 
 
 if __name__ == "__main__":

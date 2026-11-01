@@ -74,6 +74,58 @@ The distillation branch is closed. CTNet remains the public baseline; next,
 evaluate a direct three-checkpoint CTNet logit ensemble before considering a
 new CTNet-only ablation.
 
+## Phase 5 — leave-one-subject-out measurement and convex heads
+
+Development metric changes from the public stream score to leave-one-subject-out
+(LOSO) cell-mean balanced accuracy over the 8 train+val subjects; the public test
+split is a single untouched check per configuration (see
+`experiments/direction.md`, "Revised direction (2026-11-01)").
+
+Commands (resumable; the CSV is the checkpoint):
+
+```powershell
+$env:TRACK2_DATA_DIR = "C:\Users\alext\Documents\BCI\data"
+.venv\Scripts\python.exe scripts\cache_oas_covariances.py
+.venv\Scripts\python.exe scripts\run_nb034_convex_head_cv.py --bands all7
+.venv\Scripts\python.exe scripts\run_nb034_convex_head_cv.py --bands no_45_70,no_1_4 --heads lr:0.001 --pcas 0
+```
+
+Outputs live under `tracks/bci_decoding/outputs/NB-034/`. Record: ledger row
+NB-034 and `experiments/configs/NB-034-035-convex-head-cv.md`. Promote a change
+only if it wins LOSO on paired folds.
+
+Completed 2026-11-01 (26 configs); no promotion. Next: NB-036.
+
+## Phase 6 — causal session re-centering (NB-036)
+
+Design in `experiments/configs/NB-036-session-recentering.md`; same LOSO
+protocol and LR C=1e-3 head as Phase 5. Needs a cache that also stores each
+window's BIDS run (acquisition order). Commands (resumable):
+
+```powershell
+$env:TRACK2_DATA_DIR = "C:\Users\alext\Documents\BCI\data"
+$env:NEURALBENCH_EXTRACT_CPUS = "1"
+.venv\Scripts\python.exe scripts\cache_oas_covariances.py --out tracks\bci_decoding\outputs\NB-036\oas_cov_run.npz
+.venv\Scripts\python.exe scripts\run_nb036_session_recentering_cv.py
+```
+
+Completed 2026-11-01: primary `ai_causal_n30` LOSO `0.5408` vs `0.4868`
+(`+0.054`, 7/8 folds); all pre-declared rules pass. Next: NB-037 (package it).
+
+## Phase 7 — package the NB-036 primary (NB-037)
+
+Design and pre-declared acceptance in
+`experiments/configs/NB-037-session-recentered-solver.md`. Commands (clear any
+stale `COMPET_SUBMISSION_DIR` first):
+
+```powershell
+$env:TRACK2_DATA_DIR = "C:\Users\alext\Documents\BCI\data"
+$env:NEURALBENCH_EXTRACT_CPUS = "1"
+Remove-Item Env:COMPET_SUBMISSION_DIR -ErrorAction SilentlyContinue
+.venv\Scripts\python.exe -m pytest tracks\bci_decoding\test_recentered_oas.py -q
+benchopt run tracks/bci_decoding --config experiments/configs/training_nb037_session_recentered.yml
+```
+
 ## Competition path
 
 NeuralBench develops the model; Benchopt/Codabench validates the submission

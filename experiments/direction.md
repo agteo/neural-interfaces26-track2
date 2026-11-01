@@ -179,3 +179,121 @@ OAS and pivot away from shorter-window covariance variants toward a separately
 predeclared higher-capacity representation, rather than tuning temporal
 boundaries on warm-up feedback.
 
+
+## Revised direction (2026-11-01): fix the measurement, then the representation
+
+A review of NB-001--033 against the Riemannian-EEG literature (Kobler et al.,
+TSMNet, NeurIPS 2022; Chu et al. on label shift under Riemannian centering)
+changed the plan. This supersedes the "higher-capacity representation" pivot
+above. Reasons:
+
+- **Measurement is the bottleneck.** Public scoring is 8 cells (4 streams on
+  the 2-subject public test), and the OAS seed SD (`0.012`) is about the size of
+  every effect we have claimed (OAS gain `+0.017`). A linear head on a convex
+  problem should have no seed variance; ours does because it is 30 epochs of
+  AdamW with no convergence check or regularization search.
+- **The head is over-parameterized.** 7 bands x 861 features = 6,027 inputs for
+  1,900 labelled windows from 8 development subjects.
+- **Selection has used the public test/warm-up score.** From here on it does
+  not.
+
+### Development protocol (NB-034 onward)
+
+- Cache the per-window OAS band covariances once
+  (`scripts/cache_oas_covariances.py` -> `tracks/bci_decoding/outputs/NB-034/oas_cov.npz`;
+  1,521 train / 379 val / 755 test windows; subjects 0,1,2,5,6,9 / 4,7 / 3,8).
+- Select by **leave-one-subject-out CV over the 8 train+val subjects**, scored
+  with the official cell-mean balanced accuracy, and report fold SD
+  (`scripts/run_nb034_convex_head_cv.py`). Compare configurations on the same folds.
+- Touch the public test split (2 subjects) only as a single untouched check per
+  configuration, fitting on all 8 development subjects. No Codabench warm-up
+  submission for a candidate that has not won in CV by more than the paired
+  fold-to-fold noise.
+- Caveat: LOSO measures cross-subject generalization, not the sealed
+  later-session shift. The P04/P10 chronological audit remains the only
+  session-shift diagnostic and is not a selection set.
+
+### Ordered hypotheses
+
+1. **NB-034 -- deterministic convex head.** Replace seed-trained AdamW with
+   L2 logistic regression / shrinkage LDA, regularization chosen by LOSO.
+   Removes seed variance; makes later comparisons meaningful.
+2. **NB-035 -- dimension reduction and geometry.** Tangent space at the
+   training Riemannian mean vs. log-Euclidean; PCA before the head; drop the
+   45--70 Hz (likely EMG/line-noise) and 1--4 Hz bands. All judged by LOSO.
+3. **NB-036 -- label-free causal Riemannian re-centering within a session.**
+   Whiten each window by a running mean covariance of earlier windows of the
+   same session (reset per session), blended toward the training mean until
+   ~20 windows. Train with the same per-recording recentering. This is a
+   different mechanism from the failed NB-024 (raw-signal running norm).
+   Pre-check class balance per session first: centering assumes balanced
+   classes and misaligns under label shift. Must pass
+   `docs/04-track2-compliance-checklist.md`.
+4. **NB-037 -- running prior balancing** of the logits toward uniform predicted
+   class frequency (balanced-accuracy metric, cued balanced classes). Only if
+   NB-036's session-level audit shows balanced classes.
+5. **NB-038 -- subject-level bagging** of heads (resample participants) instead
+   of seed ensembles.
+6. **Deferred, lower odds:** TSMNet-style SPD network with domain-specific
+   batch norm; feature-level (not probability) fusion of REVE embeddings with
+   covariance features, which needs causal normalization inside `predict`.
+7. **Closed, do not reopen:** deep-model tuning, distillation, temporal-view
+   covariances, CSP, uniform/weighted seed ensembles.
+
+Each step is promoted only if it improves LOSO cell-mean balanced accuracy on
+paired folds; a package is built only from a CV-selected configuration.
+
+### Outcome of NB-034/035 (2026-11-01)
+
+The LOSO sweep (`experiments/configs/NB-034-035-convex-head-cv.md`) finished
+without a promotable result. Logistic-regression C, shrinkage LDA, tangent
+space versus log-Euclidean, and band ablations all land at 0.46--0.50 LOSO
+cell-mean with fold SD 0.10--0.13; the best (tangent LR C=1e-3, 0.4991) beats
+log-Euclidean (0.4868) by a paired +0.012 with SE 0.024. PCA to 64 components
+hurts tangent features. Dropping 45--70 Hz is free; dropping 1--4 Hz is not.
+Steps 1 and 2 above are therefore closed as head/geometry tuning, and the
+default is now log-Euclidean LR C=1e-3. One gap remains: the deployed AdamW
+head was never scored under the LOSO folds, so a convex head is not yet shown
+to beat it. Proceed to step 3 (NB-036 causal re-centering), evaluated on the
+same folds.
+
+### Outcome of NB-036 (2026-11-01)
+
+Causal within-session Riemannian re-centering is the first result that clears
+the LOSO noise: the pre-declared primary (`ai_causal_n30`) scored `0.5408`
+against `0.4868`, a paired `+0.054` (SE `0.015`) improving 7 of 8 folds, with a
+static-reference control at `+0.007` and a non-causal oracle at `0.5640`. It
+passes every pre-declared rule (`experiments/configs/NB-036-session-recentering.md`).
+Promote it to a packaging candidate. Revised order:
+
+1. **NB-037 -- packaging the NB-036 primary.** Implement a self-contained
+   `Solver` whose running state (sum of band log-covariances, window count) is
+   cleared by `reset_state()`; train the LR head on training sessions processed
+   by the same causal pipeline; pass `docs/04`; run the official Benchopt
+   stream locally (first real `B = 1` test). Compare with NB-032 (`0.4524`)
+   on the official cell-mean before any upload.
+2. **NB-038 -- bounded refinements on LOSO only:** `n0` in a small pre-declared
+   set (including `n0 = 10` and `0`), dropping the 45--70 Hz band, and re-tuning
+   C once under re-centering. Pre-declare a primary; do not mix with 1.
+3. **Prior balancing and subject-level bagging** (the former NB-037/038) move
+   down: they add value only if recentered features still leave a class bias or
+   a variance problem.
+4. **Still unresolved:** the deployed AdamW head under LOSO, and the sealed
+   later-session shift. Neither is measurable on the public data beyond the
+   P04/P10 audit; use `ai_causal` vs. `none` on those sessions as a sanity
+   check, not a selector.
+
+### NB-037 design (2026-11-01)
+
+NB-037 is now designed (`experiments/configs/NB-037-session-recentered-solver.md`):
+the NB-036 primary as a deterministic, self-contained `Solver` with
+`reset_state()`-cleared session state, trained on the public train split and
+checked through the official one-window stream. Its acceptance rule is
+pre-declared: official cell-mean above NB-032's `0.4525` and within `0.05` of
+NB-036's public-test `0.5058`; a larger shortfall means a path mismatch to
+debug, not a parameter to tune. NB-038 (bounded `n0`, 45--70 Hz, C refinements
+on LOSO) starts only after NB-037's stream result is in.
+
+Operational lesson: leave `COMPET_SUBMISSION_DIR` unset for training runs. A
+stale value made the NB-033 run overwrite the `NB-032-oas-logcov` staging folder
+(the uploaded ZIP is intact). Package from fresh folders.

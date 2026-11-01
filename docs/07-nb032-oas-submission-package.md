@@ -41,3 +41,13 @@ benchopt run tracks/bci_decoding --config tracks/bci_decoding/training.yml -s "$
 
 If it completes, upload the ZIP unchanged. Do not ZIP the enclosing folder or
 add `README.md` or `training_state.pt`.
+
+## Staging-folder status (2026-11-01)
+
+The uploaded `submissions/NB-032-oas-logcov.zip` (SHA-256 `DD90CF2D...`) is
+the correct NB-032 package, but the extracted staging folder
+`submissions/NB-032-oas-logcov/` has since been overwritten by the NB-033
+training run (temporal solver, non-self-contained `submission.py`, different
+`weights.pt`). Do not re-zip from it. To rebuild NB-032, copy `weights.pt` from
+`tracks/bci_decoding/outputs/FilterBankOASLogCovSeed48/` into a fresh folder
+with the original `submission.py` from the ZIP.

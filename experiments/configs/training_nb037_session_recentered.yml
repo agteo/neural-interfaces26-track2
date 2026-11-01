@@ -1,0 +1,8 @@
+# NB-037: NB-036 primary (ai_causal_n30) as a deterministic Track 2 solver.
+objective:
+  - BCI-decoding[training=True]
+dataset:
+  - BCI[study=dreyer2026proteus]
+solver:
+  - SessionRecenteredOASLogCov
+seed: 37

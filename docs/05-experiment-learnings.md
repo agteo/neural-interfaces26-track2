@@ -86,3 +86,44 @@ The NB-032 OAS package was also submitted and reported approximately `0.45`,
 consistent with its local `0.45245` public result. The active research branch
 is one predeclared temporal multi-view OAS comparison (NB-033), not repeated
 warm-up tuning or another unprincipled ensemble sweep.
+
+## NB-034/035 LOSO CV findings (2026-11-01)
+
+- LOSO CV over the 8 development subjects has fold SD of 0.10--0.13; the
+  seed SD (0.012) understated real uncertainty. Config differences below
+  ~0.03 are not resolvable with 8 folds.
+- Logistic-regression C over 3e-4..0.1 changes LOSO by <0.01: the head is not
+  under-regularized. Shrinkage LDA is no better. PCA to 64 components does not
+  help (tangent loses ~0.03). Tangent space vs. log-Euclidean is not
+  significant (paired +0.012, SE 0.024; best 0.4991 vs. 0.4868).
+- Dropping the 45--70 Hz band is neutral; dropping 1--4 Hz hurts tangent.
+- Public-test ranks of these configs disagree with LOSO (tangent LR: LOSO
+  falls with C while public test rises), so the 2-subject public test is not
+  a selector.
+- Not tested: the deployed AdamW head under the same LOSO folds.
+- See `experiments/configs/NB-034-035-convex-head-cv.md`. Head and geometry
+  tuning is saturated; the next lever is shift handling (NB-036).
+
+## NB-036 causal session re-centering (2026-11-01)
+
+- Re-centering each window on a running, label-free, same-session reference
+  (affine-invariant whitening, `n0 = 30` prior) raised LOSO cell-mean from
+  `0.4868` to `0.5408` (paired `+0.054`, SE `0.015`, 7/8 folds). A static
+  whitening reference gave only `+0.007`, so the gain comes from within-session
+  adaptation. The non-causal whole-session oracle reached `0.5640`.
+- Public test (never used for selection): `0.5058` vs. `0.4084` baseline.
+- This is the first improvement larger than the fold noise; head, geometry
+  and band changes (NB-034/035) were not. Shift handling, not model capacity, was
+  the bottleneck.
+- Caveat: sessions are class-balanced on the public data; centering assumes that.
+- See `experiments/configs/NB-036-session-recentering.md`.
+
+## Packaging hygiene (2026-11-01)
+
+- `submissions/NB-032-oas-logcov/` was overwritten by the NB-033 training run
+  (its `submission.py` is the temporal solver and imports a sibling module;
+  `weights.pt` hash differs from the documented one). The uploaded ZIP
+  (`DD90CF2D...`) is intact. Likely cause: `COMPET_SUBMISSION_DIR` still set from
+  a local replay. Unset it before training and package into fresh folders.
+- NB-037 (`experiments/configs/NB-037-session-recentered-solver.md`) packages the
+  NB-036 primary; not yet run.
