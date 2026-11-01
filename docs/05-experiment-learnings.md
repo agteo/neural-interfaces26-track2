@@ -141,3 +141,37 @@ warm-up tuning or another unprincipled ensemble sweep.
 - New leading submission candidate. Not yet locally replayed as a package or
   submitted to warm-up.
 - See `experiments/configs/NB-037-session-recentered-solver.md`.
+
+## NB-038 re-centering refinements (2026-11-01)
+
+- `n0`, the 45--70 Hz band and head C all land within about 1.5 SE of the NB-037
+  setting on LOSO. The pre-declared primary (`n0 = 10`, no 45--70 Hz) gained
+  `+0.005` on 5/8 folds, below the `+0.02` / 6-of-8 bar: NB-037 stays.
+- Smaller `n0` (`+0.010` to `+0.011`) is the only mildly consistent direction;
+  dropping 45--70 Hz is neutral to negative; C is flat.
+- Accuracy over the first 20 windows of a session is ~7 points lower than later
+  (`0.44--0.47` vs. `0.51--0.53`), so the early-session prior is the part of the
+  oracle gap worth attacking, not the knobs tested here.
+- See `experiments/configs/NB-038-recentering-refinements.md`.
+
+## NB-039a subject-count learning curve (2026-11-01)
+
+- LOSO cell-mean rises with the number of training subjects: `0.457` (2),
+  `0.494` (4), `0.534` (6), `0.541` (7). Each step up helped on the fold means,
+  but the last (6 -> 7) was only `+0.007` (SE `0.005`), so the curve is flattening.
+- Expect roughly `+0.01` to `+0.02` from fitting on 8 rather than 6 subjects
+  (extrapolation, not a measurement). Subjects 2, 4 and 9 stay at or below `0.45`
+  at every k.
+- See `experiments/configs/NB-039-more-training-subjects.md`.
+
+## NB-039b 8-subject model (2026-11-01)
+
+- The offline fit reproduces the solver's weights (max difference `6.9e-8`), so
+  retraining from cached covariances is trustworthy.
+- Fit on 8 rather than 6 subjects, the model scored `0.505758` on the official
+  stream versus NB-037's `0.515352` (`-0.0096`), against an LOSO-based
+  expectation of `+0.01` to `+0.02`. Four test sessions cannot resolve that
+  size of effect either way; NB-037 stays, and the all-10-subject fit was not
+  run.
+- Train accuracy is `1.0000` for both: the head separates the training windows,
+  so cross-subject LOSO, not training accuracy, is the quantity to watch.

@@ -129,6 +129,27 @@ benchopt run tracks/bci_decoding --config experiments/configs/training_nb037_ses
 Completed 2026-11-01: official cell-mean `0.5154` (NB-032: `0.4525`); acceptance
 criteria pass. Next: package from a fresh folder, local replay, then NB-038.
 
+## Phase 8 — bounded re-centering refinements (NB-038)
+
+Design and pre-declared adoption rule in
+`experiments/configs/NB-038-recentering-refinements.md`; LOSO only, no public
+test scoring. Commands (resumable):
+
+```powershell
+$env:TRACK2_DATA_DIR = "C:\Users\alext\Documents\BCI\data"
+.venv\Scripts\python.exe scripts\run_nb038_recentering_refinements_cv.py
+.venv\Scripts\python.exe scripts\run_nb038_recentering_refinements_cv.py --summary-only
+```
+
+Completed 2026-11-01: primary `+0.005` (5/8 folds), below the adoption bar; NB-037 unchanged.
+
+## Phase 9 — more training subjects (NB-039)
+
+Design, parity gate and pre-declared acceptance in
+`experiments/configs/NB-039-more-training-subjects.md`. NB-039a (LOSO learning
+curve) and NB-039b (offline fit with a parity check against NB-037's weights)
+run after or alongside NB-038; they use different output folders.
+
 ## Competition path
 
 NeuralBench develops the model; Benchopt/Codabench validates the submission

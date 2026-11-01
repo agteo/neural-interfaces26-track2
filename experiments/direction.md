@@ -324,3 +324,54 @@ training run. The ZIP awaits a warm-up submission as an integration check; NB-03
 (LOSO-judged refinements) is next. Also: `docs/07`'s replay command used
 `training.yml` (`training=True`), which retrains and overwrites the folder; the
 inference-only replay is documented in `docs/08`.
+
+NB-038 is designed (`experiments/configs/NB-038-recentering-refinements.md`): seven
+LOSO-only variants around the NB-037 model, with `b6_n10` (`n0 = 10`, no 45--70 Hz
+band) pre-declared as the primary and an adoption bar of a paired `+0.02` on at
+least 6 of 8 folds. The public test split is not scored.
+
+### NB-039 design (2026-11-01)
+
+NB-039 (`experiments/configs/NB-039-more-training-subjects.md`) tests the cheapest
+remaining lever: the deployed model uses 6 of the 10 public subjects. It first
+measures a LOSO learning curve over the number of training subjects (k = 2, 4, 6,
+7), then, only if the curve says more subjects help, fits offline on 8 subjects
+behind a parity gate against NB-037's weights and stream-checks it on the same
+four test sessions. A final 10-subject fit is an optional, unverifiable step left
+to the user. Next candidates after NB-039: running logit centering, a stretch
+step after re-centering, and online pseudo-label adaptation.
+
+### Outcome of NB-038 (2026-11-01)
+
+The pre-declared primary (`n0 = 10`, no 45--70 Hz band) scored LOSO `0.5459`
+against `0.5408` (paired `+0.005`, SE `0.008`, 5/8 folds), failing the `+0.02` /
+6-of-8 adoption bar. No diagnostic variant reached it either. NB-037 is
+unchanged and these knobs are closed. The one observation worth following up is
+that the first 20 windows of a session are ~7 points less accurate than the rest:
+the early-session prior, not `n0`, is where the remaining headroom to the
+whole-session oracle (`0.564`) lies. NB-039 (more training subjects) is next;
+after it, a label-free logit/prior correction and a stretch step.
+
+### Outcome of NB-039a (2026-11-01)
+
+LOSO against the number of training subjects: `0.457` (k = 2), `0.494` (4),
+`0.534` (6), `0.541` (7). More subjects help (about `+0.02` per subject up to 6),
+with the last step down to `+0.007`. The pre-declared reading is met, so proceed
+to NB-039b: parity-gated offline fit on the 8 train+val subjects, then a
+like-for-like stream check against NB-037's `0.5154`. Expected gain is
+`+0.01` to `+0.02`, far short of a 10% boost on its own. The 10-subject final fit
+(NB-039c) is only worth its unverifiability if NB-039b behaves.
+
+### Outcome of NB-039 (2026-11-01)
+
+The offline-fit path is verified (parity to `6.9e-8`). The 8-subject model scored
+`0.5058` on the official stream against NB-037's `0.5154`: it passes the
+pre-declared `>= 0.505` bar by `0.0008` but is no improvement, and the learning
+curve says subject count is flattening. NB-037 remains the candidate of record;
+NB-039c (a 10-subject final fit) is not pursued. The public test split has now
+been read three times and must not select further changes.
+
+Remaining levers, all structural and LOSO-judged: a label-free running logit or
+prior correction, a stretch step after re-centering, a better early-session
+prior (the first 20 windows are ~7 points less accurate), and online
+pseudo-label adaptation of the head. None is likely to deliver a 10% jump alone.
