@@ -476,3 +476,14 @@ lead: inverse-subject weighting in the existing causal LR head scored `0.5513`
 versus `0.5408` (`+0.0105`, 5/8 folds). Session balancing was neutral and RBF
 PCA collapsed. The next guard is P10 session-1-to-later-session transfer under
 subject-balanced fitting; no submission score will select it.
+
+### Outcome of NB-053 (2026-11-05)
+
+The raw-temporal CNN was weak on its own (`0.4106` LOSO), but its errors were
+not entirely redundant with causal covariance: a pre-fixed 25% temporal
+probability blend reached `0.5483` from `0.5408` (`+0.0075`, 5/8 folds). The
+paired SE (`0.0110`) and effect both miss the `+0.015` promotion bar, while
+larger temporal weights regressed. Close this compact CNN formulation and do
+not spend the P10 guard on it. If returning to time-domain modeling, use a
+substantially stronger pre-trained or multi-scale representation, not blend
+tuning around this result.
