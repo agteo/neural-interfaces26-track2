@@ -443,3 +443,12 @@ The next operation is NB-045, an all-public final-fit integration check: fit
 the frozen NB-037 pipeline on every permissible public labelled window, package
 it, and verify load/reset/deep-copy/one-window replay only. Its stream score
 must not choose a configuration; NB-037 remains the verified fallback package.
+
+### NB-045 package status (2026-11-05)
+
+The all-public weights and fresh inference-only archive were built and its root
+structure verified. A local replay is blocked before model loading because this
+checkout lacks `benchmark_utils.metrics`. There is no valid held-out score for
+this fit. Use 0.51 as a central planning expectation (broad 0.47–0.55 range),
+inferred from NB-037, NB-039, and the P10 diagnostic; it is not a selection
+result. Package details are recorded in `docs/09-nb045-all-public-final-fit-package.md`.

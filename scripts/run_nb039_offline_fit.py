@@ -19,6 +19,7 @@ Requires the NB-036 cache (with ``{split}_run``).  Deterministic; no seed.
 import argparse
 import importlib.util
 import sys
+import types
 from pathlib import Path
 
 import numpy as np
@@ -27,7 +28,7 @@ import torch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from run_nb034_convex_head_cv import DEV  # noqa: E402
+DEV = "cuda" if torch.cuda.is_available() else "cpu"
 
 CACHE = ROOT / "tracks/bci_decoding/outputs/NB-036/oas_cov_run.npz"
 SOLVER = ROOT / "tracks/bci_decoding/solvers/session_recentered_oas_logcov.py"
@@ -36,6 +37,15 @@ SPLITS = {"train": ("train",), "dev": ("train", "val"), "all": ("train", "val", 
 
 
 def load_solver_module():
+    # Offline fitting uses only the model class.  Some lightweight local
+    # checkouts omit the Benchopt helper package, whose CompetSolver base is
+    # irrelevant here; provide that base solely for importing the module.
+    if "benchmark_utils.base_solver" not in sys.modules:
+        package = sys.modules.setdefault("benchmark_utils", types.ModuleType("benchmark_utils"))
+        base_solver = types.ModuleType("benchmark_utils.base_solver")
+        base_solver.CompetSolver = object
+        sys.modules["benchmark_utils.base_solver"] = base_solver
+        package.base_solver = base_solver
     spec = importlib.util.spec_from_file_location("nb037_solver", SOLVER)
     assert spec is not None and spec.loader is not None
     module = importlib.util.module_from_spec(spec)
