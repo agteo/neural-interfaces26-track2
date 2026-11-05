@@ -516,3 +516,13 @@ NB-057's first fold is encouraging but preliminary: its 35% temporal ensemble
 blend scored `0.5746` versus `0.5319` for the corresponding single temporal
 draw on held-out subject 0. The remaining seven folds determine whether this
 is variance reduction or a reproducible improvement.
+
+### Outcome of NB-057 (2026-11-06)
+
+The fixed three-seed ensemble reached `0.5834` LOSO, a `+0.0108` gain over
+the single NB-054 blend and `+0.0426` over covariance-only. It improved 5/8
+folds, but misses the predeclared `+0.015` incremental gate (SE `0.0081`), so
+it is not promoted and does not receive a second P10 guard. Retain NB-054 as
+the lighter active candidate. The next high-upside research branch is a
+reset-safe label-free within-session temporal adaptation mechanism, rather
+than additional seed or blend searches.
