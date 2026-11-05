@@ -487,3 +487,15 @@ larger temporal weights regressed. Close this compact CNN formulation and do
 not spend the P10 guard on it. If returning to time-domain modeling, use a
 substantially stronger pre-trained or multi-scale representation, not blend
 tuning around this result.
+
+### Outcomes of NB-054--055 (2026-11-06)
+
+A larger multi-scale temporal encoder changes the result materially. Parallel
+15-, 51-, and 101-sample temporal filters followed by a learned spatial mixer
+are weak alone (`0.4636` LOSO), but are complementary to causal covariance.
+The pre-declared 35% temporal blend reached `0.5726` versus `0.5408`
+(`+0.0318`, SE `0.0106`, 7/8 folds). It also passes the P10 chronology guard:
+session 2 rises from `0.6211` to `0.6310`, and session 3 from `0.6071` to
+`0.7125`. This is the active candidate. Next work is implementation parity in
+an all-public, streamed final-fit package; do not change the blend weight or
+use the public competition score to tune it.
