@@ -182,6 +182,12 @@ NB-044 compares a global session-1 fit with and without P10 session 1, plus a
 P10-only attribution control, while holding P10 sessions 2/3 out. It is an
 offline diagnostic only; see `experiments/configs/NB-044-known-participant-training-composition.md`.
 
+## Phase 14 — all-public final-fit integration check (NB-045)
+
+Fit the frozen NB-037 pipeline on all permissible public labelled data, package
+it in a fresh folder, and verify inference-only replay plus reset/deep-copy
+behaviour. This is not a model-selection run; NB-037 remains the fallback.
+
 ## Competition path
 
 NeuralBench develops the model; Benchopt/Codabench validates the submission

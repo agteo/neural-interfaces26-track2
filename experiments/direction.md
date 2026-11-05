@@ -430,3 +430,16 @@ the current-feature clipping branch. NB-043 is more consequential: causal
 recentering scored 0.6211 and 0.6071 on later P10 sessions versus static 0.5309
 and 0.3989. This one-participant diagnostic motivates NB-044, which isolates
 the contribution of P10 session 1 to a global training composition.
+
+### Outcome of NB-044 (2026-11-05)
+
+NB-044 passes its diagnostic rule: adding P10 session 1 to a global fit gains
+`+0.1851` and `+0.1778` on P10 sessions 2/3 and slightly exceeds P10-only
+training. This supports retaining all permissible earlier participant data in a
+future final global fit. It remains one-participant evidence and does not permit
+identity-dependent inference.
+
+The next operation is NB-045, an all-public final-fit integration check: fit
+the frozen NB-037 pipeline on every permissible public labelled window, package
+it, and verify load/reset/deep-copy/one-window replay only. Its stream score
+must not choose a configuration; NB-037 remains the verified fallback package.
