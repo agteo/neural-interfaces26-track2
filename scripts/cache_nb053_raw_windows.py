@@ -1,5 +1,6 @@
 """Cache development raw EEG windows and metadata for temporal fusion screens."""
 import importlib.util
+import argparse
 import sys
 from pathlib import Path
 import numpy as np
@@ -14,12 +15,18 @@ def load(path, name):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--include-test", action="store_true",
+                        help="cache labelled public test windows for an all-public final fit")
+    parser.add_argument("--out", default=None)
+    args = parser.parse_args()
     data_mod = load(ROOT / "tracks/bci_decoding/datasets/bci_studies.py", "bci")
     dataset = data_mod.Dataset.get_instance(study="dreyer2026proteus", batch_size=64, num_workers=0, subset="full")
     dataset.get_seed = lambda: 33
     loaders, _ = dataset._load(device="cpu")
     out = {}
-    for split in ("train", "val"):
+    splits = ("train", "val", "test") if args.include_test else ("train", "val")
+    for split in splits:
         xs=[]; ys=[]; subj=[]; rec=[]; stream=[]; context=[]; onset=[]
         # Training batches are shuffled; retain a BIDS run lookup so raw
         # windows can be joined exactly to the causal covariance cache.
@@ -41,7 +48,10 @@ def main():
         out[f"{split}_onset"] = starts
         out[f"{split}_run"] = np.array([run_of[(int(r), round(float(o), 4))] for r, o in zip(record, starts)])
         print(split, out[f"{split}_x"].shape, flush=True)
-    path=ROOT/"tracks/bci_decoding/outputs/NB-053/raw_dev.npz"; path.parent.mkdir(parents=True,exist_ok=True); np.savez_compressed(path,**out); print("saved",path)
+    path = Path(args.out or ROOT / "tracks/bci_decoding/outputs/NB-053/raw_dev.npz")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(path, **out)
+    print("saved", path)
 
 
 if __name__ == "__main__": main()

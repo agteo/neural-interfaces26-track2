@@ -499,3 +499,20 @@ session 2 rises from `0.6211` to `0.6310`, and session 3 from `0.6071` to
 `0.7125`. This is the active candidate. Next work is implementation parity in
 an all-public, streamed final-fit package; do not change the blend weight or
 use the public competition score to tune it.
+
+### Path to the 0.80 target (2026-11-06)
+
+The 0.80 target requires structural gains beyond small classifier changes.
+NB-054 is the active validated candidate at `0.5726` LOSO and passes P10
+later-session transfer, but its temporal encoder remains weak on its own.
+Work therefore proceeds in this order: (1) a fixed three-seed temporal
+ensemble to measure training variance (NB-057); (2) if that is insufficient,
+a stronger multi-scale or pretrained temporal representation; and (3)
+label-free, reset-safe within-session representation adaptation. Every branch
+must first pass eight-subject LOSO and then the P10 chronological guard. The
+competition score is an integration result only and may not choose variants.
+
+NB-057's first fold is encouraging but preliminary: its 35% temporal ensemble
+blend scored `0.5746` versus `0.5319` for the corresponding single temporal
+draw on held-out subject 0. The remaining seven folds determine whether this
+is variance reduction or a reproducible improvement.
