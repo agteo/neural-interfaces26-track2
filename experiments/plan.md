@@ -188,6 +188,21 @@ Fit the frozen NB-037 pipeline on all permissible public labelled data, package
 it in a fresh folder, and verify inference-only replay plus reset/deep-copy
 behaviour. This is not a model-selection run; NB-037 remains the fallback.
 
+## Phase 15 — projected-SPD causal representation screen (NB-046)
+
+NB-046 is the first higher-capacity branch after NB-045: a compact learned
+spatial projection trained with subject-balanced loss and causal SPD
+normalization, judged by the original LOSO protocol. It must clear the fixed
+promotion gate before the P10 chronology guard or any package work. See
+`experiments/configs/NB-046-projected-spd-causal-screen.md`.
+
+## Phase 16 — causal Riemannian prototype screen (NB-047)
+
+NB-047 retains the full covariance matrices but replaces the high-dimensional
+linear feature vector with bandwise distances to source class prototypes after
+causal re-centering. It is a deterministic, low-parameter geometry test; see
+`experiments/configs/NB-047-causal-riemannian-mdm.md`.
+
 ## Competition path
 
 NeuralBench develops the model; Benchopt/Codabench validates the submission

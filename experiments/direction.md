@@ -452,3 +452,20 @@ checkout lacks `benchmark_utils.metrics`. There is no valid held-out score for
 this fit. Use 0.51 as a central planning expectation (broad 0.47–0.55 range),
 inferred from NB-037, NB-039, and the P10 diagnostic; it is not a selection
 result. Package details are recorded in `docs/09-nb045-all-public-final-fit-package.md`.
+
+## Next research branch: learned projected SPD representation
+
+NB-046 is a fixed-capacity screen for a compact learned spatial projection plus
+the already proven causal SPD re-centering. It replaces closed feature-clipping
+and head-tuning branches with a representation hypothesis that can address both
+subject and session variation. LOSO remains the selection metric; P10 later
+sessions are a guard only after the model passes LOSO.
+
+### Outcomes of NB-046--049 (2026-11-05)
+
+The projected-SPD (`0.4938`) and Riemannian-prototype (`0.4657`) branches both
+failed decisively and are closed. A low-resource head screen found one modest
+lead: inverse-subject weighting in the existing causal LR head scored `0.5513`
+versus `0.5408` (`+0.0105`, 5/8 folds). Session balancing was neutral and RBF
+PCA collapsed. The next guard is P10 session-1-to-later-session transfer under
+subject-balanced fitting; no submission score will select it.
