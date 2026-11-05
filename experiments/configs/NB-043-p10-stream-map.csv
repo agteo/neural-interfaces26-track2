@@ -1,0 +1,4 @@
+subject,stream,bids_subject,bids_session,n_command_windows,validation
+9,11,P10,1,192,matched unique BIDS command-event count
+9,12,P10,2,186,matched unique BIDS command-event count
+9,13,P10,3,199,matched unique BIDS command-event count

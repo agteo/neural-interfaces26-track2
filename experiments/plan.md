@@ -150,6 +150,38 @@ Design, parity gate and pre-declared acceptance in
 curve) and NB-039b (offline fit with a parity check against NB-037's weights)
 run after or alongside NB-038; they use different output folders.
 
+## Phase 10 — robust causal reference update (NB-040)
+
+NB-040 tests whether a source-calibrated Huber cap on large covariance
+innovations makes causal re-centering less vulnerable to artifact windows or
+abrupt non-task shifts. The base model, cache, LOSO folds, metric, and head are
+fixed to NB-036/037. The public test stream is not read during model selection.
+See `experiments/configs/NB-040-robust-session-reference.md` for the frozen
+primary and adoption rule.
+
+## Phase 11 — OOF failure-mode audit (NB-041)
+
+NB-041 is a diagnostic-only analysis of NB-040's already saved `base` OOF
+predictions. It does not fit a classifier, access the public-test split, or
+select a submission. It reports per-class recall, pre-declared session-position
+bins, causal-reference motion, and source-calibrated covariance-outlier strata.
+See `experiments/configs/NB-041-oof-failure-mode-audit.md`.
+
+## Phase 12 — tangent-feature artifact guard and P10 diagnostic (NB-042/043)
+
+NB-042 clips only excessive *current-window* tangent-space covariance features,
+using source-derived q99 band scales. It keeps the NB-037 reference update
+unchanged. NB-043 is a non-selection chronological diagnostic: train on the
+available session-1 development streams and report P10 sessions 2 and 3 after
+validating the stream-to-BIDS-session map. Neither script reads the public test
+split.
+
+## Phase 13 — known-participant composition diagnostic (NB-044)
+
+NB-044 compares a global session-1 fit with and without P10 session 1, plus a
+P10-only attribution control, while holding P10 sessions 2/3 out. It is an
+offline diagnostic only; see `experiments/configs/NB-044-known-participant-training-composition.md`.
+
 ## Competition path
 
 NeuralBench develops the model; Benchopt/Codabench validates the submission

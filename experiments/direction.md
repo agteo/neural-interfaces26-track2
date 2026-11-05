@@ -375,3 +375,58 @@ Remaining levers, all structural and LOSO-judged: a label-free running logit or
 prior correction, a stretch step after re-centering, a better early-session
 prior (the first 20 windows are ~7 points less accurate), and online
 pseudo-label adaptation of the head. None is likely to deliver a 10% jump alone.
+
+## Revised direction (2026-11-05): protect the reference update
+
+NB-036/037 demonstrated that causal Riemannian re-centering is the strongest
+mechanism tested: it improved LOSO cell-mean balanced accuracy by `+0.0540`
+over the static log-covariance baseline and survived the streamed solver.
+NB-038 found that `n0`, band removal, and LR regularization changes are inside
+fold noise. The next branch therefore tests a structural failure mode of the
+reference update, rather than reopening those knobs.
+
+NB-037 remains the candidate of record. NB-039's eight-subject model is a
+verified alternate package, but is not promoted: its public-stream A/B was
+lower and the expected LOSO gain was small. From NB-040 onward, the public
+test stream is an integration-only replay after a LOSO-selected configuration
+is frozen; it cannot select a variant or change an adoption decision.
+
+1. **NB-040 -- robust causal reference update.** Keep OAS features,
+   affine-invariant whitening, `n0=30`, seven bands, and LR `C=1e-3` fixed.
+   Test a source-calibrated Huber cap on unusually large log-covariance
+   innovations, which may prevent artifacts or abrupt non-task shifts from
+   poisoning later predictions. Select only by the paired eight-subject LOSO
+   protocol and record cap rates and early/late accuracy. The design is in
+   `experiments/configs/NB-040-robust-session-reference.md`.
+2. **Only if NB-040 is promoted:** package the frozen primary, check reset and
+   copy behaviour, and run one official-stream integration replay. That replay
+   checks implementation only.
+3. **If NB-040 fails:** run a diagnostic-only audit of base out-of-fold
+   predictions: per-class recall, position-in-session cell scores, reference
+   movement, covariance outliers, and P04/P10 chronological transfer. Use it
+   to choose between a forgetting update for genuine late drift and a compact
+   learned SPD representation.
+4. **Defer:** uniform-prior/logit balancing and unrestricted pseudo-label
+   adaptation. Balanced accuracy and session-level class balance do not imply
+   balanced prefixes, so these methods can feed label shift into adaptation.
+
+### Outcome of NB-040 (2026-11-05)
+
+The base reproduced NB-036 (`0.54080`). The pre-declared `huber_q99` primary
+scored `0.54190` (paired `+0.00110`, SE `0.00092`, improving 2/8 folds), so it
+fails the required `+0.015` and 6/8-fold gates. The diagnostic `huber_q95`
+scored `0.54409` (`+0.00328`, 5/8), also too small and non-promotable. Close
+the robust-cap formulation and retain NB-037. No public-test score was read.
+
+The next work is NB-041, a diagnostic-only audit of the saved base OOF
+predictions and reference movement. It cannot promote a model; it is intended
+to distinguish early-session, class-specific, and covariance-outlier failure
+modes before selecting another structural hypothesis.
+
+### Outcomes of NB-041--043 (2026-11-05)
+
+NB-042 did not improve LOSO (`0.54039` versus `0.54080`, 3/8 folds), so close
+the current-feature clipping branch. NB-043 is more consequential: causal
+recentering scored 0.6211 and 0.6071 on later P10 sessions versus static 0.5309
+and 0.3989. This one-participant diagnostic motivates NB-044, which isolates
+the contribution of P10 session 1 to a global training composition.
