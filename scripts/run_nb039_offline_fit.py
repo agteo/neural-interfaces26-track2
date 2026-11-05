@@ -61,6 +61,8 @@ def main():
     ap.add_argument("--parity-with", default=None,
                     help="existing weights.pt to compare against (use with --subjects train)")
     ap.add_argument("--logreg-c", type=float, default=1e-3)
+    ap.add_argument("--subject-balanced", action="store_true",
+                    help="give every training participant equal total LR loss weight")
     args = ap.parse_args()
     out_dir = Path(args.out or ROOT / f"tracks/bci_decoding/outputs/NB-039/weights_{args.subjects}")
     if args.subjects == "all":
@@ -99,15 +101,22 @@ def main():
     model.reset_state()
 
     mean, std = features.mean(axis=0), features.std(axis=0) + 1e-6
+    sample_weight = None
+    if args.subject_balanced:
+        sample_weight = np.empty(n, dtype=np.float64)
+        for value in np.unique(d["subject"]):
+            mask = d["subject"] == value
+            sample_weight[mask] = 1.0 / mask.sum()
+        sample_weight /= sample_weight.mean()
     head = LogisticRegression(C=args.logreg_c, max_iter=500).fit(
-        (features - mean) / std, d["y"])
+        (features - mean) / std, d["y"], sample_weight=sample_weight)
     with torch.no_grad():
         model.feature_mean.copy_(torch.as_tensor(mean))
         model.feature_std.copy_(torch.as_tensor(std))
         model.classifier.weight.copy_(torch.as_tensor(head.coef_))
         model.classifier.bias.copy_(torch.as_tensor(head.intercept_))
         model.standardizer_ready.fill_(True)
-    print(f"[fit] train accuracy {head.score((features - mean) / std, d['y']):.4f}")
+    print(f"[fit] train accuracy {head.score((features - mean) / std, d['y'], sample_weight=sample_weight):.4f}")
 
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / "weights.pt"

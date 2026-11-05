@@ -453,6 +453,13 @@ this fit. Use 0.51 as a central planning expectation (broad 0.47–0.55 range),
 inferred from NB-037, NB-039, and the P10 diagnostic; it is not a selection
 result. Package details are recorded in `docs/09-nb045-all-public-final-fit-package.md`.
 
+### Outcomes of NB-048--052 (2026-11-05)
+
+Subject-balanced LR is a modest LOSO lead (0.5513) that preserves ordinary P10
+transfer. Source-domain static centering improved LOSO to 0.5553 but failed the
+P10 guard (0.5956 mean versus 0.6141), so it is not deployable. Close further
+normalization variants and move to a temporal-plus-covariance representation.
+
 ## Next research branch: learned projected SPD representation
 
 NB-046 is a fixed-capacity screen for a compact learned spatial projection plus
