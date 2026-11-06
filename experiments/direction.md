@@ -526,3 +526,14 @@ it is not promoted and does not receive a second P10 guard. Retain NB-054 as
 the lighter active candidate. The next high-upside research branch is a
 reset-safe label-free within-session temporal adaptation mechanism, rather
 than additional seed or blend searches.
+
+### Outcomes of NB-058--060 and next plan (2026-11-06)
+
+Causal temporal-logit centering was a near miss in LOSO (`+0.0111`, 6/8), but
+its P10 guard is disqualifying: it drops session 2 by `0.0225` despite a small
+session-3 gain. The participant-group OOF stacking formulation failed its
+first feasibility fold (`0.5124` versus `0.5746` fixed fusion). Close both
+formulations. The next pair shifts representation rather than fusion: NB-061
+tests a frequency-aware temporal-spatial encoder with the frozen causal OAS
+path; NB-062, conditional on a stronger encoder, tests causal alignment in
+embedding space rather than at the classifier logits.
