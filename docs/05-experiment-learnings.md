@@ -192,3 +192,22 @@ warm-up tuning or another unprincipled ensemble sweep.
   below the strong ones (0.7--0.8); the 0.80 target is not near on new subjects.
 - Operational: a 12-net fit can be killed under low memory; the final-fit
   script now checkpoints each net.
+
+## NB-070 to NB-077: alignment, regularisation, saturation (2026-11-06)
+
+- Causal spatial whitening of raw windows (running same-session reference, n0=30)
+  lifts the Shallow net from LOSO `0.5851` to `0.6293`, but alone it cost P10
+  session 3 (`0.7934` vs `0.8338`). Keeping aligned and unaligned nets together
+  (hybrid H) fixed that: LOSO `0.6719`, P10 `0.7670` / `0.8383`.
+- The nets overfit (train accuracy about 1.0). Channel dropout plus noise lifted
+  aligned Shallow by `+0.0246`; mixup and SWA only helped in an average. Adding
+  those nets to the hybrid reached `0.6864` (`+0.0145`, just under the gate).
+- Regularised wide-Shallow and FBCNet-style nets help alone but do not improve the
+  blend (`0.6818`). The band-power ensemble is saturated near LOSO `0.67`--`0.69`.
+- P10 is noisy: the same blend scored `0.8338` and `0.8086` on session 3 across two
+  runs, so P10 is a no-collapse guard, not a fine ranking.
+- Leaderboard: NB-069 scored `0.683` versus a first submission of `0.64`; LOSO gains
+  on new subjects translate only partly. The warm-up score of an all-public fit is
+  partly in-sample.
+- Next gains need new information (confident within-session pseudo-label adaptation,
+  external pretraining, or a leaderboard breakdown), not more members or regularisers.

@@ -220,3 +220,12 @@ needs +0.01 (+0.015 for new families) with >=5/8 folds and a P10 guard
 `scripts/run_nb069_final_fit_nets.py` and `run_nb039_offline_fit.py --subjects all
 --subject-balanced`. Next: causal re-centering of band-power inputs and more
 band-power architectures (NB-070+).
+
+## Phase 18 — alignment, hybrid and regularisation (NB-070 to NB-077)
+
+Per-fold probabilities are saved in `outputs/NB-070`, `NB-072`, `NB-075`, `NB-077`
+and P10 probabilities in `NB-073`, `NB-076`, so blends are scored offline with
+`scripts/analyze_nb07*.py`. NB-074 fits and packages hybrid H
+(`run_nb074_final_fit_aligned.py` plus NB-069 nets). Candidates: H (LOSO 0.6719,
+P10 passed, packaged), H2 (0.6864, missed gate by 0.0005, no P10). Open options:
+within-session pseudo-label adaptation, external pretraining; both need user input.

@@ -66,6 +66,10 @@ scores when choosing a package candidate.
 | NB-067 | + wide Shallow and FBCNet-style learners (LOSO) | completed | `0.6318` (+`0.0187` vs NB-065, 6/8) | active LOSO candidate |
 | NB-068 | NB-067 P10 guard | completed | s2 `0.7303`, s3 `0.8138` | passed |
 | NB-069 | NB-067 fusion, all-public final fit and package | packaged | not scored | `submissions/NB-069-bandpower-fusion.zip`; see `docs/10-nb069-bandpower-fusion-package.md` |
+| NB-070--071 | causal spatial alignment of raw windows before Shallow nets (LOSO / P10) | completed | aligned Shallow `0.6293` vs `0.5851`; blend `0.6558`; P10 session 3 `0.7934` vs `0.8338` | helps new subjects, guard failed alone |
+| NB-072--073 | alignment for all nets; aligned+unaligned hybrid H | completed | all-aligned `0.6723`; H `0.6719` (+`0.0401`, 8/8); P10 `0.7670`/`0.8383` | H passes LOSO and P10 |
+| NB-074 | hybrid H all-public final fit and package | packaged | not scored | `submissions/NB-074-hybrid-fusion.zip`; see `docs/11-nb074-hybrid-fusion-package.md`; not submitted |
+| NB-075--077 | regularised aligned nets (channel dropout, mixup, SWA) and blend tests | completed | A+B+C ensemble `0.6629`; H2 `0.6864` (+`0.0145`, missed gate); H3 `0.6818` | blend saturated; closed |
 
 NB-027's package was accepted by Codabench warm-up at approximately `0.43`
 cell-mean balanced accuracy. NB-032's OAS package has subsequently been
