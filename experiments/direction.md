@@ -580,3 +580,18 @@ NB-067 passes the P10 guard (0.7303 / 0.8138 vs covariance 0.6211 / 0.6071) and 
 ### NB-069 package (2026-11-06)
 
 The frozen NB-067 fusion is fitted on all public data and packaged as `submissions/NB-069-bandpower-fusion.zip` (local replay passes, no valid held-out score). Expected 0.55-0.70 on the sealed split; LOSO 0.6318. Submission is the user's call.
+
+### Outcome of NB-070 (2026-11-06)
+
+Causal spatial whitening of raw windows before the Shallow nets lifts the Shallow ensemble from `0.5851` to `0.6293` LOSO and the NB-067 blend to `0.6558` (`+0.0240`, 8/8). Next: NB-071 P10 guard, then align the other nets (shB, fb, multiscale) and re-package.
+
+### Outcome of NB-071 (2026-11-06)
+
+NB-070 fails the P10 guard (session 3: `0.7934` vs `0.8338`, drop `0.0405` > `0.02`) despite `+0.024` LOSO. Alignment helps new subjects but may hurt known-participant later sessions. Leaderboard (NB-069 `0.683` vs first submission `0.64`) suggests known-participant transfer matters. Next: hybrid aligned+unaligned (NB-072 supplies aligned nets), evaluated on both LOSO and P10.
+
+### Outcomes of NB-072--073 (2026-11-06)
+
+Aligning all net families gives LOSO `0.6723`; the pre-declared aligned+unaligned
+hybrid H gives `0.6719` (`+0.0401`, 8/8) and improves both P10 sessions
+(`+0.0316`, `+0.0297`), fixing the NB-071 session-3 loss. H is the new candidate;
+next is the all-public final fit and package (NB-074). Submission is the user's call.
