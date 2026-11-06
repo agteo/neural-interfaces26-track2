@@ -614,3 +614,11 @@ Regularising shB and fb helps each alone (`0.6327`, `0.6125`) but the blend does
 not improve (`0.6818` vs H2 `0.6864`). The band-power ensemble is saturated at
 about `0.67`--`0.69` LOSO. More members, seeds and regularisers on the same inputs
 will not reach 0.80; the next gains need new information, not more of the same.
+
+### Outcome of NB-078 (2026-11-06)
+
+Causal within-session pseudo-label adaptation of the covariance head, with the
+fused nets supplying labels, lowered LOSO from `0.6719` to `0.6365` (`-0.0354`,
+1/8 folds); P10-as-subject-9 fell most (`-0.124`). Close this formulation: the
+label noise (about 30--50% errors) feeds back into the head. Do not reopen without
+a way to reject wrong pseudo-labels.
