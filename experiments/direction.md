@@ -595,3 +595,7 @@ Aligning all net families gives LOSO `0.6723`; the pre-declared aligned+unaligne
 hybrid H gives `0.6719` (`+0.0401`, 8/8) and improves both P10 sessions
 (`+0.0316`, `+0.0297`), fixing the NB-071 session-3 loss. H is the new candidate;
 next is the all-public final fit and package (NB-074). Submission is the user's call.
+
+### NB-074 package (2026-11-06)
+
+Hybrid H is fitted on all public data and packaged as `submissions/NB-074-hybrid-fusion.zip` (local checks pass; not scored; not submitted). LOSO `0.6719` vs NB-069 `0.6318`; P10 +0.03 on both later sessions.
