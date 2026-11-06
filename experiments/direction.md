@@ -607,3 +607,10 @@ the A+B+C ensemble `0.6629` (`+0.0336`, 7/8). Added to the hybrid (H2) LOSO is
 `0.6864` (`+0.0145`), missing the pre-declared `+0.015` gate by `0.0005`; not
 promoted. The wide-Shallow and FBCNet-style nets also overfit, so NB-077 applies
 channel dropout + noise to them.
+
+### Outcome of NB-077 (2026-11-06)
+
+Regularising shB and fb helps each alone (`0.6327`, `0.6125`) but the blend does
+not improve (`0.6818` vs H2 `0.6864`). The band-power ensemble is saturated at
+about `0.67`--`0.69` LOSO. More members, seeds and regularisers on the same inputs
+will not reach 0.80; the next gains need new information, not more of the same.
