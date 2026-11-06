@@ -175,3 +175,20 @@ warm-up tuning or another unprincipled ensemble sweep.
   run.
 - Train accuracy is `1.0000` for both: the head separates the training windows,
   so cross-subject LOSO, not training accuracy, is the quantity to watch.
+
+## NB-054 to NB-069: diversity beats tuning (2026-11-06)
+
+- A weak but different learner helps: a multiscale temporal CNN (0.46 alone)
+  added `+0.032` to causal covariance (NB-054); seeds, blend weights, logit
+  centering, stacking, frequency-aware filters, embedding alignment and
+  augmentation (NB-057--063) did not add beyond noise or failed the P10 guard.
+- A Shallow-ConvNet-style net (square/log band power) is the strongest single
+  learner: LOSO `0.585`, P10 `0.724`/`0.819`. Fused with balanced covariance
+  and the multiscale ensemble it reached `0.6131` (NB-065, 8/8 folds); adding
+  wide-Shallow and FBCNet-style nets reached `0.6318` (NB-067, 6/8) with P10
+  unchanged (NB-066/068).
+- Subject-balanced covariance LR adds only about `+0.003` in the fusion.
+- Weak subjects (2, 4, 9) improve from ~0.40--0.43 to ~0.47--0.55 but stay far
+  below the strong ones (0.7--0.8); the 0.80 target is not near on new subjects.
+- Operational: a 12-net fit can be killed under low memory; the final-fit
+  script now checkpoints each net.

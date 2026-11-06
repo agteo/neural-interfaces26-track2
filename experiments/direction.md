@@ -548,3 +548,35 @@ and restored a local checkpoint, scoring `0.3614` on its legacy public proxy.
 That score is below the original REVE result and is not comparable to the
 current LOSO/P10 protocol. Its purpose is to enable a future source-only REVE
 feature probe alongside the causal covariance anchor.
+
+### Outcome of NB-065 (2026-11-06)
+
+Adding a Shallow-ConvNet-style learner (square/log bandpower inductive bias) to
+balanced causal covariance plus the multiscale ensemble reached `0.6131` LOSO,
+`+0.0299` over NB-057 (SE `0.0118`, 8/8 folds) and `+0.0723` over covariance
+alone. The Shallow ensemble alone scores `0.5851`, so it is the main source.
+Next: NB-066 P10 chronological guard, then more bandpower-style diversity and
+all-public final fit; do not tune blend weights on LOSO.
+
+### Outcome of NB-066 (2026-11-06)
+
+NB-065 passes the P10 guard: session 2 `0.7337` and session 3 `0.8176` versus
+`0.6855` / `0.6921` for the NB-057 fusion and `0.6211` / `0.6071` covariance.
+It is the active candidate. The Shallow ensemble alone is nearly as strong on
+P10 (`0.7243` / `0.8187`), so band-power-style learners are the most promising
+direction. Next: all-public streamed final-fit package, then more
+band-power-style diversity.
+
+### Outcome of NB-067 (2026-11-06)
+
+Adding wide-Shallow and FBCNet-style learners gave `0.6318` LOSO with the
+pre-declared 0.40 covbal / 0.10 MS / 0.50 band-power blend (`+0.0187` over
+NB-065, 6/8). New active LOSO candidate pending the NB-068 P10 guard.
+
+### Outcome of NB-068 (2026-11-06)
+
+NB-067 passes the P10 guard (0.7303 / 0.8138 vs covariance 0.6211 / 0.6071) and is the frozen blend for the all-public final fit (NB-069).
+
+### NB-069 package (2026-11-06)
+
+The frozen NB-067 fusion is fitted on all public data and packaged as `submissions/NB-069-bandpower-fusion.zip` (local replay passes, no valid held-out score). Expected 0.55-0.70 on the sealed split; LOSO 0.6318. Submission is the user's call.

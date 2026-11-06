@@ -59,6 +59,13 @@ scores when choosing a package candidate.
 | NB-037 | NB-036 primary as a streamed Solver (deterministic head) | completed, packaged | `0.51535` | +`0.0629` over NB-032; ZIP replayed locally at `0.515352`; warm-up pending |
 | NB-038 | n0, 45--70 Hz band and C refinements (LOSO) | completed | primary LOSO `0.5459` (+`0.0051`, 5/8 folds) | below the adoption bar; NB-037 unchanged |
 | NB-039 | training-subject count (LOSO) and 8-subject model (official stream) | completed | LOSO k=2/4/6/7: `0.457` / `0.494` / `0.534` / `0.541`; 8-subject stream `0.50576` vs NB-037 `0.51535` | more subjects help in LOSO but not on the stream A/B; NB-037 kept |
+| NB-054--055 | multiscale temporal CNN + causal covariance (LOSO / P10 guard) | completed | LOSO `0.5726` (+`0.0318`, 7/8); P10 `0.631`/`0.712` | first fusion gain |
+| NB-056--064 | final-fit prep, seed ensemble, logit centering, stacking, frequency-aware, embedding alignment, augmentation, REVE rebuild | completed | NB-057 ensemble `0.5834` (not promoted); NB-058--063 closed | seeds and logit-space adaptation exhausted |
+| NB-065 | balanced covariance + multiscale + Shallow-ConvNet fusion (LOSO) | completed | `0.6131` (+`0.0299` vs NB-057, 8/8) | band-power learner is the main source |
+| NB-066 | NB-065 P10 guard | completed | s2 `0.7337`, s3 `0.8176` | passed |
+| NB-067 | + wide Shallow and FBCNet-style learners (LOSO) | completed | `0.6318` (+`0.0187` vs NB-065, 6/8) | active LOSO candidate |
+| NB-068 | NB-067 P10 guard | completed | s2 `0.7303`, s3 `0.8138` | passed |
+| NB-069 | NB-067 fusion, all-public final fit and package | packaged | not scored | `submissions/NB-069-bandpower-fusion.zip`; see `docs/10-nb069-bandpower-fusion-package.md` |
 
 NB-027's package was accepted by Codabench warm-up at approximately `0.43`
 cell-mean balanced accuracy. NB-032's OAS package has subsequently been

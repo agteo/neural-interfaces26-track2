@@ -210,3 +210,13 @@ contract. Once a checkpoint is worth packaging, use the Track 2 bridge and
 local Benchopt workflow in `tracks/bci_decoding/README.md`. Do not package or
 upload a debug-only checkpoint.
 
+
+## Phase 17 — diverse-learner fusion and band-power nets (NB-065 to NB-069)
+
+NB-065/067 save per-fold probabilities (`outputs/NB-065`, `NB-067`) so blends are
+evaluated offline with `scripts/analyze_nb065.py` / `analyze_nb067.py`. Promotion
+needs +0.01 (+0.015 for new families) with >=5/8 folds and a P10 guard
+(`run_nb066/068_*_p10_guard.py`). NB-069 fits and packages the frozen blend with
+`scripts/run_nb069_final_fit_nets.py` and `run_nb039_offline_fit.py --subjects all
+--subject-balanced`. Next: causal re-centering of band-power inputs and more
+band-power architectures (NB-070+).
