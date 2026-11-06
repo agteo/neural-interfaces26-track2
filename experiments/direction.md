@@ -599,3 +599,11 @@ next is the all-public final fit and package (NB-074). Submission is the user's 
 ### NB-074 package (2026-11-06)
 
 Hybrid H is fitted on all public data and packaged as `submissions/NB-074-hybrid-fusion.zip` (local checks pass; not scored; not submitted). LOSO `0.6719` vs NB-069 `0.6318`; P10 +0.03 on both later sessions.
+
+### Outcomes of NB-075--076 (2026-11-06)
+
+Regularising the aligned Shallow net helps: channel dropout + noise `+0.0246`, and
+the A+B+C ensemble `0.6629` (`+0.0336`, 7/8). Added to the hybrid (H2) LOSO is
+`0.6864` (`+0.0145`), missing the pre-declared `+0.015` gate by `0.0005`; not
+promoted. The wide-Shallow and FBCNet-style nets also overfit, so NB-077 applies
+channel dropout + noise to them.
