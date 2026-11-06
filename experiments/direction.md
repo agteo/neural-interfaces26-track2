@@ -537,3 +537,14 @@ formulations. The next pair shifts representation rather than fusion: NB-061
 tests a frequency-aware temporal-spatial encoder with the frozen causal OAS
 path; NB-062, conditional on a stronger encoder, tests causal alignment in
 embedding space rather than at the classifier logits.
+
+### Outcomes of NB-061--064 (2026-11-06)
+
+Frequency-aware temporal filtering (NB-061), causal embedding alignment
+(NB-062), and supervised temporal augmentation (NB-063) all fail their
+feasibility gates. Do not reopen these variants. REVE is nonetheless viable as
+a *foundation* model: NB-064 rebuilt the cached `brain-bzh/reve-base` pipeline
+and restored a local checkpoint, scoring `0.3614` on its legacy public proxy.
+That score is below the original REVE result and is not comparable to the
+current LOSO/P10 protocol. Its purpose is to enable a future source-only REVE
+feature probe alongside the causal covariance anchor.
