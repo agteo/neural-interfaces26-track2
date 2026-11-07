@@ -622,3 +622,40 @@ fused nets supplying labels, lowered LOSO from `0.6719` to `0.6365` (`-0.0354`,
 1/8 folds); P10-as-subject-9 fell most (`-0.124`). Close this formulation: the
 label noise (about 30--50% errors) feeds back into the head. Do not reopen without
 a way to reject wrong pseudo-labels.
+
+### Outcomes of NB-079--080 (2026-11-07)
+
+The known-participant specialist idea fails at the gate, not at the specialist:
+oracle-dispatched fine-tuned nets gain `+0.0279` over global H on the four
+P04/P10 later sessions (4/4), but the covariance fingerprint mis-identifies
+P04's later sessions (own posterior 0.08 / 0.17) and cannot reject unseen
+participants (false-match 0.916 of windows at tau 0.9). Cross-session covariance
+drift is as large as between-participant distance, so no open-set threshold
+exists. Closed. NB-080 shows global H at `0.5681` / `0.4709` on P04 sessions 2 / 3
+(subtraction recall 0.34 / 0.14) against `0.7516` / `0.8374` on P10: known
+participants are not uniformly easy, and every future guard must use both.
+
+What this changes: the remaining headroom is session shift for *both* halves of
+the sealed test, and the mechanism must be label-free and identity-free. The
+candidates, in order, are (1) stronger causal within-session alignment that
+updates the net inputs with a longer memory and re-estimates per-session
+feature scaling without pseudo-labels, judged on LOSO + P04 + P10; (2) training
+on session-shifted data by treating each of P04/P10's three sessions as separate
+domains with covariance-perturbation augmentation, so the nets see
+within-participant drift during training; (3) external pretraining for the MI
+class. None is expected to reach 0.85; 0.70--0.75 sealed remains the honest
+central expectation.
+
+### Outcomes of NB-081--082 (2026-11-07)
+
+Session-shift augmentation (NB-082) fails on both scopes and is closed. Causal
+AdaBN (NB-081) fails its pre-declared LOSO gate (`+0.0050`, 4/8) but is the
+first mechanism that materially helps known participants' later sessions:
+`+0.0348` (3/4) for the Shallow pair and `+0.0445` (4/4; P04 s3 `+0.105`) for
+hybrid H with AdaBN applied to the NB-079 sh/sha/shB/shBa checkpoints, with no
+LOSO cost. Because the sealed test is half known later sessions, this is worth
+more than its LOSO number. Next: NB-083, AdaBN on every BatchNorm net in H with
+the LOSO nets retrained so the whole blend is scored, under a combined gate
+pre-declared before running (LOSO >= H - 0.01, known mean >= H + 0.02 with
+>= 3/4). If it passes, re-package NB-074 with AdaBN inside `predict`
+(inference-only change; the fitted nets are unchanged).

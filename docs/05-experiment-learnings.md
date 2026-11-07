@@ -211,3 +211,35 @@ warm-up tuning or another unprincipled ensemble sweep.
   partly in-sample.
 - Next gains need new information (confident within-session pseudo-label adaptation,
   external pretraining, or a leaderboard breakdown), not more members or regularisers.
+
+## NB-079 and NB-080: known participants are not a free lunch (2026-11-07)
+
+- Subject identity from static OAS log-covariance is 0.999 accurate within a
+  session, but it does not survive the session shift: P04's later sessions are
+  farther from P04 session 1 than from other participants (centroid distances
+  61--63 vs 51--60), and P10's are only marginally closer to its own (48 / 57 vs
+  59 / 62). Unseen participants sit at 42--56 from the nearest centroid, so no
+  open-set threshold exists in this space, and a cumulative closed-set posterior
+  saturates at 1.0 for anyone. Fingerprint-gated dispatch is closed.
+- Fine-tuned specialists would help if dispatch were possible: +0.028 mean over
+  the four known later sessions (4/4), mostly MI recall. The gain is modest.
+- Hybrid H transfers unevenly to known participants' later sessions: P10
+  0.75 / 0.84 but P04 0.57 / 0.47 (mental-subtraction recall 0.34 / 0.14). P10
+  alone was an optimistic guard; use both P04 and P10 from now on. The sealed
+  known half is not uniformly near 0.8.
+- The P04 stream map (streams 3/4/5 = sessions 1/2/3) and the P10 map were
+  validated by matching every run's label sequence to BIDS `trial_type` order.
+
+## NB-081 and NB-082: AdaBN fixes session drift, augmentation does not (2026-11-07)
+
+- Causal AdaBN (BatchNorm statistics = training statistics with weight 30 blended
+  with the cumulative same-session statistics, reset per stream) is neutral on
+  unseen participants (LOSO +0.005, 4/8) but lifts known participants' later
+  sessions by +0.035 for the Shallow pair and +0.045 for hybrid H with AdaBN on
+  sh/sha/shB/shBa (P04 session 3 +0.105). It targets the feature-scale drift
+  that NB-080 exposed, is label-free, within-session and reset-safe.
+- A LOSO-only promotion gate is the wrong instrument for session-shift fixes:
+  they cannot show on LOSO by construction. Future session-shift experiments
+  use a combined gate (LOSO not worse than -0.01, known-session mean +0.02, 3/4).
+- Simulated session shift (random spatial mixing, time rolls) hurts slightly on
+  both scopes. The nets already have those invariances from channel dropout.

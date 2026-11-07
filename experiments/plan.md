@@ -229,3 +229,19 @@ and P10 probabilities in `NB-073`, `NB-076`, so blends are scored offline with
 (`run_nb074_final_fit_aligned.py` plus NB-069 nets). Candidates: H (LOSO 0.6719,
 P10 passed, packaged), H2 (0.6864, missed gate by 0.0005, no P10). Open options:
 within-session pseudo-label adaptation, external pretraining; both need user input.
+
+## Phase 19 - known-participant specialists and P04 guard (NB-078 to NB-080)
+
+NB-078 (pseudo-label adaptation) and NB-079 (fingerprint-gated specialists,
+`run_nb079_known_participant_specialists.py`, scored by `analyze_nb079.py`) are
+closed. NB-080 (same script, global H on P04/P10 sessions 2/3) is the new
+two-participant chronological guard; the validated P04 map is
+`experiments/configs/NB-080-p04-stream-map.csv`. Guards from now on report P04
+and P10 later sessions together.
+
+## Phase 20 - causal AdaBN and session-shift augmentation (NB-081, NB-082)
+
+`run_nb081_082_adabn_shift_aug.py` trains Shallow B / Baug nets for LOSO and the
+known configuration and scores each plain and with causal AdaBN;
+`analyze_nb081_082.py` reports both experiments. AdaBN is the live lead for the
+known half (NB-083 next); augmentation is closed.

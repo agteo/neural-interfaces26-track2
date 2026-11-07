@@ -70,6 +70,11 @@ scores when choosing a package candidate.
 | NB-072--073 | alignment for all nets; aligned+unaligned hybrid H | completed | all-aligned `0.6723`; H `0.6719` (+`0.0401`, 8/8); P10 `0.7670`/`0.8383` | H passes LOSO and P10 |
 | NB-074 | hybrid H all-public final fit and package | packaged | not scored | `submissions/NB-074-hybrid-fusion.zip`; see `docs/11-nb074-hybrid-fusion-package.md`; not submitted |
 | NB-075--077 | regularised aligned nets (channel dropout, mixup, SWA) and blend tests | completed | A+B+C ensemble `0.6629`; H2 `0.6864` (+`0.0145`, missed gate); H3 `0.6818` | blend saturated; closed |
+| NB-078 | causal within-session pseudo-label adaptation of the covariance head | completed | LOSO `0.6365` vs H `0.6719` (-`0.0354`, 1/8) | confirmation bias; closed |
+| NB-079 | per-participant fine-tuned specialists gated by a covariance fingerprint (P04/P10 later sessions) | completed | oracle dispatch `0.6849` vs global `0.6570` (+`0.0279`, 4/4); gated +`0.0119` (2/4); false-match 0.916 | fingerprint cannot reject unseen participants or survive session drift; closed |
+| NB-080 | P04 chronological guard of global H (map validated against BIDS) | completed | P04 s2/s3 `0.5681` / `0.4709`; P10 s2/s3 `0.7516` / `0.8374` | P04 collapses on subtraction; guard must include both participants |
+| NB-081 | causal AdaBN (within-session BatchNorm statistics, n0 30) on Shallow nets | completed | LOSO `+0.0050` (4/8, gate failed); known later sessions `+0.0348` (3/4); H with AdaBN on four net families known `0.7015` vs `0.6570` (4/4) | neutral for unseen, strong for known; NB-083 (AdaBN in full H, combined gate) proposed |
+| NB-082 | session-shift augmentation (spatial mixing + time roll on top of channel dropout) | completed | LOSO `-0.0098` (2/8); known `-0.0069` (1/4) | closed |
 
 NB-027's package was accepted by Codabench warm-up at approximately `0.43`
 cell-mean balanced accuracy. NB-032's OAS package has subsequently been

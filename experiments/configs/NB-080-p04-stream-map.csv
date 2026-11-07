@@ -1,0 +1,4 @@
+subject,stream,bids_subject,bids_session,n_command_windows,validation
+3,3,P04,1,189,per-run label sequence matches BIDS trial_type order exactly (6/6 runs)
+3,4,P04,2,189,per-run label sequence matches BIDS trial_type order exactly (6/6 runs)
+3,5,P04,3,188,per-run label sequence matches BIDS trial_type order exactly (6/6 runs)
