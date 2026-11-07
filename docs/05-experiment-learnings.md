@@ -243,3 +243,14 @@ warm-up tuning or another unprincipled ensemble sweep.
   use a combined gate (LOSO not worse than -0.01, known-session mean +0.02, 3/4).
 - Simulated session shift (random spatial mixing, time rolls) hurts slightly on
   both scopes. The nets already have those invariances from channel dropout.
+
+## NB-083 and NB-084: AdaBN promoted under the combined gate (2026-11-07)
+
+- With AdaBN on all six BatchNorm families, hybrid H loses 0.009 on LOSO (one
+  subject accounts for most of it) and gains 0.039 on P04/P10 later sessions.
+  The prior n0 (10, 30, 100) barely matters. Promoted under the pre-declared
+  combined gate and packaged as NB-084 with NB-074's weights unchanged.
+- Packaging lesson: AdaBN state must be carried per net and per BatchNorm layer
+  and cleared in `reset_state()`; batched and one-window calls must agree
+  (cumsum over the batch plus carried sums), which `verify_nb084_package.py`
+  checks against the offline implementation.

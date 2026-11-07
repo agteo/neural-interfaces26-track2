@@ -659,3 +659,17 @@ the LOSO nets retrained so the whole blend is scored, under a combined gate
 pre-declared before running (LOSO >= H - 0.01, known mean >= H + 0.02 with
 >= 3/4). If it passes, re-package NB-074 with AdaBN inside `predict`
 (inference-only change; the fitted nets are unchanged).
+
+### Outcomes of NB-083--084 (2026-11-07)
+
+NB-083 passes the combined gate: hybrid H with causal AdaBN on all BatchNorm
+nets is `-0.0090` on LOSO (bound `-0.01`) and `+0.0386` on the P04/P10 later
+sessions (3/4). NB-084 re-packages NB-074 with AdaBN inside `predict`
+(`submissions/NB-084-hybrid-adabn.zip`, weights unchanged, local checks pass).
+It is the new leading candidate; submitting it is the user's call. The LOSO
+margin is thin, so the next session-shift work should look for a mechanism that
+also helps unseen participants. Candidates: (1) AdaBN plus causal re-estimation
+of the log-power feature scale before the linear head (the pooled log band
+power is what drifts); (2) a longer-memory alignment prior that adapts n0 to the
+observed drift; (3) external MI pretraining. Expected sealed range for NB-084:
+0.70--0.76.

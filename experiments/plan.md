@@ -245,3 +245,11 @@ and P10 later sessions together.
 known configuration and scores each plain and with causal AdaBN;
 `analyze_nb081_082.py` reports both experiments. AdaBN is the live lead for the
 known half (NB-083 next); augmentation is closed.
+
+## Phase 21 - AdaBN in the full hybrid and package (NB-083, NB-084)
+
+`run_nb083_adabn_full_hybrid.py` (resumable; LOSO retrains sh/shB/fb x raw/aligned;
+known configuration re-scores NB-079 checkpoints) and `analyze_nb083.py` print the
+combined-gate verdict. NB-084 = `submissions/NB-084-hybrid-adabn/` built from the
+NB-074 weights plus an AdaBN `submission.py`; `verify_nb084_package.py` checks
+parity, batching, reset and deep copy. Leading candidate; not submitted.
