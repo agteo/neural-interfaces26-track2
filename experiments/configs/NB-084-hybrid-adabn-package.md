@@ -1,6 +1,6 @@
 # NB-084 — NB-074 hybrid H re-packaged with causal AdaBN
 
-Status: packaged; local checks pass; not scored; not submitted.
+Status: submitted 2026-11-07; warm-up leaderboard 0.737 (cell-mean balanced accuracy; pooled balanced accuracy 0.737; accuracy 0.737; 429 s).
 
 Weights are byte-identical to NB-074 (`weights.pt` SHA-256
 912F3B089C22472F6230A9CB88060F70686C5FABC111DE556749135BD3F3C536). The only
@@ -26,4 +26,15 @@ in the all-public fit). Full Benchopt replay remains blocked by the missing
 
 Evidence: NB-083 combined gate (LOSO -0.009, P04/P10 later sessions +0.039,
 3/4). Expected effect on the sealed split: little change on unseen participants,
-a few points on known participants' later sessions. Submission is the user's call.
+a few points on known participants' later sessions.
+
+## Leaderboard (2026-11-07)
+
+Submitted. Warm-up score 0.737 cell-mean balanced accuracy (pooled balanced
+accuracy 0.737, accuracy 0.737, runtime about 429 s), against NB-069's 0.683
+and the first submission's 0.64. The warm-up split scores the public test
+participants (P04, three sessions, and subject 8), whose windows were in the
+all-public fit, so the level is partly in-sample; the +0.054 over NB-069 is
+like-for-like under the same conditions and is consistent with the NB-073
+(+0.040 LOSO) and NB-083 (+0.039 known sessions) development gains. Warm-up
+scores are indicative only and did not select any choice.

@@ -76,7 +76,7 @@ scores when choosing a package candidate.
 | NB-081 | causal AdaBN (within-session BatchNorm statistics, n0 30) on Shallow nets | completed | LOSO `+0.0050` (4/8, gate failed); known later sessions `+0.0348` (3/4); H with AdaBN on four net families known `0.7015` vs `0.6570` (4/4) | neutral for unseen, strong for known; NB-083 (AdaBN in full H, combined gate) proposed |
 | NB-082 | session-shift augmentation (spatial mixing + time roll on top of channel dropout) | completed | LOSO `-0.0098` (2/8); known `-0.0069` (1/4) | closed |
 | NB-083 | causal AdaBN on all six BatchNorm families of hybrid H, combined gate | completed | LOSO `-0.0090` (2/8, bound -0.01); P04/P10 later sessions `+0.0386` (3/4) | gate passed; promoted |
-| NB-084 | NB-074 re-packaged with causal AdaBN inside `predict` (weights unchanged) | packaged | not scored | `submissions/NB-084-hybrid-adabn.zip`; see `docs/12-nb084-hybrid-adabn-package.md`; not submitted |
+| NB-084 | NB-074 re-packaged with causal AdaBN inside `predict` (weights unchanged) | submitted | warm-up leaderboard `0.737` (NB-069 `0.683`, first submission `0.64`) | `submissions/NB-084-hybrid-adabn.zip`; see `docs/12-nb084-hybrid-adabn-package.md`; not submitted |
 
 NB-027's package was accepted by Codabench warm-up at approximately `0.43`
 cell-mean balanced accuracy. NB-032's OAS package has subsequently been

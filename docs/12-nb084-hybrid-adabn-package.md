@@ -31,4 +31,11 @@ is combined rather than LOSO-only. No competition score selected any choice.
 `scripts/verify_nb084_package.py`: AdaBN parity with the NB-083 offline code
 (max difference 4e-7), batch equals one-window, deep copy and reset
 deterministic, reset restores first-window behaviour. Full Benchopt replay is
-blocked by the missing `benchmark_utils.metrics`. Not submitted.
+blocked by the missing `benchmark_utils.metrics`.
+
+## Leaderboard
+
+Submitted 2026-11-07: warm-up cell-mean balanced accuracy `0.737` (pooled
+balanced accuracy `0.737`, accuracy `0.737`, about 429 s). NB-069 scored
+`0.683` and the first submission `0.64` on the same warm-up split. Partly
+in-sample (public test participants are in the all-public fit); indicative only.

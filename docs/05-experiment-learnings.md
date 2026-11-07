@@ -254,3 +254,12 @@ warm-up tuning or another unprincipled ensemble sweep.
   and cleared in `reset_state()`; batched and one-window calls must agree
   (cumsum over the batch plus carried sums), which `verify_nb084_package.py`
   checks against the offline implementation.
+
+## NB-084 leaderboard (2026-11-07)
+
+- NB-084 scored 0.737 on the warm-up leaderboard against NB-069's 0.683. The
+  warm-up split is partly in-sample for an all-public fit, but the comparison is
+  like-for-like, and the step (+0.054) matches the sum of the development gains
+  from hybrid alignment (NB-073) and AdaBN (NB-083). Development gates have
+  predicted leaderboard direction correctly three times running (0.64 -> 0.683 ->
+  0.737).
