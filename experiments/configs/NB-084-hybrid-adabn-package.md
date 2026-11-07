@@ -1,6 +1,6 @@
 # NB-084 — NB-074 hybrid H re-packaged with causal AdaBN
 
-Status: submitted 2026-11-07; warm-up leaderboard 0.737 (cell-mean balanced accuracy; pooled balanced accuracy 0.737; accuracy 0.737; 429 s).
+Status: submitted 2026-11-07 to the SEALED phase (3rd of 5 team submissions); sealed leaderboard 0.737 (cell-mean balanced accuracy; pooled 0.737; accuracy 0.737; 429 s); rank 55, leader 0.838.
 
 Weights are byte-identical to NB-074 (`weights.pt` SHA-256
 912F3B089C22472F6230A9CB88060F70686C5FABC111DE556749135BD3F3C536). The only
@@ -28,13 +28,17 @@ Evidence: NB-083 combined gate (LOSO -0.009, P04/P10 later sessions +0.039,
 3/4). Expected effect on the sealed split: little change on unseen participants,
 a few points on known participants' later sessions.
 
-## Leaderboard (2026-11-07)
+## Leaderboard (2026-11-07, corrected the same day)
 
-Submitted. Warm-up score 0.737 cell-mean balanced accuracy (pooled balanced
-accuracy 0.737, accuracy 0.737, runtime about 429 s), against NB-069's 0.683
-and the first submission's 0.64. The warm-up split scores the public test
-participants (P04, three sessions, and subject 8), whose windows were in the
-all-public fit, so the level is partly in-sample; the +0.054 over NB-069 is
-like-for-like under the same conditions and is consistent with the NB-073
-(+0.040 LOSO) and NB-083 (+0.039 known sessions) development gains. Warm-up
-scores are indicative only and did not select any choice.
+Submitted. Score 0.737 cell-mean balanced accuracy (pooled 0.737, accuracy
+0.737, about 429 s); rank 55 on the sealed leaderboard, leader 0.838. This is a
+SEALED-phase score: the organisers' pages (fetched 2026-11-07) state the warm-up
+closed on 2026-11-01 and the sealed phase runs 2026-11-05 to 2026-11-21 23:59 CET
+on private later sessions and new participants. Proof that it is not the public
+warm-up data: replaying this exact package through the organisers' streaming
+evaluator on the local public test participants (seed 42, subjects 3 and 8)
+scores 0.9974 (`scripts/replay_official_stream.py`), i.e. in-sample. The earlier
+0.64 and NB-069's 0.683 were also sealed scores. 0.737 sits inside the
+pre-registered sealed expectation of 0.70--0.76. Sealed quota: 5 submissions per
+team per track in total, at most 1 per day, best eligible score counts; this was
+the team's 3rd, so 2 remain.

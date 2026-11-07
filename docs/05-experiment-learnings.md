@@ -255,11 +255,23 @@ warm-up tuning or another unprincipled ensemble sweep.
   (cumsum over the batch plus carried sums), which `verify_nb084_package.py`
   checks against the offline implementation.
 
-## NB-084 leaderboard (2026-11-07)
+## NB-084 leaderboard is a sealed score (2026-11-07)
 
-- NB-084 scored 0.737 on the warm-up leaderboard against NB-069's 0.683. The
-  warm-up split is partly in-sample for an all-public fit, but the comparison is
-  like-for-like, and the step (+0.054) matches the sum of the development gains
-  from hybrid alignment (NB-073) and AdaBN (NB-083). Development gates have
-  predicted leaderboard direction correctly three times running (0.64 -> 0.683 ->
-  0.737).
+- NB-084 scored 0.737, rank 55 (leader 0.838). The organisers' pages say the
+  warm-up closed on 2026-11-01 and the sealed phase (private later sessions +
+  new participants) runs 2026-11-05 to 2026-11-21. So 0.64, 0.683 and 0.737 are
+  all sealed scores, and the development gates predicted the sealed direction
+  three times running. 0.737 is inside the pre-registered 0.70--0.76 range.
+- Proof the server data are private: the same package replayed through the
+  organisers' streaming evaluator on the local public test participants scores
+  0.9974 (in-sample). `scripts/replay_official_stream.py` now runs that full
+  official-style replay locally (it loads the kit's `streaming.py` by path and
+  keeps the repo's shimmed `nb_task`), which unblocks package replays.
+- Robustness probe of NB-084 on public windows: noise up to 0.2 sd, 0.25 s
+  shifts and half-sample interpolation cost nothing; volts instead of microvolts
+  collapse the covariance branch (ridge 1e-4) to chance; CAR costs 0.10; channel
+  reversal is fatal. The contract fixes microvolts and channel order, so none of
+  these apply, but the covariance ridge is an avoidable fragility.
+- Sealed quota: 5 submissions per team per track, 1 per day, best eligible score
+  counts. Three are used; every remaining submission must pass the combined
+  gate with margin.

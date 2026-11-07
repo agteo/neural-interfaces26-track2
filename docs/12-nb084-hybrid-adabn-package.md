@@ -35,7 +35,10 @@ blocked by the missing `benchmark_utils.metrics`.
 
 ## Leaderboard
 
-Submitted 2026-11-07: warm-up cell-mean balanced accuracy `0.737` (pooled
-balanced accuracy `0.737`, accuracy `0.737`, about 429 s). NB-069 scored
-`0.683` and the first submission `0.64` on the same warm-up split. Partly
-in-sample (public test participants are in the all-public fit); indicative only.
+Submitted 2026-11-07 to the sealed phase (3rd of 5): cell-mean balanced
+accuracy `0.737` (pooled `0.737`, accuracy `0.737`, about 429 s), rank 55,
+leader `0.838`. The warm-up closed 2026-11-01; NB-069 (`0.683`) and the first
+submission (`0.64`) were sealed scores as well. Local replay of this package
+through the organisers' streaming evaluator on the public test participants
+gives `0.9974` (`scripts/replay_official_stream.py`), confirming the server
+data are private. Two sealed submissions remain, at most one per day.

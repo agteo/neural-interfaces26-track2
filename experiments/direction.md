@@ -674,12 +674,15 @@ power is what drifts); (2) a longer-memory alignment prior that adapts n0 to the
 observed drift; (3) external MI pretraining. Expected sealed range for NB-084:
 0.70--0.76.
 
-### NB-084 leaderboard (2026-11-07)
+### NB-084 leaderboard (2026-11-07): a sealed score
 
-NB-084 was submitted and scored `0.737` cell-mean balanced accuracy on the
-warm-up leaderboard (NB-069 `0.683`, first submission `0.64`). The warm-up
-participants are in the all-public fit, so treat the level as optimistic and
-the step as the signal. NB-084 is the submission of record. The next levers,
+NB-084 scored `0.737` on the SEALED leaderboard (rank 55; leader `0.838`;
+NB-069 `0.683` and the first submission `0.64` were sealed too, since the
+warm-up closed 2026-11-01). The sealed phase runs to 2026-11-21 23:59 CET with
+5 submissions per team in total and 1 per day; 3 are used. The score matches
+the pre-registered 0.70--0.76 expectation, so the LOSO + P04/P10 protocol is
+calibrated for the sealed split. The gap to the leaders is 0.10. NB-084 is the
+submission of record. The next levers,
 unchanged: inference-only crop ensembling under the combined gate, external
 same-task pretraining for the weak-subject floor, then constrained label-free
 session adaptation.
