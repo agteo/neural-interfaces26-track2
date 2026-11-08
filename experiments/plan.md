@@ -253,3 +253,43 @@ known configuration re-scores NB-079 checkpoints) and `analyze_nb083.py` print t
 combined-gate verdict. NB-084 = `submissions/NB-084-hybrid-adabn/` built from the
 NB-074 weights plus an AdaBN `submission.py`; `verify_nb084_package.py` checks
 parity, batching, reset and deep copy. Leading candidate; not submitted.
+
+## Phase 22 - cell diagnostic and causal prior equalisation (NB-085, NB-086)
+
+`run_nb085_cell_diagnostic.py` (analysis only on the saved NB-083/065/072/079
+probabilities; `outputs/NB-085/cells_nb085.csv`, `runs_nb085.csv`) reports per
+stream x context cell recall, predicted class frequencies, branch scores, an
+oracle constant-bias bound and per-run accuracy. `run_nb086_causal_prior_equalisation.py`
+scores causal class-prior equalisation on fused H (primary raw gamma 1, n0 30;
+`outputs/NB-086/results_nb086.csv`) and prints the combined-gate verdict (PASS).
+Next: NB-087 inference-only re-package of NB-084 with the equalisation in
+`predict`, parity-checked and replayed with `scripts/replay_official_stream.py`.
+
+## Phase 23 - NB-087 package
+
+`submissions/NB-087-hybrid-adabn-prior/` = NB-084 `submission.py` plus causal
+class-prior equalisation (PRIOR_N0 30, PRIOR_GAMMA 1) in `predict`; `weights.pt`
+identical. `scripts/verify_nb087_package.py` checks parity with `run_nb086_*`,
+batching, reset and deep copy; `scripts/replay_official_stream.py --package
+submissions/NB-087-hybrid-adabn-prior` (run with `.venv` and `TRACK2_DATA_DIR`)
+replays it under the organisers' evaluator. Leading candidate; not submitted.
+
+## Phase 24 - causal test-time entropy minimisation (NB-088)
+
+`run_nb088_causal_tta_entropy.py` (resumable; no retraining; NB-083 / NB-079
+checkpoints) adapts the BatchNorm affine parameters per stream with one Adam
+step per window (ent / entdiv, lr 3e-4 to 3e-3) on top of causal AdaBN, and
+scores H + NB-086 equalisation against the NB-087 configuration under the
+combined gate (primary entdiv, lr 1e-3). See
+`experiments/configs/NB-088-causal-tta-entropy.md`. If it passes, fold into the
+NB-087 package as an inference-only change.
+Outcome (2026-11-08): NB-088 failed the combined gate (LOSO -0.0032, known
+-0.0211, 0/4); closed. NB-087 remains the held base.
+
+## Phase 25 - external same-task data (NB-089, planned)
+
+Plan only: `experiments/configs/NB-089-external-mental-task-data.md`. Phase 0
+(user): confirm the external-data rule on Codabench, accept the BNCI 2015-004
+licence, `pip install "moabb>=1.7.1"` into `.venv`. Phase A
+`run_nb089a_build_external_cache.py` (to write), Phase B
+`run_nb089_external_joint_training.py` (to write), Phase C NB-090 final fit.

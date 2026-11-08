@@ -686,3 +686,67 @@ submission of record. The next levers,
 unchanged: inference-only crop ensembling under the combined gate, external
 same-task pretraining for the weak-subject floor, then constrained label-free
 session adaptation.
+
+### Outcomes of NB-085--086 (2026-11-07)
+
+NB-085 locates the NB-084 loss: subject-specific class collapse (P04 class 1,
+P10 class 0), with predicted class frequencies skewed against balanced cues
+and an oracle constant-bias bound of +0.049 LOSO / +0.076 known. Context and
+within-session drift are not the story. NB-086 tests label-free causal
+class-prior equalisation on the fused probabilities (pre-declared raw,
+gamma 1, n0 30): `+0.0137` LOSO (6/8) and `+0.0309` on P04/P10 later sessions
+(4/4); the combined gate passes and all 18 grid variants are positive on both
+scopes. Next: NB-087 re-packages NB-084 with the equalisation inside
+`predict` (inference-only; weights unchanged), verified by parity against the
+offline implementation and the official-stream replay. Crop ensembling
+(inference-only) and the causal rescaling of the covariance / log-power
+features remain the next levers; external pretraining is the long branch.
+Expected sealed range for NB-087: 0.74--0.78.
+
+### NB-087 package (2026-11-07)
+
+NB-084 is re-packaged with the NB-086 equalisation inside `predict`
+(`submissions/NB-087-hybrid-adabn-prior.zip`; weights unchanged; parity,
+batching, reset and deep-copy checks pass; official-stream replay runs
+end-to-end). New leading candidate; submitting it is the user's call. Next
+levers: crop ensembling (inference-only, could be folded into the same package
+before submission), causal rescaling of the covariance / log-power features,
+external pretraining.
+
+### NB-087 held; NB-088 opened (2026-11-07)
+
+NB-087 is held, not submitted: a few-point development gain is too marginal
+for one of the two remaining sealed slots. The top sealed entry runs 2.4x
+longer than NB-084 (1022 s vs 429 s), consistent with per-window gradient
+adaptation or a heavier backbone. NB-088 tests causal TENT-style entropy
+minimisation on the BatchNorm affine parameters on top of AdaBN and the
+equalisation, pre-declared primary entdiv lr 1e-3, combined gate against the
+NB-087 configuration. External pretraining remains the parallel long branch.
+
+### Outcome of NB-088 (2026-11-08)
+
+Causal TENT-style entropy minimisation on the BatchNorm affine parameters
+fails the combined gate against the NB-087 configuration: primary entdiv
+lr 1e-3 is `-0.0032` LOSO (4/8) and `-0.0211` known (0/4). The effect is
+monotone in learning rate (3e-4 neutral, 3e-3 `-0.03` / `-0.07`) and the
+diversity term does not rescue it. Closed: test-time adaptation beyond
+statistics (AdaBN) and a class bias (equalisation) overfits about 190 windows
+per session. NB-087 stays the held base. Remaining levers, re-ordered:
+(1) external same-task pretraining or a foundation backbone, the most likely
+explanation of the leader's 2.4x compute and the only lever with a plausible
++0.05; (2) crop ensembling (inference-only, cheap, small); (3) causal
+rescaling of the covariance / log-power features.
+
+### NB-089 plan (2026-11-08)
+
+External same-task data for the unseen half. BNCI 2015-004 (Scherer et al.
+2015; 9 subjects, two sessions, 30 channels) is the only open set with all
+three PROTEUS tasks (word association, mental subtraction, hand MI) and loads
+through the installed NeuralFetch / MOABB stack. Plan: Phase 0 user checks
+(external-data rule, CC-BY-NC-ND licence, install MOABB); Phase A cache build
+with the exact PROTEUS chain and spherical-spline mapping onto the 41 channels,
+with a pre-declared feasibility check (within-dataset LOSO >= 0.40); Phase B
+joint training of the six BatchNorm families with external subjects as extra
+balanced groups, scored as the NB-087 package runs; gate LOSO >= +0.02 (5/8)
+and known >= -0.01. Phase C (NB-090) refits weights only, so inference cost is
+unchanged. See `experiments/configs/NB-089-external-mental-task-data.md`.

@@ -77,6 +77,11 @@ scores when choosing a package candidate.
 | NB-082 | session-shift augmentation (spatial mixing + time roll on top of channel dropout) | completed | LOSO `-0.0098` (2/8); known `-0.0069` (1/4) | closed |
 | NB-083 | causal AdaBN on all six BatchNorm families of hybrid H, combined gate | completed | LOSO `-0.0090` (2/8, bound -0.01); P04/P10 later sessions `+0.0386` (3/4) | gate passed; promoted |
 | NB-084 | NB-074 re-packaged with causal AdaBN inside `predict` (weights unchanged) | submitted | SEALED leaderboard `0.737`, rank 55, leader `0.838` (NB-069 `0.683`, first `0.64`, also sealed; 3 of 5 submissions used) | `submissions/NB-084-hybrid-adabn.zip`; see `docs/12-nb084-hybrid-adabn-package.md`; not submitted |
+| NB-085 | per-cell diagnostic of H + AdaBN (class recall, predicted frequencies, branch scores, oracle bias bound, per-run drift) | completed | loss is subject-specific class collapse (P04 class 1, P10 class 0); oracle constant-bias bound LOSO `+0.049` (11/16 cells), known `+0.076` (7/8); no context or drift effect | opens NB-086 |
+| NB-086 | label-free causal class-prior equalisation on fused H (raw, gamma 1, n0 30; grid as sensitivity) | completed | vs H_adabn30: LOSO `+0.0137` (6/8), P04/P10 later sessions `+0.0309` (4/4); all 18 grid variants positive on both scopes | combined gate passed; candidate for an inference-only re-package (NB-087) |
+| NB-087 | NB-084 re-packaged with causal class-prior equalisation inside `predict` (weights unchanged) | packaged, not submitted | all local checks pass; official-stream replay `0.9987` in-sample | `submissions/NB-087-hybrid-adabn-prior.zip`; see `docs/13-nb087-hybrid-adabn-prior-package.md`; expected sealed 0.74--0.78 |
+| NB-088 | causal TENT-style entropy minimisation on BatchNorm affine parameters, on top of AdaBN + equalisation | completed | primary entdiv lr 1e-3: LOSO `-0.0032` (4/8), known `-0.0211` (0/4); monotone in lr, 3e-4 neutral, 3e-3 `-0.03` / `-0.07` | gate failed; closed |
+| NB-089 | external same-task data (BNCI 2015-004: word, subtraction, hand MI) joint-trained into the six BatchNorm families | planned | not run; Phase 0 needs rules check and MOABB install | gate: LOSO >= +0.02 (5/8), known >= -0.01; see config |
 
 NB-027's package was accepted by Codabench warm-up at approximately `0.43`
 cell-mean balanced accuracy. NB-032's OAS package has subsequently been

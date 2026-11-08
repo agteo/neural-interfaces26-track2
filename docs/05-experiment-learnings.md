@@ -275,3 +275,42 @@ warm-up tuning or another unprincipled ensemble sweep.
 - Sealed quota: 5 submissions per team per track, 1 per day, best eligible score
   counts. Three are used; every remaining submission must pass the combined
   gate with margin.
+
+## Where NB-084 loses, and prior equalisation (NB-085, NB-086; 2026-11-07)
+
+- NB-085: the residual loss of H + AdaBN is subject-specific class collapse,
+  not a context (Graz vs BrainHero) or a drift along the session. P04 loses
+  class 1 (session 3 recall 0.16, predicted 5% of windows), P10 loses class 0
+  as an unseen subject (recall 0.11--0.15). Mean predicted frequencies are
+  0.33/0.29/0.38 (LOSO) and 0.29/0.28/0.43 (known) against balanced cues.
+  An oracle per-cell constant bias would add +0.049 LOSO and +0.076 known.
+- NB-086: a label-free causal estimate of that skew (running mean of fused
+  probabilities with uniform prior n0 = 30, bias gamma = 1 times
+  log(3 mean)) realises +0.014 LOSO (6/8) and +0.031 on P04/P10 later
+  sessions (4/4). Every one of 18 grid variants (gamma 0.5--1.5, n0 10--100,
+  open and closed loop) is positive on both scopes, so the effect is robust,
+  not a tuned point. Closed-loop gamma 1.5 is +0.043 known but was not
+  pre-declared and is not promoted from this run.
+- Lesson: NB-058's failure was the base (single net, no alignment, no AdaBN)
+  and the P10-only guard, not the idea. Decision-level prior matching helps
+  both halves of the sealed mix and costs nothing at training time.
+- NB-087 packaging: the equalisation is a 3-vector running sum applied after
+  the fixed fusion, so it is inference-only and verified by applying the
+  offline NB-086 function to the package's own fused probabilities. The
+  official-stream replay needs the repo `.venv` (benchopt) and
+  `TRACK2_DATA_DIR`; the system Python lacks benchopt.
+
+## Gradient test-time adaptation fails on top of AdaBN + equalisation (NB-088; 2026-11-08)
+
+- One Adam step per window on the BatchNorm weight and bias, minimising
+  entropy (with or without a running-mean diversity term), never helps. The
+  effect is monotone in learning rate: 3e-4 is neutral (+0.002 LOSO,
+  +0.004 known), 1e-3 costs 0.003 / 0.021 (known 0/4), 3e-3 costs 0.03 / 0.07.
+  The diversity term barely changes this, so the damage is not class collapse
+  but confident drift of the affine parameters on about 190 noisy windows.
+- The known later sessions, where AdaBN and equalisation helped most, are hurt
+  most (P04 s3 0.596 to 0.550). The statistics-only and bias-only adaptations
+  already take what is label-free and cheap; more adaptation capacity at test
+  time hurts on this data size.
+- Implication for the duration clue: the top entry's extra compute is more
+  likely a heavier backbone or crops than per-window gradient adaptation.
