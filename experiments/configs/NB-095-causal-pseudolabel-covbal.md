@@ -1,6 +1,6 @@
 # NB-095 — causal pseudo-label adaptation of the covbal head
 
-Status: OPEN 2026-11-10 (script written and smoke-tested, not run).
+Status: CLOSED 2026-11-11. Gates FAILED: W3_top50 LOSO +0.0077 (5/8; second half +0.022, 8/8), known -0.0063 (2/4). W10: LOSO +0.013 (second half +0.033, 8/8), known -0.012.
 
 ## Why (NB-095a / NB-095b feasibility, analysis only, 2026-11-10)
 

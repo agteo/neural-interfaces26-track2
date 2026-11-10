@@ -89,7 +89,9 @@ scores when choosing a package candidate.
 | NB-094 | ensemble of NB-083 and NB-093 nets (36 nets), NB-087 inference | closed, FAILED | vs NB-087: LOSO `+0.0029` (5/8), known `+0.0039` (1/4) | more nets: about +0.003, within noise |
 | NB-095a | pseudo-label feasibility: confident-prediction accuracy; class-centre adaptation on fused probabilities | analysis | top-30% confident 0.84 / 0.88 correct (weak subjects 0.61-0.79); probability-space adaptation fails even with true labels (LOSO `-0.014`) | adapt features, not probabilities |
 | NB-095b | upper bound: covbal head refit on source + stream first half, scored on second half | analysis | fused: true labels LOSO `+0.057` (8/8), known `+0.041`; pseudo-labels `+0.013` (6/8), `+0.020` (3/4) | first label-free lever with a real LOSO signal since NB-087 |
-| NB-095 | causal pseudo-label refit of the covbal head inside NB-087 | open (not run) | gate A or B on whole streams | |
+| NB-095 | causal pseudo-label refit of the covbal head inside NB-087 | closed, FAILED | W3: LOSO `+0.0077` (5/8; second half `+0.022`, 8/8), known `-0.0063`; W10: `+0.013` / `-0.012` | real, growing LOSO signal; hurts known sessions |
+| NB-096a | why NB-095 hurts: pseudo-label accuracy, selection class balance, gain over the stream | analysis | harm tracks class-skewed selection (corr `-0.41`), not label accuracy (`+0.15`); LOSO gain `-0.03` early, `+0.02`-`+0.03` in the last two fifths | balance the selection; adapt later |
+| NB-096 | NB-095 with class-balanced pseudo-label selection and no refit before window 60 | open (not run) | gate A or B on whole streams | |
 
 NB-027's package was accepted by Codabench warm-up at approximately `0.43`
 cell-mean balanced accuracy. NB-032's OAS package has subsequently been

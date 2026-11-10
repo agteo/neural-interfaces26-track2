@@ -369,3 +369,18 @@ warm-up tuning or another unprincipled ensemble sweep.
   +0.057 LOSO (8/8) with true labels and +0.013 (6/8) / known +0.020 with
   NB-087's own confident predictions as labels. Session adaptation needs the
   feature space, and the label gap (+0.04 to +0.06) is large enough to aim for.
+
+## Causal pseudo-label refit: late gains on unseen subjects (NB-095, NB-096a; 2026-11-11)
+
+- NB-095: refitting covbal's head every 10 windows on source plus the stream's
+  confident NB-087 predictions failed the gate (W3: LOSO +0.008, known -0.006;
+  W10: +0.013 / -0.012), but every unseen subject gained in the second half of
+  its stream (W10 +0.033, 8/8). Relabelling with the adapted output is worst
+  (known -0.030): self-confirmation.
+- NB-096a: the harm is not wrong pseudo-labels (accuracy vs gain corr +0.15).
+  It tracks class-skewed selection: confidence favours the easy class (up to
+  0.66 of kept windows), and those streams lose 0.021 (corr -0.41). Early
+  refits on 20-60 windows also hurt (LOSO second fifth -0.029); gains come
+  after about 110 windows (+0.021, +0.027 in the last two fifths).
+- Lesson: when cues are balanced, any self-training selection must be
+  balanced too, and adaptation needs a minimum amount of session data.
