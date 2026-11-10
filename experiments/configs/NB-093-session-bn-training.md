@@ -1,6 +1,6 @@
 # NB-093 — session-specific BatchNorm during training (train as AdaBN tests)
 
-Status: running 2026-11-10 (started by the user); script smoke-tested on random data.
+Status: CLOSED 2026-11-10. Gates FAILED, neutral: LOSO -0.0020 (3/8), known -0.0013 (1/4). Without AdaBN -0.012 / -0.025.
 
 ## Why
 

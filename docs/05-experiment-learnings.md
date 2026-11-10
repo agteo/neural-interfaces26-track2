@@ -352,3 +352,20 @@ warm-up tuning or another unprincipled ensemble sweep.
   oracle per-cell bias is +0.031 / +0.040: the rest of the bias gap needs
   labels. Design note: uniform pseudo-counts cancel out of a balancing fixed
   point, so they do not regularise it.
+
+## More nets add nothing; pseudo-labels work in feature space (NB-093 to NB-095b; 2026-11-10)
+
+- NB-093: training with single-session batches (domain-specific BatchNorm) is
+  neutral (LOSO -0.002, known -0.001): the first training change that did not
+  hurt, but AdaBN at test already captures it. Without AdaBN it loses 0.012-0.025.
+- NB-094: averaging the NB-083 and NB-093 nets (36 nets) gives +0.003 / +0.004,
+  within noise. More nets of the same kind are exhausted.
+- NB-095a: NB-087's confident predictions are fairly accurate overall (top 30%:
+  0.84 LOSO, 0.88 known) but weakest exactly where help is needed (0.61-0.79 in
+  S2, S4, S9, P04). Adapting class centres on the three fused probabilities
+  fails even with true labels: the probability space is too small to adapt.
+- NB-095b: in covbal's own 6027-dimensional tangent space, refitting the head
+  on source plus a stream's labelled first half lifts the fused second half by
+  +0.057 LOSO (8/8) with true labels and +0.013 (6/8) / known +0.020 with
+  NB-087's own confident predictions as labels. Session adaptation needs the
+  feature space, and the label gap (+0.04 to +0.06) is large enough to aim for.

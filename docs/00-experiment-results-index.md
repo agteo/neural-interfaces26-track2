@@ -85,7 +85,11 @@ scores when choosing a package candidate.
 | NB-090 | 3-s random-crop training + 5-crop averaged inference for the six BatchNorm families | closed, FAILED | vs NB-087: LOSO `-0.0236` (1/8), known `+0.0106` (3/4); nets only `-0.011` / `+0.017` | no package |
 | NB-091 | four training windows per cue from unused cue time (cues last 8 s; extras at cue+2/3/4 s) | closed, FAILED | vs NB-087: LOSO `-0.0305` (2/8), known `-0.0068` (2/4); nets only `-0.051` (0/8) | third training-data change to hurt LOSO |
 | NB-092 | causal balanced assignment (Sinkhorn fixed point) replacing one-step equalisation | closed, FAILED | vs NB-087: LOSO `-0.0044` (3/8), known `+0.0042` (3/4); non-causal whole-stream bound `-0.003` / `+0.013`; oracle bias `+0.031` / `+0.040` | label-free balancing exhausted |
-| NB-093 | session-specific BatchNorm in training (each batch from one session), NB-087 inference | running | script written and smoke-tested | gate A or B vs NB-087 |
+| NB-093 | session-specific BatchNorm in training (each batch from one session), NB-087 inference | closed, FAILED (neutral) | vs NB-087: LOSO `-0.0020` (3/8), known `-0.0013` (1/4); without AdaBN `-0.012` / `-0.025` | first training change that does not hurt |
+| NB-094 | ensemble of NB-083 and NB-093 nets (36 nets), NB-087 inference | closed, FAILED | vs NB-087: LOSO `+0.0029` (5/8), known `+0.0039` (1/4) | more nets: about +0.003, within noise |
+| NB-095a | pseudo-label feasibility: confident-prediction accuracy; class-centre adaptation on fused probabilities | analysis | top-30% confident 0.84 / 0.88 correct (weak subjects 0.61-0.79); probability-space adaptation fails even with true labels (LOSO `-0.014`) | adapt features, not probabilities |
+| NB-095b | upper bound: covbal head refit on source + stream first half, scored on second half | analysis | fused: true labels LOSO `+0.057` (8/8), known `+0.041`; pseudo-labels `+0.013` (6/8), `+0.020` (3/4) | first label-free lever with a real LOSO signal since NB-087 |
+| NB-095 | causal pseudo-label refit of the covbal head inside NB-087 | open (not run) | gate A or B on whole streams | |
 
 NB-027's package was accepted by Codabench warm-up at approximately `0.43`
 cell-mean balanced accuracy. NB-032's OAS package has subsequently been
