@@ -750,3 +750,14 @@ joint training of the six BatchNorm families with external subjects as extra
 balanced groups, scored as the NB-087 package runs; gate LOSO >= +0.02 (5/8)
 and known >= -0.01. Phase C (NB-090) refits weights only, so inference cost is
 unchanged. See `experiments/configs/NB-089-external-mental-task-data.md`.
+
+### Outcome of NB-089a (2026-11-08)
+
+The external cache is built and passes its pre-declared feasibility check.
+The MNE re-implementation of the competition chain reproduces the cached
+PROTEUS windows exactly (correlation 1.0000), so BNCI 2015-004 is processed
+identically. 2130 windows (710 per class, 18 sessions); 19 of 41 channels
+measured, 22 interpolated. Within-BNCI leave-one-subject-out with the balanced
+causal covariance pipeline: 0.4656 (chance 0.333, bar 0.40). Next: Phase B,
+joint training of the six BatchNorm families with the external subjects as
+extra balanced groups, under the pre-declared gate.

@@ -1,6 +1,6 @@
 # NB-089 — external same-task data for the band-power nets (plan)
 
-Status: planned 2026-11-08; nothing run. Phase 0 needs the user.
+Status: CLOSED 2026-11-08. Phase A passed (fidelity 1.0000, feasibility 0.4656). Phase B gate FAILED: LOSO -0.0200 (3/8), known -0.0379 (0/4); nets only LOSO -0.0360, known -0.0736. External data hurts; no Phase C.
 
 ## Why this, why now
 
@@ -30,11 +30,21 @@ subtraction class). Phase A re-checks this mapping.
 
 Known issues, recorded before running:
 
-- **Labels.** NeuralFetch names the BNCI 2015-004 codes `math, letter,
-  rotation, count, baseline`; the paper and the BNCI description name them word
-  association, mental subtraction, spatial navigation, right-hand MI, feet MI.
-  Phase A must confirm the code-to-task map against the BNCI description PDF
-  before any window is labelled.
+- **Labels (resolved 2026-11-08).** The authors' data-set description PDF
+  states: 1 = WORD, 2 = SUB, 3 = NAV, 4 = HAND (right), 5 = FEET. MOABB 1.7.2
+  and NeuralFetch name the same codes `math, letter, rotation, count,
+  baseline`, which is wrong (MOABB calls code 1 `math`, but code 1 is word
+  association). Phase A must map by numeric code, never by MOABB name:
+  1 -> PROTEUS 2 (word), 2 -> PROTEUS 1 (sub), 4 -> PROTEUS 0 (mi); drop 3, 5.
+- **Channels (from the PDF).** BNCI has AFz, F7, F3, Fz, F4, F8, FC3, FCz,
+  FC4, T3, C3, Cz, C4, T4, CP3, CPz, CP4, P7, P5, P3, P1, Pz, P2, P4, P6, P8,
+  PO3, PO4, O1, O2. Only 19 of the 41 PROTEUS channels are measured (F3, Fz,
+  F4, FC3, FCz, FC4, C3, Cz, C4, CP3, CPz, CP4, P5, P3, P1, Pz, P2, P4, P6);
+  22 would be interpolated, including C1/C2, CP1/CP2 and FC1/FC2 over the
+  motor strip. This is the largest technical risk; the Phase A feasibility
+  check must be run on the mapped 41-channel data, not the native 30.
+- **Reference.** BNCI reference is the left mastoid, the same as PROTEUS (M1).
+  Hardware filter 0.5--100 Hz with 50 Hz notch, 256 Hz.
 - **Population.** The paper describes nine end-users with central nervous
   system damage (stroke, spinal cord injury); NeuralFetch says healthy. Treat
   it as a domain shift either way.
@@ -45,16 +55,28 @@ Known issues, recorded before running:
   alignment (already in half of the nets) re-centres spatial covariance per
   session, which should absorb much of this.
 
-## Phase 0 — user checks (blocking, about 10 minutes)
+## Phase 0 — user checks
 
-1. Confirm on the Codabench Track 2 page that external data / pretraining is
-   allowed and what disclosure is required. The 2026 public pages do not state
-   it; the 2025 challenge allowed any dataset for pretraining. If it is not
-   allowed, NB-089 stops here.
-2. Confirm CC-BY-NC-ND use for model training is acceptable to you (no data is
-   redistributed; only trained weights are submitted).
-3. Install MOABB in the repo venv (the NeuralFetch study class requires
-   `moabb>=1.7.1`):
+1. **Competition rules (checked 2026-11-08).** Terms, Rule 4: "Pre-train on
+   any public dataset. Declare all of it." Public datasets may be used when
+   their original terms permit competition use; original dataset licences
+   remain in force; every external corpus and a compute estimate must be
+   declared in the method description shipped with the final submission, and
+   the top-3 audit (Rule 7) reruns the training pipeline. The organisers'
+   dataset directory lists "Scherer 2015" (9 participants, 30 channels, 14 h)
+   under Track 02 with no competition-use label; Dreyer 2023 is labelled
+   "Alternative public data". Sources: `.personal-publish/codabench/pages/terms.md`,
+   https://neural-interfaces26.github.io/tracks.html
+2. **Licence (decided 2026-11-08: proceed with BNCI 2015-004, organisers not asked; the user is not competing for the cash award).** BNCI 2015-004 is CC BY-NC-ND 4.0
+   (BNCI Horizon database entry and NEMAR nm000144). No page addresses
+   competitions or trained models. The open questions are whether a
+   prize-eligible entry is "non-commercial" and whether trained weights are
+   "adapted material". Development experiments are plainly non-commercial
+   research; only a submitted model depends on the answer. Recommended: ask
+   the organisers to confirm, and proceed with Phases A and B meanwhile.
+   Licence-clean fallbacks: Dreyer 2023 (CC BY 4.0; MI only) and Zyma 2019
+   (mental arithmetic; listed for Track 02; licence to check).
+3. **MOABB installed** (1.7.2 in `.venv`, 2026-11-08). The command was:
 
 ```powershell
 .venv\Scripts\python.exe -m pip install "moabb>=1.7.1"
@@ -62,8 +84,17 @@ Known issues, recorded before running:
 
 ## Phase A — NB-089a data build (CPU, no training, about 30--60 min incl. download)
 
-Script to write: `scripts/run_nb089a_build_external_cache.py` (resumable per
-subject, atomic writes).
+Script: `scripts/run_nb089a_build_external_cache.py` (resumable per subject,
+atomic writes). Before any external data it runs a **fidelity check**: the MNE
+chain applied to one public PROTEUS recording (sub-P01 ses-1 Graz run 1) must
+reproduce the cached windows (`outputs/NB-056/raw_all.npz`) with max
+correlation >= 0.98; this also fixes the PROTEUS channel order. If it fails,
+the script stops. Window timing: MOABB's event marks trial start, the cue is at
++3 s, so windows start at +4.0 s. Run with the repo venv:
+
+```powershell
+.venv\Scripts\python.exe scripts/run_nb089a_build_external_cache.py
+```
 
 1. Load BNCI 2015-004 through MOABB / NeuralFetch.
 2. Replicate the PROTEUS chain exactly: notch 50 and 60 Hz, band-pass
@@ -85,8 +116,19 @@ subject, atomic writes).
 
 ## Phase B — NB-089 screen (GPU, about 2--2.5 h, user runs)
 
-Script to write: `scripts/run_nb089_external_joint_training.py`, structured
-like NB-083 (resumable per fold, atomic npz per unit).
+Script: `scripts/run_nb089_external_joint_training.py` (written 2026-11-08,
+not run), structured like NB-083: one checkpoint per net and one npz per unit,
+written atomically, so an interrupted run resumes. Outputs go to
+`outputs/NB-089/joint/`. Expected about 2 hours on the RTX 4060 Ti (18 nets x
+9 units, training sets about twice NB-083's) and about 1.5 GB of RAM.
+
+```powershell
+Remove-Item Env:COMPET_SUBMISSION_DIR -ErrorAction SilentlyContinue
+.venv\Scripts\python.exe scripts/run_nb089_external_joint_training.py
+```
+
+Re-score only: add `--score-only`. Sensitivity weights: `--ext-weight 0.5`
+or `2` (separate output folders; not promotable).
 
 - **Units.** The eight LOSO folds and the known configuration (P04/P10
   sessions 2/3 held out, as NB-079/083).

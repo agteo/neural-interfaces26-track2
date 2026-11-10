@@ -314,3 +314,41 @@ warm-up tuning or another unprincipled ensemble sweep.
   time hurts on this data size.
 - Implication for the duration clue: the top entry's extra compute is more
   likely a heavier backbone or crops than per-window gradient adaptation.
+
+## External data build (NB-089a; 2026-11-08)
+
+- The competition chain is reproducible outside the kit: MNE notch (50/60 Hz
+  multiples), band-pass 0.1-75 Hz at the recorded rate, resample to 120 Hz,
+  microvolts, applied to the PROTEUS EDF in its channel order, reproduces the
+  cached windows exactly (max correlation 1.0000 on 5/5 windows). Any external
+  set processed with `chain()` in `run_nb089a_build_external_cache.py` is in
+  the same format as the competition data.
+- BNCI 2015-004: MOABB 1.7.2 downloads it from NEMAR (nm000144, about 190 MB
+  per subject). MOABB's event is the trial start (cue at +3 s), its signal is
+  in volts, and its class names are wrong; use the numeric codes (1 word,
+  2 sub, 4 hand). 2130 windows, 710 per class, 18 sessions.
+- Only 19 of 41 PROTEUS channels are measured; the rest are spherical-spline
+  interpolated. Even so, the covariance pipeline separates the three tasks
+  across BNCI subjects at 0.466 LOSO (0.36-0.58), so task signal survives the
+  mapping; whether it transfers to PROTEUS is Phase B's question.
+
+## Training-data changes hurt; balancing is exhausted (NB-089 to NB-092; 2026-11-08 to 11-10)
+
+- NB-089: adding BNCI 2015-004 as nine more training subjects hurt both halves
+  (LOSO -0.020, known -0.038; nets only -0.036 / -0.074). With 22 of 41
+  channels interpolated, right-hand MI and a patient cohort, the external
+  subjects pull the nets away from PROTEUS.
+- NB-090: 3-s random crops with 5-crop averaging hurt LOSO (-0.024, 1/8) and
+  helped the known half only a little (+0.011). The heads are LazyLinear sized
+  to 480 samples, so cropping needs retraining.
+- NB-091: every public cue lasts 8.0 s (84 runs, 2655 cues; feedback from
+  cue + 3 s), but extra training windows at cue + 2/3/4 s hurt LOSO badly
+  (nets only -0.051, 0/8). Later-trial windows are not the test distribution.
+- Three training-data changes in a row hurt LOSO: more data of these kinds does
+  not help the nets.
+- NB-092: driving predicted class frequencies to uniform at a fixed point adds
+  nothing over NB-086's single step (LOSO -0.004, known +0.004). Even
+  non-causal whole-stream balancing reaches only -0.003 / +0.013, while the
+  oracle per-cell bias is +0.031 / +0.040: the rest of the bias gap needs
+  labels. Design note: uniform pseudo-counts cancel out of a balancing fixed
+  point, so they do not regularise it.
