@@ -91,7 +91,9 @@ scores when choosing a package candidate.
 | NB-095b | upper bound: covbal head refit on source + stream first half, scored on second half | analysis | fused: true labels LOSO `+0.057` (8/8), known `+0.041`; pseudo-labels `+0.013` (6/8), `+0.020` (3/4) | first label-free lever with a real LOSO signal since NB-087 |
 | NB-095 | causal pseudo-label refit of the covbal head inside NB-087 | closed, FAILED | W3: LOSO `+0.0077` (5/8; second half `+0.022`, 8/8), known `-0.0063`; W10: `+0.013` / `-0.012` | real, growing LOSO signal; hurts known sessions |
 | NB-096a | why NB-095 hurts: pseudo-label accuracy, selection class balance, gain over the stream | analysis | harm tracks class-skewed selection (corr `-0.41`), not label accuracy (`+0.15`); LOSO gain `-0.03` early, `+0.02`-`+0.03` in the last two fifths | balance the selection; adapt later |
-| NB-096 | NB-095 with class-balanced pseudo-label selection and no refit before window 60 | open (not run) | gate A or B on whole streams | |
+| NB-096 | NB-095 with class-balanced pseudo-label selection and no refit before window 60 | closed, FAILED | primary LOSO `+0.0087` (5/8), known `-0.0036`; bal_W3 `+0.011` / `+0.003` | balancing removes the known loss; LOSO plateaus near +0.01 |
+| NB-097a | covbal fusion weight rising with stream position (adapted vs unadapted covbal) | analysis, negative | every weight above 0.4 hurts (0.5: LOSO `-0.007`; ramp to 0.6: `-0.019`; 0.6: `-0.029`) | keep 0.4; not in NB-098 |
+| NB-097b | upper bound: fine-tune the nets' final layer per session (true / pseudo labels) | analysis, negative for deployment | true labels fused LOSO `+0.020` (8/8), W10 `+0.033`; pseudo-labels `-0.003`; both branches true `+0.075` | information is there, own predictions cannot unlock it |
 
 NB-027's package was accepted by Codabench warm-up at approximately `0.43`
 cell-mean balanced accuracy. NB-032's OAS package has subsequently been

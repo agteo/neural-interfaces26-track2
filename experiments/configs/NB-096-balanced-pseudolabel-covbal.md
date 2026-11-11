@@ -1,6 +1,6 @@
 # NB-096 — class-balanced, later-starting pseudo-label adaptation of the covbal head
 
-Status: OPEN 2026-11-11 (script written and smoke-tested, not run).
+Status: CLOSED 2026-11-11. Gates FAILED: bal_W10_s60 LOSO +0.0087 (5/8), known -0.0036 (2/4). All variants LOSO +0.009 to +0.011; bal_W3_s60 +0.011 / +0.003 (only one positive on both).
 
 ## Why
 

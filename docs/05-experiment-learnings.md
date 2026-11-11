@@ -384,3 +384,19 @@ warm-up tuning or another unprincipled ensemble sweep.
   after about 110 windows (+0.021, +0.027 in the last two fifths).
 - Lesson: when cues are balanced, any self-training selection must be
   balanced too, and adaptation needs a minimum amount of session data.
+
+## Label-free adaptation is capped by the model's own labels (NB-096 to NB-097b; 2026-11-11)
+
+- NB-096: class-balanced pseudo-label selection removed NB-095's loss on known
+  sessions (-0.012 to +0.003) but LOSO stayed near +0.01 in every variant.
+- NB-097a: giving covbal more fusion weight than 0.40 hurts, adapted or not
+  (0.5: -0.007; 0.6: -0.029 LOSO).
+- NB-097b: fine-tuning the nets' final layer needs a strong anchor to its
+  trained weights (L2-SP lam 1); weaker anchors or plain weight decay move the
+  score by -0.046 on source data alone. With true session labels the nets gain
+  +0.020 fused LOSO (8/8) and both branches together +0.075 (8/8); with the
+  model's own confident predictions the nets gain nothing (-0.003) and covbal
+  only +0.003 to +0.013 depending on the net set.
+- Lesson: the session's own data holds a large gain, but self-training cannot
+  reach it, because the confident windows teach the model what it already
+  predicts. Further label-free adaptation is unlikely to add more than +0.01.
