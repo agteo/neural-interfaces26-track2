@@ -94,6 +94,8 @@ scores when choosing a package candidate.
 | NB-096 | NB-095 with class-balanced pseudo-label selection and no refit before window 60 | closed, FAILED | primary LOSO `+0.0087` (5/8), known `-0.0036`; bal_W3 `+0.011` / `+0.003` | balancing removes the known loss; LOSO plateaus near +0.01 |
 | NB-097a | covbal fusion weight rising with stream position (adapted vs unadapted covbal) | analysis, negative | every weight above 0.4 hurts (0.5: LOSO `-0.007`; ramp to 0.6: `-0.019`; 0.6: `-0.029`) | keep 0.4; not in NB-098 |
 | NB-097b | upper bound: fine-tune the nets' final layer per session (true / pseudo labels) | analysis, negative for deployment | true labels fused LOSO `+0.020` (8/8), W10 `+0.033`; pseudo-labels `-0.003`; both branches true `+0.075` | information is there, own predictions cannot unlock it |
+| NB-098a | stack: 36 nets + NB-096 bal_W3 adapted covbal, scored from saved outputs | analysis, FAILED | LOSO `+0.0077` (3/8), known `+0.0147` (2/4); parts alone `+0.011` / `+0.003` | small levers do not add; within noise |
+| NB-099 | screen Deep4Net, ATCNet, EEGInceptionMI, IFNet as NB-087 fusion members | open (not run) | gate A or B per architecture | |
 
 NB-027's package was accepted by Codabench warm-up at approximately `0.43`
 cell-mean balanced accuracy. NB-032's OAS package has subsequently been
