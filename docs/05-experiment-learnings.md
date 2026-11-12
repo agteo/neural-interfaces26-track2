@@ -400,3 +400,17 @@ warm-up tuning or another unprincipled ensemble sweep.
 - Lesson: the session's own data holds a large gain, but self-training cannot
   reach it, because the confident windows teach the model what it already
   predicts. Further label-free adaptation is unlikely to add more than +0.01.
+
+## Stacking and new architectures add nothing (NB-098a, NB-099; 2026-11-11 to 11-12)
+
+- NB-098a: stacking the 36 nets with balanced covbal adaptation gave LOSO
+  +0.008 (3/8), known +0.015 (2/4), no better than either part alone. Levers
+  worth about +0.01 each do not add; they are within noise of each other.
+- NB-099: IFNet and ATCNet (braindecode) as a seventh fusion member add +0.004
+  and +0.002 LOSO. Alone they are far weaker than the NB-083 nets (IFNet
+  -0.048, ATCNet -0.116) although their errors differ (about 9% of windows
+  right where the nets are wrong). With 2,655 training windows, small,
+  constrained models win; Deep4Net and EEGInceptionMI (larger) were not run.
+- After the Nov 10 rerun NB-084 scores 0.734 sealed (was 0.737); the board top
+  is 0.846, 5th 0.819. Twelve experiments since NB-087 moved development
+  performance by at most about +-0.01; NB-087 remains the best package.

@@ -1,6 +1,6 @@
 # NB-099 — screen four untried architectures as fusion members
 
-Status: OPEN 2026-11-11 (script written and smoke-tested, not run).
+Status: IFNet and ATCNet run 2026-11-12, gates FAILED: fusion member IFNet LOSO +0.0043 (5/8), known +0.0053 (3/4); ATCNet +0.0015 / +0.0056. Alone (AdaBN) IFNet -0.048, ATCNet -0.116 vs the NB-083 nets. Deep4Net and EEGInceptionMI not run.
 
 ## Why
 
