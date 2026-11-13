@@ -293,3 +293,21 @@ Plan only: `experiments/configs/NB-089-external-mental-task-data.md`. Phase 0
 licence, `pip install "moabb>=1.7.1"` into `.venv`. Phase A
 `run_nb089a_build_external_cache.py` (to write), Phase B
 `run_nb089_external_joint_training.py` (to write), Phase C NB-090 final fit.
+
+## Phase 26 - per-run urn prior (NB-100)
+
+`run_nb100_run_urn_prior.py` (saved outputs only, CPU, under a minute)
+applies an exact causal per-run urn prior to the NB-087 output. Primary: nominal
+schedule 36,36,30,30,30,30, tau 1. See `experiments/configs/NB-100-run-urn-prior.md`.
+Outcome (2026-11-13): FAILED (LOSO +0.0025, 5/8; known +0.0106, 3/4). True
+boundaries +0.0067 / +0.0210. Closed; no boundary detector. NB-087 remains the
+held base. Next: NB-101 / NB-102 shared feature cache.
+
+## Phase 27 - phase-connectivity branch (NB-101)
+
+`build_nb101_feature_cache.py` (shared with NB-102; covariance reproduction
+check) and `run_nb101_phase_connectivity.py` (covbal pipeline on Re of the
+phase-locking matrix; about 2 min CPU). See
+`experiments/configs/NB-101-phase-connectivity.md`. Outcome (2026-11-13):
+FAILED (LOSO -0.0002, 4/8; known +0.0051, 2/4); branch alone 0.492 vs covbal
+0.551. Closed. Next: NB-102.

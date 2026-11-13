@@ -96,6 +96,8 @@ scores when choosing a package candidate.
 | NB-097b | upper bound: fine-tune the nets' final layer per session (true / pseudo labels) | analysis, negative for deployment | true labels fused LOSO `+0.020` (8/8), W10 `+0.033`; pseudo-labels `-0.003`; both branches true `+0.075` | information is there, own predictions cannot unlock it |
 | NB-098a | stack: 36 nets + NB-096 bal_W3 adapted covbal, scored from saved outputs | analysis, FAILED | LOSO `+0.0077` (3/8), known `+0.0147` (2/4); parts alone `+0.011` / `+0.003` | small levers do not add; within noise |
 | NB-099 | screen Deep4Net, ATCNet, EEGInceptionMI, IFNet as NB-087 fusion members | IFNet and ATCNet run, FAILED | fusion member: IFNet LOSO `+0.0043` (5/8), known `+0.0053`; ATCNet `+0.0015` / `+0.0056`; alone `-0.048` and `-0.116` | newer architectures are weaker alone on 2,655 windows |
+| NB-100 | per-run cue balance as a causal urn prior on the NB-087 output (nominal 36,36,30x4 schedule) | analysis, FAILED | primary LOSO `+0.0025` (5/8), known `+0.0106` (3/4); true boundaries `+0.0067` / `+0.0210`; true-label ceiling `+0.0208` / `+0.0076` | run balance is worth about +0.01; even known boundaries do not reach the LOSO bar |
+| NB-101 | phase-locking branch (Re of the 41 x 41 phase-locking matrix per band, covbal pipeline) as a fusion member | FAILED | fusion 0.3 cb + 0.1 new: LOSO `-0.0002` (4/8), known `+0.0051` (2/4); alone `0.492` LOSO vs covbal `0.551` | phase alone is weaker than power and adds nothing to the blend |
 
 NB-027's package was accepted by Codabench warm-up at approximately `0.43`
 cell-mean balanced accuracy. NB-032's OAS package has subsequently been

@@ -414,3 +414,36 @@ warm-up tuning or another unprincipled ensemble sweep.
 - After the Nov 10 rerun NB-084 scores 0.734 sealed (was 0.737); the board top
   is 0.846, 5th 0.819. Twelve experiments since NB-087 moved development
   performance by at most about +-0.01; NB-087 remains the best package.
+
+## Per-run cue balance is a small lever (NB-100; 2026-11-13)
+
+- An exact urn filter (10 or 12 cues per class per run, drawn without
+  replacement) on the NB-087 output, with run boundaries taken from a nominal
+  36, 36, 30, 30, 30, 30 schedule, gives LOSO +0.003 (5/8) and known +0.011
+  (3/4). Gate failed.
+- With true run boundaries (not deployable) it gives LOSO +0.007 and known
+  +0.021, so a run-boundary detector could add at most about +0.004 LOSO over
+  the nominal schedule. Shifting the schedule 3 or 6 windows earlier (short
+  first run) does as well as true boundaries on the known sessions.
+- Feeding the true labels into the urn helps LOSO (+0.021, 6/8) but hurts on
+  3 of the 4 known sessions (known +0.008). The likely reason, not yet checked:
+  the fused, equalised probabilities are soft, so a sharp prior near the end of
+  a run overrides correct predictions. Lowering tau would sharpen them, but that
+  would be tuning after the gate.
+- Lesson: balancing per run is about six times tighter than balancing over the
+  whole stream, but it adds about as little (+0.01). Label-free use of cue
+  balance looks exhausted at the stream and run level.
+
+## Phase locking adds nothing to the fusion (NB-101; 2026-11-13)
+
+- A branch on amplitude-free phase locking (real part of the 41 x 41 complex
+  phase-locking matrix per band, through the unchanged covbal pipeline) scores
+  0.492 LOSO alone, against 0.551 for covbal, so it carries real
+  information (bar 0.40).
+- In the fusion (0.3 covbal + 0.1 phase) it gives LOSO -0.000 (4/8), known
+  +0.005 (2/4). It is right on about 9.5% of windows where NB-087 is wrong but
+  wrong on 28-33% where NB-087 is right, so its new information is too
+  weak to change fused decisions.
+- Lesson: a different signal type is not enough. A branch also has to come
+  close to the existing members on its own; at 0.06 below covbal it only adds
+  noise.

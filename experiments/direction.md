@@ -761,3 +761,21 @@ measured, 22 interpolated. Within-BNCI leave-one-subject-out with the balanced
 causal covariance pipeline: 0.4656 (chance 0.333, bar 0.40). Next: Phase B,
 joint training of the six BatchNorm families with the external subjects as
 extra balanced groups, under the pre-declared gate.
+
+### Outcome of NB-100 (2026-11-13)
+
+Per-run urn prior on the NB-087 output, nominal run schedule: LOSO +0.0025
+(5/8), known +0.0106 (3/4); gate failed. Under the pre-declared stop rule, step
+b (true boundaries) clears the known bar (+0.021, 3/4) but not the LOSO bar
+(+0.007), so a run-boundary detector is the only follow-up. It is not built:
+its ceiling is step b, which gains only about +0.004 LOSO over the nominal
+schedule. NB-087 remains the held base. Next: NB-101 / NB-102 (phase
+connectivity and time-delay covariance branches, shared feature cache).
+
+### Outcome of NB-101 (2026-11-13)
+
+Phase-locking branch (Re P, covbal pipeline) as a fourth fusion member: LOSO
+-0.0002 (4/8), known +0.0051 (2/4); gate failed. Alone 0.492 LOSO (covbal
+0.551). The 82 x 82 Re/Im sensitivity variant is not run: it cannot be
+promoted and the primary shows no signal. NB-087 remains the held base. Next:
+NB-102 (time-delay covariance), whose features the shared cache already builds.
