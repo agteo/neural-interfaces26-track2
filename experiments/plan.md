@@ -311,3 +311,11 @@ phase-locking matrix; about 2 min CPU). See
 `experiments/configs/NB-101-phase-connectivity.md`. Outcome (2026-11-13):
 FAILED (LOSO -0.0002, 4/8; known +0.0051, 2/4); branch alone 0.492 vs covbal
 0.551. Closed. Next: NB-102.
+
+## Phase 28 - time-delay covariance branch (NB-102)
+
+`run_nb102_delay_covariance.py` (shared cache `--feature delay`; covbal
+pipeline on 82 x 82 delay-embedded OAS covariances; about 1-1.5 h CPU, 4.5 GB).
+See `experiments/configs/NB-102-delay-covariance.md`. Outcome (2026-11-13):
+FAILED (LOSO +0.0054, 5/8; known +0.0091, 3/4). Branch alone 0.581 / 0.620 vs
+covbal 0.551 / 0.565. NB-100 to NB-102 all closed; NB-087 remains the held base.

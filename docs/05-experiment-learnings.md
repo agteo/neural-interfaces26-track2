@@ -447,3 +447,21 @@ warm-up tuning or another unprincipled ensemble sweep.
 - Lesson: a different signal type is not enough. A branch also has to come
   close to the existing members on its own; at 0.06 below covbal it only adds
   noise.
+
+## Lagged covariance beats covbal alone but not inside the fusion (NB-102; 2026-11-13)
+
+- Stacking each band-limited window with a delayed copy (lags 12, 5, 3, 2, 1,
+  1, 1 samples) and taking the 82 x 82 OAS covariance, through the unchanged
+  covbal pipeline, scores 0.581 LOSO alone (covbal 0.551, 6/8 up) and 0.620
+  known (covbal 0.565, 4/4). It is the first feature since NB-065 that beats
+  covbal on its own.
+- As a fourth member (0.3 covbal + 0.1 delay) it gives LOSO +0.005 (5/8),
+  known +0.009 (3/4): gate failed. Moving more weight to it (0.2 / 0.2,
+  sensitivity) gives +0.008 (6/8) / +0.020 (4/4), just short of gate B.
+- It is wrong on 20% of windows where NB-087 is right (NB-101 was wrong on
+  28-33%), and right on about 10% where NB-087 is wrong.
+- Lesson: amplitude-weighted lagged coupling holds information that
+  zero-lag covariance lacks; phase alone (NB-101) does not. The open question
+  is whether the delay branch should replace covbal rather than be added to it.
+  That would be a new, pre-declared experiment, chosen after seeing these
+  units, so it would be weak evidence.

@@ -98,6 +98,7 @@ scores when choosing a package candidate.
 | NB-099 | screen Deep4Net, ATCNet, EEGInceptionMI, IFNet as NB-087 fusion members | IFNet and ATCNet run, FAILED | fusion member: IFNet LOSO `+0.0043` (5/8), known `+0.0053`; ATCNet `+0.0015` / `+0.0056`; alone `-0.048` and `-0.116` | newer architectures are weaker alone on 2,655 windows |
 | NB-100 | per-run cue balance as a causal urn prior on the NB-087 output (nominal 36,36,30x4 schedule) | analysis, FAILED | primary LOSO `+0.0025` (5/8), known `+0.0106` (3/4); true boundaries `+0.0067` / `+0.0210`; true-label ceiling `+0.0208` / `+0.0076` | run balance is worth about +0.01; even known boundaries do not reach the LOSO bar |
 | NB-101 | phase-locking branch (Re of the 41 x 41 phase-locking matrix per band, covbal pipeline) as a fusion member | FAILED | fusion 0.3 cb + 0.1 new: LOSO `-0.0002` (4/8), known `+0.0051` (2/4); alone `0.492` LOSO vs covbal `0.551` | phase alone is weaker than power and adds nothing to the blend |
+| NB-102 | time-delay covariance branch ([x(t); x(t+lag)] 82 x 82 OAS per band, covbal pipeline) as a fusion member | FAILED | fusion 0.3 cb + 0.1 new: LOSO `+0.0054` (5/8), known `+0.0091` (3/4); alone `0.581` / `0.620` vs covbal `0.551` / `0.565` | first feature that beats covbal alone; adding it at weight 0.1 is too small a change |
 
 NB-027's package was accepted by Codabench warm-up at approximately `0.43`
 cell-mean balanced accuracy. NB-032's OAS package has subsequently been

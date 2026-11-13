@@ -779,3 +779,15 @@ Phase-locking branch (Re P, covbal pipeline) as a fourth fusion member: LOSO
 0.551). The 82 x 82 Re/Im sensitivity variant is not run: it cannot be
 promoted and the primary shows no signal. NB-087 remains the held base. Next:
 NB-102 (time-delay covariance), whose features the shared cache already builds.
+
+### Outcome of NB-102 and the NB-100 to NB-102 block (2026-11-13)
+
+NB-102 time-delay covariance as a fourth fusion member: LOSO +0.0054 (5/8),
+known +0.0091 (3/4); gate failed. The branch alone beats covbal alone (LOSO
++0.029, 6/8; known +0.055, 4/4), the first such feature since NB-065. The
+0.2 / 0.2 sensitivity fusion reaches +0.008 / +0.020 (4/4), just short of
+gate B, and cannot be promoted. All three handover experiments (NB-100, NB-101,
+NB-102) failed; NB-087 remains the best candidate. A possible follow-up, not
+built: replace covbal with the delay branch (0.4 delay + 0.1 ms + 0.5 nets),
+pre-declared, with a re-fit at a different C as the confirmation. It was
+chosen after seeing these units, so even a pass would be weak evidence.
