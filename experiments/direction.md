@@ -791,3 +791,13 @@ NB-102) failed; NB-087 remains the best candidate. A possible follow-up, not
 built: replace covbal with the delay branch (0.4 delay + 0.1 ms + 0.5 nets),
 pre-declared, with a re-fit at a different C as the confirmation. It was
 chosen after seeing these units, so even a pass would be weak evidence.
+
+### Outcome of NB-103 (2026-11-13)
+
+Swapping covbal for the NB-102 delay branch (weights unchanged) passes gate B:
+LOSO +0.0066 (6/8), known +0.0225 (4/4); the pre-declared confirmation re-fit
+at C 3e-4 also passes (+0.0066 / +0.0238, 3/4). It is the first pass since
+NB-087. It is post hoc and small for new participants, so it goes to the user
+as a packaging decision. A package would carry the 82 x 82 delay features in
+`submission.py` with a causal per-session reference and `reset_state()`, and
+must pass the NB-087 verification and the official replay.

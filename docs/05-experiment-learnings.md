@@ -465,3 +465,18 @@ warm-up tuning or another unprincipled ensemble sweep.
   is whether the delay branch should replace covbal rather than be added to it.
   That would be a new, pre-declared experiment, chosen after seeing these
   units, so it would be weak evidence.
+
+## Swapping covbal for the delay branch passes gate B (NB-103; 2026-11-13)
+
+- With the NB-087 weights unchanged, putting the NB-102 time-delay covariance
+  branch in place of covbal (0.4 delay + 0.1 ms + 0.5 nets, then prior
+  equalisation) gives LOSO +0.007 (6/8) and known +0.023 (4/4). A re-fit at
+  C 3e-4 gives +0.007 (6/8) / +0.024 (3/4). Both pass gate B; the first pass
+  since NB-087.
+- Most of the gain is on the known participants' later sessions (P04 +0.03 to
+  +0.05). For new participants (LOSO) it is +0.007, within about 1.3 SE.
+- Caveat: the swap was chosen after seeing the NB-102 units, and the gate is
+  passed by small margins. Expected sealed gain over NB-087 is about +0.01.
+- Lesson: a stronger single branch helps more as a replacement than as an
+  extra member. The blend gains little from a fourth correlated member, but
+  more from a better version of an existing one.

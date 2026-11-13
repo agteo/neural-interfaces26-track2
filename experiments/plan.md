@@ -319,3 +319,11 @@ pipeline on 82 x 82 delay-embedded OAS covariances; about 1-1.5 h CPU, 4.5 GB).
 See `experiments/configs/NB-102-delay-covariance.md`. Outcome (2026-11-13):
 FAILED (LOSO +0.0054, 5/8; known +0.0091, 3/4). Branch alone 0.581 / 0.620 vs
 covbal 0.551 / 0.565. NB-100 to NB-102 all closed; NB-087 remains the held base.
+
+## Phase 29 - delay branch in place of covbal (NB-103)
+
+`run_nb103_delay_swap.py` (scores from NB-102 outputs; `--refit` re-fits the
+delay branch at C 3e-4 for confirmation, about 1-1.5 h CPU). See
+`experiments/configs/NB-103-delay-swap.md`. Outcome (2026-11-13): PASSED gate B
+(LOSO +0.0066, 6/8; known +0.0225, 4/4); confirmation +0.0066 / +0.0238 (3/4).
+Packaging is the user decision.

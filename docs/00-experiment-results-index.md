@@ -99,6 +99,7 @@ scores when choosing a package candidate.
 | NB-100 | per-run cue balance as a causal urn prior on the NB-087 output (nominal 36,36,30x4 schedule) | analysis, FAILED | primary LOSO `+0.0025` (5/8), known `+0.0106` (3/4); true boundaries `+0.0067` / `+0.0210`; true-label ceiling `+0.0208` / `+0.0076` | run balance is worth about +0.01; even known boundaries do not reach the LOSO bar |
 | NB-101 | phase-locking branch (Re of the 41 x 41 phase-locking matrix per band, covbal pipeline) as a fusion member | FAILED | fusion 0.3 cb + 0.1 new: LOSO `-0.0002` (4/8), known `+0.0051` (2/4); alone `0.492` LOSO vs covbal `0.551` | phase alone is weaker than power and adds nothing to the blend |
 | NB-102 | time-delay covariance branch ([x(t); x(t+lag)] 82 x 82 OAS per band, covbal pipeline) as a fusion member | FAILED | fusion 0.3 cb + 0.1 new: LOSO `+0.0054` (5/8), known `+0.0091` (3/4); alone `0.581` / `0.620` vs covbal `0.551` / `0.565` | first feature that beats covbal alone; adding it at weight 0.1 is too small a change |
+| NB-103 | replace covbal by the NB-102 delay branch in the NB-087 fusion (0.4 delay + 0.1 ms + 0.5 nets) | PASSED (gate B, with confirmation) | LOSO `+0.0066` (6/8), known `+0.0225` (4/4); re-fit at C 3e-4: `+0.0066` (6/8) / `+0.0238` (3/4) | first pass since NB-087; small and post hoc, so a user decision |
 
 NB-027's package was accepted by Codabench warm-up at approximately `0.43`
 cell-mean balanced accuracy. NB-032's OAS package has subsequently been

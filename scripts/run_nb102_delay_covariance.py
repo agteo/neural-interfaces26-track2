@@ -40,7 +40,7 @@ PRIMARY = "delay"
 VARIANTS = {"delay": ("delay", slice(None)), "delay_lag1": ("delay_lag1", slice(None)), "delay_b5": ("delay", slice(0, 5))}
 
 
-def run_unit(variant, scope, name, splits, subj, cache, un, out_dir):
+def run_unit(variant, scope, name, splits, subj, cache, un, out_dir, C=1e-3):
     path = out_dir / f"{name}.npz"
     if path.exists():
         print("skip", variant, name, flush=True); return
@@ -58,7 +58,7 @@ def run_unit(variant, scope, name, splits, subj, cache, un, out_dir):
     del logc, cov
     t1 = time.time()
     mu, sd = X[train].mean(0), X[train].std(0) + 1e-6; X -= mu; X /= sd
-    h = LogisticRegression(C=1e-3, max_iter=500).fit(X[train], d["y"][train], sample_weight=group_weights(d["subject"][train]))
+    h = LogisticRegression(C=C, max_iter=500).fit(X[train], d["y"][train], sample_weight=group_weights(d["subject"][train]))
     p = proba(h, X[held]); yh = d["y"][held]; del X
     us = [un[name]] if scope == "loso" else [un[k] for k in KNOWN]
     assert np.array_equal(np.concatenate([u[2] for u in us]), yh), f"{name}: order mismatch with units()"
