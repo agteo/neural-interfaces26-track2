@@ -327,3 +327,11 @@ delay branch at C 3e-4 for confirmation, about 1-1.5 h CPU). See
 `experiments/configs/NB-103-delay-swap.md`. Outcome (2026-11-13): PASSED gate B
 (LOSO +0.0066, 6/8; known +0.0225, 4/4); confirmation +0.0066 / +0.0238 (3/4).
 Packaging is the user decision.
+
+## Phase 30 - order-3 delay embedding (NB-104)
+
+`build_nb101_feature_cache.py --feature delay3` (123 x 123, .npy) and
+`run_nb104_multilag_delay.py` (band-by-band featurize; about 17 min CPU, 5 GB).
+See `experiments/configs/NB-104-multilag-delay.md`. Outcome (2026-11-14): gate B
+passed vs NB-087 (LOSO +0.0105, known +0.0315); selection vs NB-103 not met
+(LOSO +0.0039 < +0.005). NB-103 stays the candidate.

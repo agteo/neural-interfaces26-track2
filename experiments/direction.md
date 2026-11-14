@@ -801,3 +801,11 @@ NB-087. It is post hoc and small for new participants, so it goes to the user
 as a packaging decision. A package would carry the 82 x 82 delay features in
 `submission.py` with a causal per-session reference and `reset_state()`, and
 must pass the NB-087 verification and the official replay.
+
+### Outcome of NB-104 (2026-11-14)
+
+Order-3 delay embedding in place of covbal passes gate B vs NB-087 (LOSO
++0.0105, 6/8; known +0.0315, 4/4) but misses the pre-declared selection bar vs
+NB-103 (LOSO +0.0039 < +0.005; known +0.009). By the rule NB-103 stays the
+package candidate; NB-104 is recorded as a near-equivalent alternative. The
+packaging decision is the user's.

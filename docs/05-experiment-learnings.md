@@ -480,3 +480,15 @@ warm-up tuning or another unprincipled ensemble sweep.
 - Lesson: a stronger single branch helps more as a replacement than as an
   extra member. The blend gains little from a fourth correlated member, but
   more from a better version of an existing one.
+
+## Order-3 delay embedding: better on paper, not separable from order 2 (NB-104; 2026-11-14)
+
+- Order-3 embedding [x(t); x(t + tau); x(t + 2 tau)] (123 x 123 per band) in
+  place of covbal: vs NB-087 LOSO +0.0105 (6/8), known +0.0315 (4/4), gate B
+  passed. It is the best development score so far.
+- Against the NB-103 order-2 swap it gains +0.004 LOSO (SE 0.005, 4/8) and
+  +0.009 known (3/4), below the pre-declared +0.005 LOSO selection bar. Alone it
+  is about level with the order-2 branch (+0.002 LOSO, 3/8).
+- Lesson: most of the lag information is already in the first lag. Higher
+  orders add little on 2,655 windows, at 2.2x the features. The cost was
+  modest (17 min CPU, 5 GB) because the matrix work was split by band.

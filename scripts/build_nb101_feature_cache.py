@@ -11,6 +11,8 @@ Features (one file each, resumable):
   delay       NB-102 primary.  OAS covariance (cache estimator) of [x(t); x(t + lag)], lag per band
               12, 5, 3, 2, 1, 1, 1 samples.  (N, 7, 82, 82).
   delay_lag1  NB-102 sensitivity, lag 1 in every band.
+  delay3      NB-104 primary.  Order-3 embedding [x(t); x(t + lag); x(t + 2 lag)], lags as delay, OAS
+              covariance (123 x 123), saved as feat_delay3.npy (1.1 GB, memory-mappable) + _meta.npz.
 
 Built-in check, always run first: recomputing the plain OAS covariance from the raw cache must
 reproduce outputs/NB-036/oas_cov_run.npz (correlation > 0.9999 overall and per band); otherwise stop.
@@ -33,8 +35,10 @@ COV_CACHE, RAW_CACHE = O / "NB-036/oas_cov_run.npz", O / "NB-056/raw_all.npz"
 SPLITS = ("train", "val", "test")
 META = ("y", "subject", "record", "stream", "context", "onset", "run")
 SFREQ, N_TIMES, EDGE, SHRINK = 120.0, 480, 30, 0.05
-LAGS = {"delay": (12, 5, 3, 2, 1, 1, 1), "delay_lag1": (1,) * 7}
-FEATURES = ("phase_re", "phase_reim", "delay", "delay_lag1")
+LAGS = {"delay": (12, 5, 3, 2, 1, 1, 1), "delay_lag1": (1,) * 7, "delay3": (12, 5, 3, 2, 1, 1, 1)}
+ORDER = {"delay": 2, "delay_lag1": 2, "delay3": 3}   # embedding order: [x(t); x(t + lag); ...; x(t + (order-1) lag)]
+FEATURES = ("phase_re", "phase_reim", "delay", "delay_lag1", "delay3")
+NPY = ("delay3",)                                     # saved as feat_{name}.npy (memory-mappable) + feat_{name}_meta.npz
 CHUNK = 64
 
 spec = importlib.util.spec_from_file_location("fb_oas", ROOT / "tracks/bci_decoding/solvers/filterbank_oas_logcov.py")
@@ -104,27 +108,37 @@ def feature_chunk(name, x, masks, check=False):
             M = P.real if name == "phase_re" else torch.cat([torch.cat([P.real, -P.imag], -1), torch.cat([P.imag, P.real], -1)], -2)
             M = (1 - SHRINK) * M + SHRINK * torch.eye(M.shape[-1], dtype=M.dtype)
         else:
-            lag = LAGS[name][b]; xf = torch.fft.irfft(S * m, n=N_TIMES, dim=-1)
-            M = oas(torch.cat([xf[..., :N_TIMES - lag], xf[..., lag:]], 1))
+            lag, k = LAGS[name][b], ORDER[name]; xf = torch.fft.irfft(S * m, n=N_TIMES, dim=-1); L = N_TIMES - (k - 1) * lag
+            M = oas(torch.cat([xf[..., j * lag:j * lag + L] for j in range(k)], 1))
         out.append(M.float())
     return torch.stack(out, 1).numpy()
 
 
 def build(name, d, xr, masks):
-    path = OUT / f"feat_{name}.npz"
+    path = OUT / (f"feat_{name}.npy" if name in NPY else f"feat_{name}.npz")
     if path.exists():
         print("skip", name, flush=True); return
-    t0 = time.time(); D = 41 if name == "phase_re" else 82
+    t0 = time.time(); D = 41 if name == "phase_re" else 41 * ORDER.get(name, 2)
     feat = np.empty((len(xr), len(BANDS), D, D), dtype=np.float32)
     for a in range(0, len(xr), CHUNK):
         feat[a:a + CHUNK] = feature_chunk(name, xr[a:a + CHUNK], masks, check=a == 0)
-    ev = np.linalg.eigvalsh(feat[:: max(1, len(feat) // 200)].astype(np.float64))
+    smp = feat[:: max(1, len(feat) // 200)].astype(np.float64); ev = np.linalg.eigvalsh(smp)
     print(f"{name}: shape {feat.shape}, min eigenvalue over a 1/{max(1, len(feat) // 200)} sample {ev.min():.3e}, "
-          f"symmetric {np.abs(feat - feat.transpose(0, 1, 3, 2)).max():.1e}", flush=True)
+          f"symmetric {np.abs(smp - smp.transpose(0, 1, 3, 2)).max():.1e}", flush=True)
     assert ev.min() > 0, f"{name}: not SPD"
-    tmp = path.with_name(path.stem + ".tmp.npz")
-    np.savez(tmp, feat=feat, split=d["split"], bands=np.array(BANDS), **{n: d[n] for n in META})
-    os.replace(tmp, path); print("saved", path, f"{time.time() - t0:.0f}s", flush=True)
+    if name in NPY:  # metadata first, then the big array; the .npy appearing marks completion
+        mp = OUT / f"feat_{name}_meta.npz"; tmpm = mp.with_name(mp.stem + ".tmp.npz")
+        np.savez(tmpm, split=d["split"], bands=np.array(BANDS), lags=np.array(LAGS[name]), order=ORDER[name], **{n: d[n] for n in META})
+        os.replace(tmpm, mp)
+        tmp = path.with_name(path.stem + ".tmp.npy")
+        with open(tmp, "wb") as fh:
+            np.save(fh, feat)
+        os.replace(tmp, path)
+    else:
+        tmp = path.with_name(path.stem + ".tmp.npz")
+        np.savez(tmp, feat=feat, split=d["split"], bands=np.array(BANDS), **{n: d[n] for n in META})
+        os.replace(tmp, path)
+    print("saved", path, f"{time.time() - t0:.0f}s", flush=True)
 
 
 def main():

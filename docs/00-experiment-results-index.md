@@ -100,6 +100,7 @@ scores when choosing a package candidate.
 | NB-101 | phase-locking branch (Re of the 41 x 41 phase-locking matrix per band, covbal pipeline) as a fusion member | FAILED | fusion 0.3 cb + 0.1 new: LOSO `-0.0002` (4/8), known `+0.0051` (2/4); alone `0.492` LOSO vs covbal `0.551` | phase alone is weaker than power and adds nothing to the blend |
 | NB-102 | time-delay covariance branch ([x(t); x(t+lag)] 82 x 82 OAS per band, covbal pipeline) as a fusion member | FAILED | fusion 0.3 cb + 0.1 new: LOSO `+0.0054` (5/8), known `+0.0091` (3/4); alone `0.581` / `0.620` vs covbal `0.551` / `0.565` | first feature that beats covbal alone; adding it at weight 0.1 is too small a change |
 | NB-103 | replace covbal by the NB-102 delay branch in the NB-087 fusion (0.4 delay + 0.1 ms + 0.5 nets) | PASSED (gate B, with confirmation) | LOSO `+0.0066` (6/8), known `+0.0225` (4/4); re-fit at C 3e-4: `+0.0066` (6/8) / `+0.0238` (3/4) | first pass since NB-087; small and post hoc, so a user decision |
+| NB-104 | order-3 delay embedding [x(t); x(t+tau); x(t+2tau)], 123 x 123 per band, in place of covbal | gate B passed, selection NOT met | vs NB-087: LOSO `+0.0105` (6/8), known `+0.0315` (4/4); vs NB-103: `+0.0039` (4/8) / `+0.0090` (3/4), needed `+0.005` LOSO | numerically best, but not separable from NB-103; NB-103 stays the candidate |
 
 NB-027's package was accepted by Codabench warm-up at approximately `0.43`
 cell-mean balanced accuracy. NB-032's OAS package has subsequently been
