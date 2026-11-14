@@ -809,3 +809,32 @@ Order-3 delay embedding in place of covbal passes gate B vs NB-087 (LOSO
 NB-103 (LOSO +0.0039 < +0.005; known +0.009). By the rule NB-103 stays the
 package candidate; NB-104 is recorded as a near-equivalent alternative. The
 packaging decision is the user's.
+
+### NB-105 sealed result (2026-11-14)
+
+The NB-103 package (NB-105) scores 0.752 sealed (rank 102; NB-084 0.734). That
+matches development, but the gap to the top 5 (about 0.82) is still about 0.07,
+and seven days remain. 4 of 7 submissions are used, so 3 remain (one per day).
+Incremental fusion and decision-layer changes are worth about +0.01 each. The
+next direction is under review.
+
+### Next: NB-106 and NB-107 (2026-11-14)
+
+A Fable review concluded that the gap is in the representation. Even with true
+labels, per-session adaptation adds at most +0.075, so more adaptation or fusion
+tuning cannot reach the top 10. Two tests follow, both against NB-103:
+- NB-107, a pretrained REVE backbone under the current protocol (frozen probe
+  plus an LP-FT fine-tune, staged on S1, S4 and known). It is the only lever with
+  a plausible +0.03 or more.
+- NB-106, a signed low-frequency time-domain branch, the one information source
+  not yet tested. It is cheap, and probably worth nothing.
+Development gains over-predict sealed gains (a gate B pass is worth roughly its
+LOSO gain), so slots are held until something clears gate A, with one slot kept
+for a final package by Nov 20. The user chooses the run order.
+
+### Outcome of NB-106 (2026-11-15)
+
+The signed low-frequency branch FAILED: 0.459 alone (precondition 0.50); as a
+member, LOSO +0.005 and known -0.006 vs NB-103. Starting the band at 1 Hz gives
+0.389, so evoked or time-locked content is not the missing source. NB-107
+(REVE) is next; NB-103 remains the submitted best.

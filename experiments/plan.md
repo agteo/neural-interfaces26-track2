@@ -335,3 +335,30 @@ Packaging is the user decision.
 See `experiments/configs/NB-104-multilag-delay.md`. Outcome (2026-11-14): gate B
 passed vs NB-087 (LOSO +0.0105, known +0.0315); selection vs NB-103 not met
 (LOSO +0.0039 < +0.005). NB-103 stays the candidate.
+
+## Phase 31 - NB-103 package (NB-105)
+
+`scripts/run_nb103_final_fit.py` (delay head, all public windows; checks 1-3),
+`scripts/verify_nb103_package.py`, then
+`scripts/replay_official_stream.py --package submissions/NB-103-delay-adabn-prior`
+with TRACK2_DATA_DIR set. See `docs/14-nb103-delay-adabn-prior-package.md`.
+Outcome (2026-11-14): submitted, SEALED 0.752, rank 102 (NB-084 0.734).
+4 of 7 sealed submissions used.
+
+## Phase 32 - signed low-frequency branch (NB-106)
+
+`run_nb106_time_domain_branch.py` (0-8 Hz signed waveform at 20 Hz, causal per-session
+re-centring, covbal-style LR; CPU, about 10 min). Member 0.3 delay + 0.1 td + 0.1 ms +
+0.5 nets vs NB-103; precondition td alone LOSO >= 0.50; gate A or B. See
+`experiments/configs/NB-106-time-domain-branch.md`.
+
+## Phase 33 - pretrained REVE screen (NB-107)
+
+`run_nb107_reve_screen.py`: frozen-probe arms (secondary) and an LP-FT fine-tune
+(primary), member 0.35 delay + 0.1 ms + 0.35 nets + 0.2 REVE vs NB-103. Stage 1 on
+S1, S4 and known (ft alone >= 0.55 and member >= NB-103), then all folds and gate A
+or B. GPU. See `experiments/configs/NB-107-reve-screen.md`.
+
+Outcome of NB-106 (2026-11-15): FAILED. td alone 0.459 LOSO (precondition
+0.50 not met); member vs NB-103 LOSO +0.0051 (6/8), known -0.0064 (1/4).
+Closed. Next: NB-107.

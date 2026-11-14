@@ -492,3 +492,32 @@ warm-up tuning or another unprincipled ensemble sweep.
 - Lesson: most of the lag information is already in the first lag. Higher
   orders add little on 2,655 windows, at 2.2x the features. The cost was
   modest (17 min CPU, 5 GB) because the matrix work was split by band.
+
+## NB-103 sealed: 0.752 (NB-105 package; 2026-11-14)
+
+- The NB-103 package (delay branch in place of covbal, plus NB-087's
+  equalisation) scores 0.752 sealed, against 0.734 for NB-084. Rank 102: the
+  board moved, so 0.752 now sits further from the top 10 (0.813) than 0.737 did
+  at rank 55.
+- The sealed gain (+0.018) lies inside the development prediction (NB-087
+  +0.014 LOSO / +0.031 known over NB-084, plus NB-103 +0.007 / +0.023). The
+  development gates kept predicting the sealed direction. NB-087 was never
+  submitted, so the two parts cannot be separated.
+- The replay script needs TRACK2_DATA_DIR. Without it benchopt's get_data_path
+  fails with 'NoneType has no attribute get_setting'.
+- Lesson: decision-layer and branch tweaks give about +0.01 to +0.02 each. The
+  remaining gap of about 0.07 to the top 5 needs a different kind of change.
+
+## The signed slow waveform carries little (NB-106; 2026-11-15)
+
+- A signed 0-8 Hz waveform branch (41 x 80 at 20 Hz, causal per-session
+  re-centring, LR) scores 0.459 LOSO alone, below the 0.50 precondition
+  (delay 0.581, covbal 0.551). As a fusion member it gives LOSO +0.005 (6/8)
+  and known -0.006 (1/4): FAILED.
+- Starting the band at 1 Hz drops it to 0.389, close to chance (0.333), so
+  what signal there is lies in sub-1 Hz drift within the window. That drift
+  is uneven across subjects (S1 0.54, S9 0.51, S0 0.42).
+- Re-centring made no difference (+0.0055 / -0.0065 without it).
+- Lesson: phase-free power and lagged coupling already hold the usable
+  information. Time-locked or evoked content is not a missing source. That
+  leaves the representation itself (NB-107, pretrained REVE).
