@@ -36,6 +36,9 @@ first unit: run --arm probe first (one feature pass, then a minute per unit), th
 """
 import argparse, json, math, os, sys, time, warnings
 os.environ.setdefault("HF_HUB_OFFLINE", "1")                      # reve-base is in the local HF cache
+# run_nb095 / run_nb101 (imported below) setdefault CUDA_VISIBLE_DEVICES="" to hide the GPU; set it first
+if not os.environ.get("CUDA_VISIBLE_DEVICES"):
+    os.environ["CUDA_VISIBLE_DEVICES"] = "0"
 from pathlib import Path
 import numpy as np, pandas as pd, torch
 from torch import nn
@@ -274,6 +277,8 @@ def main():
     a = ap.parse_args(); un = {u[1]: u for u in units()}
     if not a.score_only:
         assert a.arm, "--arm probe or --arm ft"
+        assert a.arm == "probe" or dev.type == "cuda", "fine-tuning needs the GPU, but torch sees none: stop"
+        torch.set_num_threads(os.cpu_count() or 4)                   # undo the imports' 4-thread cap
         print("channels:", channel_names(), flush=True)
         d, x = load_raw(); del d["cov"]; cache = {"d": d, "x": x}
         print(f"windows {len(x)}, device {dev}", flush=True)

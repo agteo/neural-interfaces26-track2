@@ -838,3 +838,22 @@ The signed low-frequency branch FAILED: 0.459 alone (precondition 0.50); as a
 member, LOSO +0.005 and known -0.006 vs NB-103. Starting the band at 1 Hz gives
 0.389, so evoked or time-locked content is not the missing source. NB-107
 (REVE) is next; NB-103 remains the submitted best.
+
+### Outcome of NB-107 (2026-11-15)
+
+Pretrained REVE FAILED at stage 1. Fine-tuned REVE alone scored 0.491 over S1,
+S4 and the known sessions; as a member it scored -0.022 vs NB-103 and -0.043 on
+the known sessions (0/4). The frozen probes failed as well. Both
+representation-level levers from the Fable review are closed. NB-103 (sealed
+0.752) remains the best submitted model; the only candidate with a passed gate
+is NB-104 (order-3 delay: LOSO +0.0105, known +0.0315 vs NB-087). Six days and 3
+slots remain.
+
+### Outcome of NB-108 (2026-11-15)
+
+The REVE rescue (causal-aligned input, causal per-session BN head, light
+fine-tune, 2 seeds; designed with Fable after NB-107) FAILED stage 1: alone
+0.526 (< 0.58), member -0.026 vs NB-103 (0/6), known -0.035 (0/4). The adaptive
+head lifted REVE alone by about 0.03 but its errors overlap NB-103's wins. The
+REVE route is closed. NB-103 (sealed 0.752) remains the best submitted model;
+NB-104 packaging remains the only gated candidate. Six days and 3 slots remain.

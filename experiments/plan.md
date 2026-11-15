@@ -362,3 +362,17 @@ or B. GPU. See `experiments/configs/NB-107-reve-screen.md`.
 Outcome of NB-106 (2026-11-15): FAILED. td alone 0.459 LOSO (precondition
 0.50 not met); member vs NB-103 LOSO +0.0051 (6/8), known -0.0064 (1/4).
 Closed. Next: NB-107.
+
+Outcome of NB-107 (2026-11-15): FAILED at stage 1 (ft alone 0.491 < 0.55;
+member vs NB-103 -0.022, 1/6; known -0.043, 0/4). Frozen probes also failed
+(probe_chan -0.0055 / +0.0034). Closed.
+
+## Phase 34 - REVE rescue with a session-adaptive head (NB-108)
+
+`run_nb108_reve_session_adaptive.py`: causal-aligned input, REVE features ->
+causal per-session BatchNorm -> linear; LP 5 + FT 3 epochs, 2 seeds; GPU.
+Stage 1 on S1, S4, known (alone >= 0.58, member >= NB-103, known >= -0.01).
+See `experiments/configs/NB-108-reve-session-adaptive.md`.
+
+Outcome (2026-11-15): FAILED at stage 1 (alone 0.526; member -0.026, 0/6;
+known -0.035, 0/4). REVE route closed.

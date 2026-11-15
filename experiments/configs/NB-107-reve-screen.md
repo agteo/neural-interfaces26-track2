@@ -1,6 +1,6 @@
 # NB-107 — pretrained REVE under the current protocol (staged screen)
 
-Status: written 2026-11-14, not run.
+Status: CLOSED 2026-11-15, FAILED at stage 1. ft alone 0.491 over S1/S4/known (< 0.55); member vs NB-103 -0.022 (1/6), known -0.043 (0/4). Frozen probes FAIL (probe_chan -0.0055 / +0.0034). Measured: 202 s per ft unit on the GPU.
 
 ## Why
 

@@ -521,3 +521,37 @@ warm-up tuning or another unprincipled ensemble sweep.
 - Lesson: phase-free power and lagged coupling already hold the usable
   information. Time-locked or evoked content is not a missing source. That
   leaves the representation itself (NB-107, pretrained REVE).
+
+## Pretrained REVE does not help under the current protocol (NB-107; 2026-11-15)
+
+- The frozen REVE probe with the covbal head recipe scores 0.548 alone with
+  per-channel features (about covbal) and 0.472 with fully pooled features.
+  As a 0.2 member it gives LOSO -0.006 / -0.007 and known +0.003 / -0.014.
+- LP-FT fine-tuning (one seed, 202 s per unit on the 4060 Ti) memorises the
+  training set (loss 1e-4). On S1 it helps (member +0.049) but on S4 it
+  costs 0.010. On the known later sessions it costs 0.043 (0/4); alone it
+  scores 0.34 / 0.35 on P04, about chance. Stage 1 stopped: alone 0.491
+  over the screen units (< 0.55), member -0.022 (1/6).
+- Our nets survive P04's session drift because of alignment and causal
+  AdaBN. REVE has neither (LayerNorm, stateless), and it overfits 2,655
+  windows. One good fold (S1) was not representative.
+- Engineering: run_nb095 and run_nb101 set CUDA_VISIBLE_DEVICES="" when
+  imported. A GPU script that imports them must set the variable first, or
+  it silently runs on the CPU.
+
+## A session-adaptive head does not rescue REVE (NB-108; 2026-11-15)
+
+- Post-hoc rescue of NB-107, designed with Fable: causal per-session
+  alignment on the input, then pooled REVE features through a BatchNorm that
+  updates causally per session at test time (the AdaBN analogue), trained on
+  single-session batches; 5 head epochs, 3 light fine-tune epochs (encoder
+  lr 1e-5), 2 seeds.
+- Stage 1 failed all three bars: alone 0.526 over S1/S4/known (< 0.58),
+  member vs NB-103 -0.026 (0/6), known -0.035 (0/4). Worse as a member than
+  NB-107 (-0.022), although better alone (0.491).
+- The causal BN does help REVE alone (+0.029 vs plain BN; S4 0.436 vs 0.377,
+  P10 s2 0.654 vs 0.597), but P04's later sessions stay at 0.40 / 0.43.
+- REVE's errors are not complementary: it is wrong on 22-35% of the windows
+  NB-103 gets right and right on only 4-15% of those NB-103 gets wrong.
+- Lesson: on 2,655 windows the pretrained representation is weaker than our
+  own branches and carries no new information. Foundation-model route closed.
