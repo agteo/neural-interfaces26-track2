@@ -441,3 +441,7 @@ non-inferior (LOSO >= +0.005, known >= 0). Queued 2026-11-17 to start when >= 9 
 RAM is free. See `experiments/configs/NB-120-order4-delay.md`.
 
 Outcome of NB-120 (2026-11-17): FAILED (swap4 vs NB-110 -0.0006 / -0.0001). Order 3 stays.
+
+## Phase 43 - delay-embedded net (NB-121)
+
+`run_nb121_delay_input_net.py` (GPU, about 6 min): FAILED (+0.0049 / -0.0091 vs NB-110).

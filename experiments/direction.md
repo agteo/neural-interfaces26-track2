@@ -938,3 +938,8 @@ order-4 delay (NB-120), is queued for when RAM is free. Nothing submitted yet
 
 FAILED: order-4 delay adds nothing in the fusion (-0.0006 / -0.0001 vs NB-110).
 The three built ZIPs (NB-110, NB-116, NB-116b) stand; nothing submitted yet.
+
+### Outcome of NB-121 (2026-11-17)
+
+FAILED: a delay-embedded ShallowNet as a 7th family gives +0.0049 LOSO but -0.0091
+known (0/4). The three built ZIPs stand.

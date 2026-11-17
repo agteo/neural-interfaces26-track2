@@ -653,3 +653,13 @@ warm-up tuning or another unprincipled ensemble sweep.
   (-0.0006 / -0.0001) and costs -0.0055 on both scopes on the NB-116b stack.
 - Order 3 stays. With NB-112 to NB-120 closed, the delay branch and the
   decision layer are both exhausted on this data.
+
+## Delay-embedded input does not transfer to the nets (NB-121; 2026-11-17)
+
+- A single aligned ShallowNet on [x(t); x(t + 3)] (2 seeds, 20 s per net on
+  the GPU) is nearly as good alone as the 6-family net average on LOSO
+  (-0.009), but much weaker on P04's later sessions (s2 0.455 vs 0.549).
+- As a 7th family it adds +0.0049 LOSO (5/8) and costs -0.0091 known (0/4);
+  on the NB-116b stack -0.0170 known. Gate failed.
+- The lag structure that helps the covariance branch does not help the nets
+  across sessions: per-channel phase offsets seem to be session-specific.

@@ -117,6 +117,7 @@ scores when choosing a package candidate.
 | NB-118 | closed-loop prior equalisation, gamma 1.5 (NB-086's best known variant), on the NB-104 fusion | FAILED | vs NB-110 `+0.0039` / `+0.0013` (1/4); on NB-116b `-0.0014` / `-0.0040` | the old known gain does not carry over |
 | NB-119 | delay3 fusion weight 0.5 (nets 0.4) | FAILED | vs NB-110 `+0.0020` / `-0.0142` (0/4); on NB-116b `-0.0021` / `-0.0129` | the nets carry the known sessions; keep 0.4 |
 | NB-120 | order-4 delay embedding (164 x 164) in place of order 3 | FAILED | vs NB-110 `-0.0006` (6/8) / `-0.0001` (3/4); alone vs delay3 `+0.0034` / `+0.0016`; on NB-116b `-0.0055` / `-0.0055` | the embedding-order trend stops at 3 |
+| NB-121 | delay-embedded aligned ShallowNet ([x(t); x(t+3)], 82 ch) as a 7th net family | FAILED | vs NB-110 `+0.0049` (5/8) / `-0.0091` (0/4); on NB-116b `+0.0025` / `-0.0170`; alone near the 6-family nets on LOSO, weak on P04 s2 | delay input helps unseen subjects a little, hurts P04's later sessions |
 
 NB-027's package was accepted by Codabench warm-up at approximately `0.43`
 cell-mean balanced accuracy. NB-032's OAS package has subsequently been
