@@ -585,3 +585,44 @@ warm-up tuning or another unprincipled ensemble sweep.
   the weights stayed mild (max 1.46).
 - Lesson: within-session cues (scale, subject relevance, balance) add at
   most about +0.01 to the branch and almost nothing to the fusion.
+
+## The urn replicates; cue order and early windows hold a little (NB-112, NB-113; 2026-11-17)
+
+- NB-112: NB-100's per-run urn prior, unchanged, on the NB-104 fusion gives
+  LOSO +0.0025 (5/8), known +0.0068 (3/4). Gate failed, but the sign
+  replicates NB-100 on NB-087 (+0.003 / +0.011) on a different base.
+- NB-113, cue order (train + val labels, 60 runs, against 2,000 within-run
+  permutations, so the urn is already in the null): consecutive repeats are
+  rarer than chance (0.280 vs 0.312, outside the 95% range) and run-aligned
+  triplets are balanced more often (0.286 vs 0.245, just outside). The
+  structure is weak: a repeat is about 10% less likely than random.
+- NB-113, position: the first 30 windows of a stream score 0.035 (LOSO) and
+  0.071 (known) below the rest; P10 s3 loses 0.14 there. All adaptive state
+  (alignment, AdaBN, re-centring, equalisation) starts from the training
+  prior with weight 30, so early windows run on the least adapted model.
+
+## The package tolerates electrode faults (NB-114; 2026-11-17)
+
+- Zeroing Cz or C3, adding 10x noise to either, or bursting 5% of windows
+  costs the NB-110 package at most 0.004 cell-mean on four in-sample
+  streams. The 0.4-weight covariance branch does not collapse on a dead
+  channel (OAS shrinkage plus ridge keeps the matrix log bounded), and the
+  18 nets dilute any one member.
+- The channel audit flags TP7 and CP5 in several public sessions (subject 1
+  very low, z -12.8), but those sessions are already inside the dev scores.
+- In-sample streams make the stress optimistic; even so, a guard has nothing
+  to recover.
+
+## Temperature and cue transitions add nothing on their own (NB-115, NB-117; 2026-11-17)
+
+- NB-115: the delay3 head is overconfident across units (nested T 1.2-1.6),
+  but softening it before fusion costs -0.003 on both scopes: its sharpness
+  is part of why the fixed 0.4 weight works.
+- Post hoc only: with the urn on top, the tempered version gains +0.0027
+  (5/8) / +0.0076 (4/4) over the plain urn. This fits NB-100's note that
+  sharp probabilities override the urn prior. It was not pre-declared, so it
+  is a hypothesis, not a result.
+- NB-117: a first-order transition filter (P(repeat) about 0.28 in training
+  runs) moves the fusion by +0.0009 / -0.0013, and by +0.0009 / +0.0026 on
+  top of the urn. The cue-order structure NB-113 found is real but too weak
+  to change decisions.

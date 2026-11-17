@@ -889,3 +889,26 @@ more. About 5% to pass; the reference is now the NB-110 candidate.
 FAILED stage 1: known member vs NB-104 swap3 +0.0013 (1/4); own subject
 top-weighted in 2/4 streams (P10 yes, P04 no). Closed. NB-110 (built, ZIP held)
 remains the candidate.
+
+### Fable's final set; NB-112 and NB-113 (2026-11-17)
+
+Fable (third review) found no evaluation mismatch and recommends submitting
+NB-110 when 2+ slots remain, then cheap add-ons: NB-112 urn (gate fail, spare-slot
+bar met: +0.0025 / +0.0068), NB-113 audit (weak anti-repeat cue order; first-30
+deficit -0.035 / -0.071), NB-114 single-channel fault stress test, NB-115
+delay-head temperature.
+
+### NB-114 and NB-116 (2026-11-17)
+
+The NB-110 package tolerates single-electrode faults (cost <= 0.004), so no
+guard. NB-116 (NB-110 + per-run urn) is built and verified as a spare-slot
+candidate: same weights, +0.0025 / +0.0068 in development.
+
+NB-116 official replay ran cleanly (in-sample 1.000). ZIP:
+submissions/NB-104-delay3-urn-adabn-prior.zip, sha256
+AAA08B8485AA9802B51572547810F974E059C87F1BC5A7986026D6684C827AAB. Held.
+
+### NB-115 and NB-117 (2026-11-17)
+
+Both failed their gates. Post hoc, tempering delay3 helps the urn variant
+(+0.0027 / +0.0076, 4/4 known); not pre-declared.

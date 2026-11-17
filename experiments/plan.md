@@ -407,3 +407,20 @@ A or B, confirmation at C 3e-4. CPU, about 6 GB RAM, 25-35 min. See
 
 Outcome of NB-111 (2026-11-17): FAILED stage 1 (known member vs swap3 +0.0013,
 1/4; own subject top 2/4). Closed.
+
+## Phase 38 - urn on NB-104 and sequence/position audit (NB-112, NB-113)
+
+`run_nb112_urn_on_delay3.py` (score-only): gate FAIL vs NB-104 swap3 (+0.0025 /
++0.0068), spare-slot bar met. `run_nb113_sequence_position_audit.py`: weak
+anti-repeat order (P(repeat) 0.280 vs 0.312); first-30 windows -0.035 / -0.071.
+
+## Phase 39 - fault stress test and urn package (NB-114, NB-116)
+
+`run_nb114_channel_fault_audit.py`: faults cost <= 0.004; no guard recommended.
+NB-116 = NB-110 + urn: `submissions/NB-104-delay3-urn-adabn-prior` (same weights),
+`verify_nb116_package.py` (package == offline urn), then the official replay.
+
+## Phase 40 - delay temperature and transition filter (NB-115, NB-117)
+
+`run_nb115_delay_temperature.py`: FAILED (-0.0029 / -0.0027); post hoc with the urn
++0.0027 / +0.0076. `run_nb117_transition_filter.py`: FAILED (+0.0009 / -0.0013).
