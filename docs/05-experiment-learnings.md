@@ -555,3 +555,33 @@ warm-up tuning or another unprincipled ensemble sweep.
   NB-103 gets right and right on only 4-15% of those NB-103 gets wrong.
 - Lesson: on 2,655 windows the pretrained representation is weaker than our
   own branches and carries no new information. Foundation-model route closed.
+
+## Per-session scale of the delay branch is not the gap (NB-109; 2026-11-17)
+
+- One causal running scale per band and session (prior weight 30) on the
+  order-3 delay branch's tangent features. Held-session factors were
+  0.82-1.04 (S4 0.82: its features are larger than training).
+- Stop rule failed: on the known units the stretched branch alone moved
+  +0.0003 (1/4) against a +0.01 bar. On unseen subjects it helped a little
+  (LOSO alone +0.0054, 7/8), but in the fusion only +0.0017 / +0.0013 over
+  the NB-104 swap.
+- The NB-104 swap reproduced: +0.0039 LOSO, +0.0090 known vs NB-103.
+- The final nets were already fitted with subject-balanced weights
+  (run_nb069 / run_nb074 use group_weights), so Fable's final-fit
+  composition concern does not apply.
+- Lesson: AdaBN's known-session gain comes from per-channel normalisation
+  inside the nets, not from a global scale the covariance branch lacks.
+
+## Subject similarity does not steer the delay head (NB-111; 2026-11-17)
+
+- Causal refits of the order-3 delay head at windows 30/60/100/150, with
+  training subjects weighted by how close the session's raw (not
+  re-centred) mean log-covariance is to theirs (weights 0.5 to about 1.5).
+- Stage 1 failed: known member vs the NB-104 swap +0.0013 (1/4). The branch
+  alone gained a little (+0.0078, 3/4), which the fusion absorbs.
+- The mechanism half-worked: P10's later sessions picked P10's own first
+  session as most similar, but P04's picked subject 5 over P04's own. The
+  raw covariance identifies some participants across sessions, not all, and
+  the weights stayed mild (max 1.46).
+- Lesson: within-session cues (scale, subject relevance, balance) add at
+  most about +0.01 to the branch and almost nothing to the fusion.

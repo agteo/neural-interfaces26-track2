@@ -857,3 +857,35 @@ fine-tune, 2 seeds; designed with Fable after NB-107) FAILED stage 1: alone
 head lifted REVE alone by about 0.03 but its errors overlap NB-103's wins. The
 REVE route is closed. NB-103 (sealed 0.752) remains the best submitted model;
 NB-104 packaging remains the only gated candidate. Six days and 3 slots remain.
+
+### Next: NB-109 and NB-110 (2026-11-16)
+
+A second Fable review concluded that a large gain is unlikely (about 5%) and
+that unused slots are worth nothing after Nov 21. Two steps follow:
+- NB-110, package NB-104 (order-3 delay) and submit it once it verifies; about
+  60% to beat 0.752 sealed, by +0.003 to +0.01.
+- NB-109, a causal per-session re-stretch of the delay branch (one scalar per
+  band); the "stretch step" listed here several times but never run. If it
+  passes and confirms, it goes into the NB-110 package.
+Risks to keep in mind: the slot count is unclear (5 or 7), the known gate rests
+on two participants, and sealed sessions may be shorter or unbalanced.
+
+### Outcome of NB-109 (2026-11-17)
+
+The delay-branch stretch FAILED its stop rule (known, branch alone +0.0003,
+1/4). The NB-104 swap reproduced (+0.004 / +0.009 vs NB-103). NB-110 (NB-104
+package, no stretch) goes ahead as the consolidation submission.
+
+### NB-110 built; next NB-111 (2026-11-17)
+
+NB-110 (NB-104 package) passed every check and the official replay; the ZIP is
+built and held. NB-111 tests the one untried lever with a mechanism for the
+known half: weighting training subjects by how much the session's raw
+covariance resembles them, so a known participant's own first session counts
+more. About 5% to pass; the reference is now the NB-110 candidate.
+
+### Outcome of NB-111 (2026-11-17)
+
+FAILED stage 1: known member vs NB-104 swap3 +0.0013 (1/4); own subject
+top-weighted in 2/4 streams (P10 yes, P04 no). Closed. NB-110 (built, ZIP held)
+remains the candidate.

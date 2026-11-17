@@ -376,3 +376,34 @@ See `experiments/configs/NB-108-reve-session-adaptive.md`.
 
 Outcome (2026-11-15): FAILED at stage 1 (alone 0.526; member -0.026, 0/6;
 known -0.035, 0/4). REVE route closed.
+
+## Phase 35 - delay-branch re-stretch (NB-109)
+
+`run_nb109_delay_stretch.py` (order-3 delay branch, causal per-session scale per
+band; CPU, about 20 min, 5 GB). Stop rule on known first (branch alone >= +0.01,
+3/4 up vs delay3 alone); primary 0.4 stretch3 + 0.1 ms + 0.5 nets vs NB-103,
+gate A or B, fold-in >= 0 vs NB-104 swap3, confirmation at C 3e-4. See
+`experiments/configs/NB-109-delay-stretch.md`.
+
+## Phase 36 - NB-104 package (NB-110)
+
+`run_nb104_final_fit.py` (optionally `--stretch`), `verify_nb104_package.py`,
+then `replay_official_stream.py --package submissions/NB-104-delay3-adabn-prior`
+with TRACK2_DATA_DIR set. See `experiments/configs/NB-110-nb104-package.md`.
+
+Outcome of NB-109 (2026-11-17): FAILED stop rule (known branch alone +0.0003,
+1/4). Not folded in. NB-110 proceeds without --stretch.
+
+NB-110 (2026-11-17): built and verified (est. 621 s sealed); ZIP built, held.
+
+## Phase 37 - similarity-weighted delay head (NB-111)
+
+`run_nb111_similarity_weighted_delay.py`: causal refits of the order-3 delay head
+at T = 30/60/100/150 with training subjects weighted by raw log-covariance
+similarity to the session. Reference NB-104 swap3 (the NB-110 candidate). Stage 1
+on known (member >= +0.01, 3/4 up; own subject top-weighted in >= 3/4), then gate
+A or B, confirmation at C 3e-4. CPU, about 6 GB RAM, 25-35 min. See
+`experiments/configs/NB-111-similarity-weighted-delay.md`.
+
+Outcome of NB-111 (2026-11-17): FAILED stage 1 (known member vs swap3 +0.0013,
+1/4; own subject top 2/4). Closed.
