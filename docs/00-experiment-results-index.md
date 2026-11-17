@@ -113,6 +113,10 @@ scores when choosing a package candidate.
 | NB-116 | NB-110 package plus the NB-112 per-run urn prior | built + verified (spare-slot candidate) | dev vs NB-110: `+0.0025` / `+0.0068`; package == offline urn on 4 streams; sealed est. 638 s | small positive add-on for a spare slot; user decision |
 | NB-115 | temper the delay3 probabilities (nested T) before fusion | FAILED | T 1.21-1.61; vs NB-104 swap3 `-0.0029` / `-0.0027`; post hoc with the urn `+0.0027` / `+0.0076` (4/4) vs NB-112 | softer delay3 alone hurts; it may help the urn, but that was not pre-declared |
 | NB-117 | first-order cue-transition forward filter (NB-113 follow-up) | FAILED | vs NB-104 swap3 `+0.0009` / `-0.0013`; on top of the urn `+0.0009` / `+0.0026` | the anti-repeat order is too weak to use |
+| NB-116b | NB-116 with the delay3 probabilities tempered (T 1.486) before fusion | built + verified (post hoc, spare slot) | vs NB-116 `+0.0036` (3/8 up, 5 down) / `+0.0076` (4/4); vs NB-110 `+0.0061` / `+0.0144` (4/4) | chosen after seeing NB-115; LOSO gain rests on a few folds |
+| NB-118 | closed-loop prior equalisation, gamma 1.5 (NB-086's best known variant), on the NB-104 fusion | FAILED | vs NB-110 `+0.0039` / `+0.0013` (1/4); on NB-116b `-0.0014` / `-0.0040` | the old known gain does not carry over |
+| NB-119 | delay3 fusion weight 0.5 (nets 0.4) | FAILED | vs NB-110 `+0.0020` / `-0.0142` (0/4); on NB-116b `-0.0021` / `-0.0129` | the nets carry the known sessions; keep 0.4 |
+| NB-120 | order-4 delay embedding (164 x 164) in place of order 3 | FAILED | vs NB-110 `-0.0006` (6/8) / `-0.0001` (3/4); alone vs delay3 `+0.0034` / `+0.0016`; on NB-116b `-0.0055` / `-0.0055` | the embedding-order trend stops at 3 |
 
 NB-027's package was accepted by Codabench warm-up at approximately `0.43`
 cell-mean balanced accuracy. NB-032's OAS package has subsequently been

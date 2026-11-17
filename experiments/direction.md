@@ -912,3 +912,29 @@ AAA08B8485AA9802B51572547810F974E059C87F1BC5A7986026D6684C827AAB. Held.
 
 Both failed their gates. Post hoc, tempering delay3 helps the urn variant
 (+0.0027 / +0.0076, 4/4 known); not pre-declared.
+
+### NB-116b built (2026-11-17)
+
+NB-116 plus a delay3 temperature (T 1.486), chosen post hoc from NB-115. Packaged
+setting vs NB-116: +0.0036 LOSO (3/8 up), +0.0076 known (4/4). Verified, replay
+ok, ZIP held (sha256 A17581EB4ECDD6F7...). Submission order if 3 slots: NB-110, NB-116,
+NB-116b; the user decides.
+
+### NB-118 and NB-119 (2026-11-17)
+
+Both failed. The decision layer is exhausted on the current stack; the three
+built ZIPs (NB-110, NB-116, NB-116b) stand.
+
+### Target 0.80 and NB-120 (2026-11-17)
+
+The user asked to aim for 0.80. Best estimate is about 0.76 (NB-116b); no lever
+since NB-087 has added more than +0.02, and the true-label adaptation ceiling is
++0.075, so 0.80 is unlikely before Nov 21. The official streaming evaluator gives
+no label feedback (checked). The one remaining representation step with a trend,
+order-4 delay (NB-120), is queued for when RAM is free. Nothing submitted yet
+(user).
+
+### Outcome of NB-120 (2026-11-17)
+
+FAILED: order-4 delay adds nothing in the fusion (-0.0006 / -0.0001 vs NB-110).
+The three built ZIPs (NB-110, NB-116, NB-116b) stand; nothing submitted yet.

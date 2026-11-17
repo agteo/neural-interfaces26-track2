@@ -626,3 +626,30 @@ warm-up tuning or another unprincipled ensemble sweep.
   runs) moves the fusion by +0.0009 / -0.0013, and by +0.0009 / +0.0026 on
   top of the urn. The cue-order structure NB-113 found is real but too weak
   to change decisions.
+
+- NB-116b packages the post-hoc combination (single T 1.486 fitted on all
+  LOSO folds): vs NB-116 +0.0036 LOSO but only 3/8 folds up (S2 and S9
+  carry it), +0.0076 known (4/4). Treat the LOSO part as noise and the
+  known part as a hypothesis.
+
+## The decision layer is exhausted (NB-118, NB-119; 2026-11-17)
+
+- NB-118: closed-loop equalisation at gamma 1.5, the best known-session
+  variant on NB-084 (+0.043), gives only +0.0039 / +0.0013 on the NB-104
+  fusion and loses on top of NB-116b. Its earlier gain was absorbed by the
+  stronger base.
+- NB-119: giving delay3 0.5 of the fusion costs -0.014 on known (0/4). As
+  with covbal (NB-097a), a stronger covariance branch does not earn more
+  weight: the nets carry the known sessions.
+- With NB-112 to NB-119, every decision-layer change (balancing, urn,
+  transitions, temperature, weights, equalisation strength) has now been
+  tried on the current stack. Remaining gains would need new information,
+  not a new decision rule.
+
+## The delay-order trend stops at 3 (NB-120; 2026-11-17)
+
+- An order-4 embedding (164 x 164 per band) is slightly better alone than
+  order 3 (+0.0034 LOSO, +0.0016 known) but adds nothing in the fusion
+  (-0.0006 / -0.0001) and costs -0.0055 on both scopes on the NB-116b stack.
+- Order 3 stays. With NB-112 to NB-120 closed, the delay branch and the
+  decision layer are both exhausted on this data.

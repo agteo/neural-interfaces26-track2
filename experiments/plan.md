@@ -424,3 +424,20 @@ NB-116 = NB-110 + urn: `submissions/NB-104-delay3-urn-adabn-prior` (same weights
 
 `run_nb115_delay_temperature.py`: FAILED (-0.0029 / -0.0027); post hoc with the urn
 +0.0027 / +0.0076. `run_nb117_transition_filter.py`: FAILED (+0.0009 / -0.0013).
+
+NB-116b (2026-11-17): NB-116 + delay3 temperature T 1.486 (post hoc).
+`submissions/NB-104-delay3-temp-urn-adabn-prior`, `verify_nb116b_package.py`, replay ok, ZIP held.
+
+## Phase 41 - decision-layer checks (NB-118, NB-119)
+
+`run_nb118_119_decision_layer.py`: closed-loop gamma 1.5 FAILED (+0.0039 / +0.0013);
+delay3 weight 0.5 FAILED (+0.0020 / -0.0142).
+
+## Phase 42 - order-4 delay embedding (NB-120)
+
+`build_nb101_feature_cache.py --feature delay4` then `run_nb120_order4_delay.py`
+(memory-light; about 6 GB RAM, 35-50 min). Reference NB-110; gate A or B, or
+non-inferior (LOSO >= +0.005, known >= 0). Queued 2026-11-17 to start when >= 9 GB
+RAM is free. See `experiments/configs/NB-120-order4-delay.md`.
+
+Outcome of NB-120 (2026-11-17): FAILED (swap4 vs NB-110 -0.0006 / -0.0001). Order 3 stays.
