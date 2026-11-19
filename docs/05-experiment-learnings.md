@@ -707,3 +707,51 @@ warm-up tuning or another unprincipled ensemble sweep.
   the extra softening only helped the sharper C 1e-3 head. The post-hoc gain
   was fragile, as flagged when it was built.
 - Submission consequence: NB-116 replaces NB-116b as the lead candidate.
+
+## Within-window time course: strong alone, redundant in the fusion (NB-126/127; 2026-11-19)
+
+- delay3 computed separately on each half of the 4 s window (two heads, product) beats
+  full-window delay3 alone by +0.059 LOSO (8/8 up) and +0.014 known. Pooling the whole
+  window throws away real information for the covariance branch.
+- In the fusion it adds nothing: averaged with d3, +0.0049 / -0.0025 vs NB-116; swapped in,
+  +0.0073 (5/8) / -0.0126 (1/4). The nets already pool in 0.5 s steps, so the time course is
+  there; the stronger covariance branch only moves the usual LOSO-for-known trade-off.
+- Use the project .venv interpreter; the system Python 3.11 cannot parse the builder.
+- NB-128: quarters (1 s segments) are weaker than halves alone (-0.016 LOSO, -0.014 known) and fail
+  in the fusion (-0.0019 / -0.0075 vs NB-116). 96-118 samples are too few for a 123 x 123 covariance;
+  the time-course direction is closed.
+
+## Per-session re-fusion has no headroom, even with labels (NB-129; 2026-11-19)
+
+- Fitting a per-class bias, per-member weights or a full LR on the TRUE labels of each session's first
+  half and scoring the second half loses to NB-116 everywhere (known -0.05 to -0.06, 0/4; LOSO -0.01 to
+  -0.02). Class balance and member reliability drift within a session, so half-session calibration does
+  not transfer; the causal equaliser plus the urn already do better. Fable's option B is closed.
+- The FAQ says the sealed known cells are later sessions of ALL ten public participants (plus ten new
+  ones), not only P04/P10. Up-weighting P04/P10 in training (Fable option A) can only reach a small share
+  of sealed cells.
+
+## NB-116 sealed: 0.753 (2026-11-19)
+
+- NB-116 scored 0.753 sealed (644 s), +0.001 over NB-105 (0.752). The dev estimate was 0.758-0.764.
+  Dev gains of this size (+0.006 LOSO, +0.016 on 4 known units) are mostly noise on the sealed set;
+  only changes far outside dev noise (NB-084 -> NB-105 type steps) are worth a submission.
+
+## SPD net member and the public field (NB-130, research; 2026-11-19)
+
+- A TSMNet-style SPD net trained from scratch is weak alone (LOSO 0.543, P04 0.448) and adds +0.003 / +0.003
+  in the ms slot (fail). Fable's review options A-C are all closed or deprioritised.
+- Leaderboard 17 Nov: 263 entries, top 10 at 0.834-0.859 (a tight cluster: probably a shared recipe),
+  organisers' best sealed baseline SincShallowNet 0.588. Final ranking uses the best sealed score.
+  Public entrant repos (Agnuxo1 0.458 sealed, AGRamirezz REVE-LoRA, dpny518 LOSO 57.7%) offer nothing new.
+- Inference: with our LOSO already about 0.69, the leaders' gap most likely sits in the known-participant
+  cells (later sessions of all ten public participants), where our stack's subject-invariance may cap scores.
+
+## Invariance is not what caps the known participants (NB-131; 2026-11-19)
+
+- Removing alignment or AdaBN from the nets, or the per-session re-centering from delay3, lowers the known
+  units (P04/P10 later sessions) as well as LOSO: unaligned nets -0.036, no AdaBN -0.008, no re-centering
+  -0.016 in the fusion (-0.127 for delay3 alone). The session shift dominates even for seen participants.
+- Training-weight schemes cannot be judged on dev: in the known split each training participant has one
+  session, so subject-, session- and window-balanced weights coincide.
+- So the leaders' gap is not explained by our invariance design; its source remains unknown.

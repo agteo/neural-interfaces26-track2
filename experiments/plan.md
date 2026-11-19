@@ -455,3 +455,19 @@ NB-123 (2026-11-18): shD in the ms slot FAILED (-0.0011 / -0.0053 vs NB-110).
 NB-125 (2026-11-19): signed-waveform net in the ms slot FAILED (+0.0028 / -0.0001 vs NB-110).
 
 NB-124 (2026-11-19): urn confirmed at C 3e-4 (+0.0048 / +0.0135); temperature NOT (-0.0005 / -0.0068). Lead candidate: NB-116.
+
+## Phase 45 - within-window time course (NB-126/127)
+
+`build_nb101_feature_cache.py --feature delay3h`, then `run_nb126_half_window_delay.py` (CPU, about 17 min): FAILED (+0.0049 / -0.0025 vs NB-116).
+
+`run_nb127_half_window_swap.py` (score-only): FAILED (+0.0073 / -0.0126 vs NB-116).
+
+`build_nb101_feature_cache.py --feature delay3q`, then `run_nb128_quarter_window_delay.py` (CPU, about 39 min): FAILED (-0.0019 / -0.0075 vs NB-116). Direction closed.
+
+`run_nb129_session_refusion_oracle.py` (score-only): STOP, true-label per-session re-fusion loses to NB-116. Closed.
+
+NB-116 sealed 2026-11-19: 0.753 (NB-105 0.752), 644 s.
+
+`run_nb130_spd_net_member.py` (GPU, about 7 min): FAILED (precondition not met; +0.0032 / +0.0026 vs NB-116).
+
+`run_nb131_invariance_cost_audit.py` (score-only) and `run_nb131b_delay3_invariance_known.py` (CPU, about 5 min): CLOSED, invariance helps the known units too.

@@ -37,10 +37,11 @@ COV_CACHE, RAW_CACHE = O / "NB-036/oas_cov_run.npz", O / "NB-056/raw_all.npz"
 SPLITS = ("train", "val", "test")
 META = ("y", "subject", "record", "stream", "context", "onset", "run")
 SFREQ, N_TIMES, EDGE, SHRINK = 120.0, 480, 30, 0.05
-LAGS = {"delay": (12, 5, 3, 2, 1, 1, 1), "delay_lag1": (1,) * 7, "delay3": (12, 5, 3, 2, 1, 1, 1), "delay4": (12, 5, 3, 2, 1, 1, 1)}
-ORDER = {"delay": 2, "delay_lag1": 2, "delay3": 3, "delay4": 4}   # embedding order: [x(t); x(t + lag); ...; x(t + (order-1) lag)]
-FEATURES = ("phase_re", "phase_reim", "delay", "delay_lag1", "delay3", "delay4")
-NPY = ("delay3", "delay4")                                    # saved as feat_{name}.npy (memory-mappable) + feat_{name}_meta.npz
+LAGS = {"delay": (12, 5, 3, 2, 1, 1, 1), "delay_lag1": (1,) * 7, "delay3": (12, 5, 3, 2, 1, 1, 1), "delay4": (12, 5, 3, 2, 1, 1, 1), "delay3h": (12, 5, 3, 2, 1, 1, 1), "delay3q": (12, 5, 3, 2, 1, 1, 1)}
+ORDER = {"delay": 2, "delay_lag1": 2, "delay3": 3, "delay4": 4, "delay3h": 3, "delay3q": 3}   # embedding order: [x(t); x(t + lag); ...; x(t + (order-1) lag)]
+FEATURES = ("phase_re", "phase_reim", "delay", "delay_lag1", "delay3", "delay4", "delay3h", "delay3q")
+NPY = ("delay3", "delay4", "delay3h", "delay3q")
+SEGS = {"delay3h": 2, "delay3q": 4}   # window segments; band b, segment s stored at index SEGS * b + s                                # saved as feat_{name}.npy (memory-mappable) + feat_{name}_meta.npz
 CHUNK = 64
 
 spec = importlib.util.spec_from_file_location("fb_oas", ROOT / "tracks/bci_decoding/solvers/filterbank_oas_logcov.py")
@@ -111,6 +112,11 @@ def feature_chunk(name, x, masks, check=False):
             M = (1 - SHRINK) * M + SHRINK * torch.eye(M.shape[-1], dtype=M.dtype)
         else:
             lag, k = LAGS[name][b], ORDER[name]; xf = torch.fft.irfft(S * m, n=N_TIMES, dim=-1); L = N_TIMES - (k - 1) * lag
+            if name in SEGS:   # NB-126 halves / NB-128 quarters: the same embedding on each segment of the window
+                H = N_TIMES // SEGS[name]; Lh = H - (k - 1) * lag
+                for a0 in range(0, N_TIMES, H):
+                    out.append(oas(torch.cat([xf[..., a0 + j * lag:a0 + j * lag + Lh] for j in range(k)], 1)).float())
+                continue
             M = oas(torch.cat([xf[..., j * lag:j * lag + L] for j in range(k)], 1))
         out.append(M.float())
     return torch.stack(out, 1).numpy()
@@ -121,7 +127,7 @@ def build(name, d, xr, masks):
     if path.exists():
         print("skip", name, flush=True); return
     t0 = time.time(); D = 41 if name == "phase_re" else 41 * ORDER.get(name, 2)
-    feat = np.empty((len(xr), len(BANDS), D, D), dtype=np.float32)
+    feat = np.empty((len(xr), len(BANDS) * SEGS.get(name, 1), D, D), dtype=np.float32)
     for a in range(0, len(xr), CHUNK):
         feat[a:a + CHUNK] = feature_chunk(name, xr[a:a + CHUNK], masks, check=a == 0)
     smp = feat[:: max(1, len(feat) // 200)].astype(np.float64); ev = np.linalg.eigvalsh(smp)

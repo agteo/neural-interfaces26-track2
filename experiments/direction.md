@@ -963,3 +963,23 @@ NB-124: the urn step confirms at C 3e-4 (+0.0048 / +0.0135, 4/4 known); the
 NB-116b temperature step does not (-0.0005 / -0.0068, 0/4). Lead candidate is now
 NB-116; suggested order NB-116, then NB-110, NB-116b last if at all. NB-125
 (signed-waveform net) FAILED (+0.0028 / -0.0001).
+
+### NB-126 and NB-127 (2026-11-19)
+
+Half-window delay3 FAILED both as an average with d3 (+0.0049 / -0.0025 vs NB-116) and as a swap
+(+0.0073 / -0.0126), although alone it beats d3 by +0.059 LOSO (8/8). NB-116 stays the lead.
+
+NB-128 (2026-11-19): quarter-window delay3 FAILED (-0.0019 / -0.0075 vs NB-116). Time-course direction closed; NB-116 stays the lead.
+
+### Fable review 2026-11-19 and NB-129
+
+Fable proposed (A) up-weighting P04/P10 in training, (B) per-session member re-fusion, (C) an SPD net (TSMNet) member,
+(D) external MI pretraining (not recommended). B's true-label bound (NB-129) loses to NB-116: closed. A is
+deprioritised: sealed known cells come from all ten public participants, so P04/P10 weighting reaches few cells.
+User submitting NB-116 (2026-11-19).
+
+NB-116 sealed (2026-11-19): 0.753 (NB-105 0.752). Dev increments of +0.005-0.015 do not transfer; only large steps matter.
+
+NB-130 (2026-11-19): SPD net member FAILED (precondition not met; +0.0032 / +0.0026). Research: top 10 at 0.834-0.859, no public method; gap likely in known-participant cells.
+
+NB-131 (2026-11-19): known-participant invariance hypothesis CLOSED; every invariance step also helps the known units.
