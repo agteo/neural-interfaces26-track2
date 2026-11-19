@@ -118,6 +118,10 @@ scores when choosing a package candidate.
 | NB-119 | delay3 fusion weight 0.5 (nets 0.4) | FAILED | vs NB-110 `+0.0020` / `-0.0142` (0/4); on NB-116b `-0.0021` / `-0.0129` | the nets carry the known sessions; keep 0.4 |
 | NB-120 | order-4 delay embedding (164 x 164) in place of order 3 | FAILED | vs NB-110 `-0.0006` (6/8) / `-0.0001` (3/4); alone vs delay3 `+0.0034` / `+0.0016`; on NB-116b `-0.0055` / `-0.0055` | the embedding-order trend stops at 3 |
 | NB-121 | delay-embedded aligned ShallowNet ([x(t); x(t+3)], 82 ch) as a 7th net family | FAILED | vs NB-110 `+0.0049` (5/8) / `-0.0091` (0/4); on NB-116b `+0.0025` / `-0.0170`; alone near the 6-family nets on LOSO, weak on P04 s2 | delay input helps unseen subjects a little, hurts P04's later sessions |
+| NB-122 | subject-ID ShallowNet with causal AdaBN for known-participant dispatch (stage 1) | FAILED | known later streams identified `8/32` (P04 `0/16`); posteriors 1.00 for unseen subjects too | subject identity does not survive the session shift even after AdaBN; dispatch closed |
+| NB-123 | NB-121's shD in place of the multiscale member (0.1) | FAILED | vs NB-110 `-0.0011` / `-0.0053`; on NB-116b `+0.0006` / `-0.0210` (0/4) | the weak ms member helps through diversity; a stronger but similar net does not |
+| NB-125 | signed-waveform net (no band-power features) sharing the ms slot | FAILED | vs NB-110 `+0.0028` (6/8) / `-0.0001` (1/4); on NB-116b `+0.0024` / `-0.0039` | a second weak, different member adds a little on unseen subjects only |
+| NB-124 | confirmation of NB-116 / NB-116b with the delay3 head re-fitted at C 3e-4 | urn CONFIRMED; temperature NOT | urn step `+0.0048` (5/8) / `+0.0135` (4/4); temperature step `-0.0005` / `-0.0068` (0/4) | NB-116 is the better-supported candidate; NB-116b's softening was specific to C 1e-3 |
 
 NB-027's package was accepted by Codabench warm-up at approximately `0.43`
 cell-mean balanced accuracy. NB-032's OAS package has subsequently been

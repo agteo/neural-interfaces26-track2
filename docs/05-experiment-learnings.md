@@ -663,3 +663,47 @@ warm-up tuning or another unprincipled ensemble sweep.
   on the NB-116b stack -0.0170 known. Gate failed.
 - The lag structure that helps the covariance branch does not help the nets
   across sessions: per-channel phase offsets seem to be session-specific.
+
+## Fable review of the LOSO-vs-known trade-off (2026-11-18; read-only)
+
+- One window flip moves a unit by about 0.005; NB-121's known -0.009 is two
+  units changed and two unchanged (about 7 windows).
+- P04 s2/s3 behave like a hard unseen subject (nets confidence 0.56,
+  entropy 0.92, family agreement 0.60, as S4). The nets lose class 1 there;
+  ms collapses to class 0; delay3 is the best branch on P04. The nets carry
+  P10, not P04, so "costs on known" land on different units per change.
+- No label-free per-session signal (11 tested, 22 post hoc correlations,
+  best r -0.53) separates known from unseen sessions; dispatch stays closed.
+- Six unplanned fusion variants (per-branch equalisation, dropping ms,
+  geometric fusion, ...) were all within +-0.004 LOSO / +0.009 known.
+
+## Subject dispatch is closed (NB-122; 2026-11-18)
+
+- A subject-ID ShallowNet with causal AdaBN, cumulative posterior over the
+  first 60 windows, identifies P04's later sessions in 0 of 16 fold-streams
+  (mostly as subject 2) and P10's in 8 of 16. Unseen subjects also get
+  posteriors of 1.00, so no threshold separates known from unseen.
+- With NB-079 (covariance fingerprints) this closes known-participant
+  dispatch: subject identity learned from one session does not carry to the
+  next.
+
+- NB-123 (2026-11-18): putting NB-121's shD in ms's 0.1 slot fails (-0.0011 /
+  -0.0053 vs NB-110; -0.021 known on NB-116b). ms is weak alone and collapses
+  on P04, yet it helps the fusion more than a far stronger net that shares
+  the nets' errors: diversity, not strength, earns the small slot (NB-054).
+
+- NB-125 (2026-11-19): a signed-waveform net (no squaring or log) sharing the
+  ms slot gives LOSO +0.0028 (6/8) and known -0.0001; on NB-116b +0.0024 /
+  -0.0039. It is weak alone (P04 s2 0.31) and its different errors are worth
+  only a few windows per unit.
+
+## The urn confirms; the temperature does not (NB-124; 2026-11-19)
+
+- Re-fitting the delay3 head at C 3e-4 (the standard confirmation step):
+  the per-run urn on top gains +0.0048 LOSO (5/8) and +0.0135 known (4/4),
+  stronger than at C 1e-3. NB-116's step is real.
+- NB-116b's temperature step reverses: -0.0005 LOSO (2/8), -0.0068 known
+  (0/4). At C 3e-4 the head is already softer (T 1.19 instead of 1.49), and
+  the extra softening only helped the sharper C 1e-3 head. The post-hoc gain
+  was fragile, as flagged when it was built.
+- Submission consequence: NB-116 replaces NB-116b as the lead candidate.

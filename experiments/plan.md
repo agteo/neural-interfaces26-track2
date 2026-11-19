@@ -445,3 +445,13 @@ Outcome of NB-120 (2026-11-17): FAILED (swap4 vs NB-110 -0.0006 / -0.0001). Orde
 ## Phase 43 - delay-embedded net (NB-121)
 
 `run_nb121_delay_input_net.py` (GPU, about 6 min): FAILED (+0.0049 / -0.0091 vs NB-110).
+
+## Phase 44 - subject-ID dispatch, stage 1 (NB-122)
+
+`run_nb122_subject_id_stage1.py` (GPU, about 2 min): FAILED (P04 0/16 identified). Closed.
+
+NB-123 (2026-11-18): shD in the ms slot FAILED (-0.0011 / -0.0053 vs NB-110).
+
+NB-125 (2026-11-19): signed-waveform net in the ms slot FAILED (+0.0028 / -0.0001 vs NB-110).
+
+NB-124 (2026-11-19): urn confirmed at C 3e-4 (+0.0048 / +0.0135); temperature NOT (-0.0005 / -0.0068). Lead candidate: NB-116.

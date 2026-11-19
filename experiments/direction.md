@@ -943,3 +943,23 @@ The three built ZIPs (NB-110, NB-116, NB-116b) stand; nothing submitted yet.
 
 FAILED: a delay-embedded ShallowNet as a 7th family gives +0.0049 LOSO but -0.0091
 known (0/4). The three built ZIPs stand.
+
+### Fable review, 2026-11-18
+
+Verdict: nothing worth a slot-changing experiment; the trade-off is not one
+mechanism and no label-free dispatch signal exists. Suggested submission order:
+NB-116b, then NB-110, then NB-116 only if NB-116b < NB-110. Check whether the
+final ranking uses the best or the last submission.
+
+### Outcome of NB-122 (2026-11-18)
+
+Subject-ID dispatch FAILED stage 1 (P04 0/16; saturated posteriors). Closed.
+
+NB-123 (2026-11-18): shD in place of ms FAILED. The three built ZIPs stand.
+
+### NB-124 and NB-125 (2026-11-19)
+
+NB-124: the urn step confirms at C 3e-4 (+0.0048 / +0.0135, 4/4 known); the
+NB-116b temperature step does not (-0.0005 / -0.0068, 0/4). Lead candidate is now
+NB-116; suggested order NB-116, then NB-110, NB-116b last if at all. NB-125
+(signed-waveform net) FAILED (+0.0028 / -0.0001).
