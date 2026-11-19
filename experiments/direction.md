@@ -983,3 +983,17 @@ NB-116 sealed (2026-11-19): 0.753 (NB-105 0.752). Dev increments of +0.005-0.015
 NB-130 (2026-11-19): SPD net member FAILED (precondition not met; +0.0032 / +0.0026). Research: top 10 at 0.834-0.859, no public method; gap likely in known-participant cells.
 
 NB-131 (2026-11-19): known-participant invariance hypothesis CLOSED; every invariance step also helps the known units.
+
+NB-132 (2026-11-19): LEACE subject erasure FAILED, no effect (redundant with per-session re-centering).
+
+NB-133 (2026-11-19): per-interface adaptation CLOSED at stage 0 (oracle loses; interface not detectable, AUC 0.58).
+
+NB-134 (2026-11-19): label-shift re-centering oracle CLOSED (+0.004 ceiling with true labels).
+
+NB-135 (2026-11-19): research round on the leaders' gap: no new lever; cue order random.
+
+NB-137 (2026-11-19): SUB-WORD is the weak pair; nets-ratio split FAILED (-0.010 / -0.045).
+
+NB-136 (2026-11-19): rest-class nets FAILED (-0.001 / -0.003).
+
+NB-138 (2026-11-19): SUB-vs-WORD binary expert FAILED (+0.004 / -0.007); pair line closed.

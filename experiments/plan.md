@@ -471,3 +471,17 @@ NB-116 sealed 2026-11-19: 0.753 (NB-105 0.752), 644 s.
 `run_nb130_spd_net_member.py` (GPU, about 7 min): FAILED (precondition not met; +0.0032 / +0.0026 vs NB-116).
 
 `run_nb131_invariance_cost_audit.py` (score-only) and `run_nb131b_delay3_invariance_known.py` (CPU, about 5 min): CLOSED, invariance helps the known units too.
+
+`run_nb132_leace_subject_erasure.py` (CPU, about 25 min): FAILED, no effect (+0.0000 / -0.0027 vs NB-116).
+
+`run_nb133_interface_stage0.py` (CPU, about 4 min): CLOSED, oracle per-interface re-centering -0.005 LOSO; interface not detectable (AUC 0.58).
+
+`run_nb134_label_shift_recentering_oracle.py` (CPU, about 3 min): CLOSED, true-label balanced reference only +0.004 LOSO.
+
+NB-135 research round (analysis only): no new lever; cue order random across runs.
+
+`run_nb137_confusion_audit.py` + `run_nb137b_pair_split.py` (score-only): SUB-WORD weakest pair; nets-ratio split FAILED.
+
+`run_nb136_rest_class_nets.py` (GPU, about 65 min): FAILED, -0.0014 / -0.0025 vs NB-116.
+
+`run_nb138_sub_word_expert.py` (CPU, about 10 min): FAILED, +0.0042 / -0.0066 vs NB-116.

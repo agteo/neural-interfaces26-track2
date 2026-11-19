@@ -129,6 +129,13 @@ scores when choosing a package candidate.
 | NB-116 (sealed) | NB-116 package submitted (NB-110 + per-run urn) | SEALED 0.753 | cell-mean BA `0.753`, BA `0.753`, acc `0.753`, 644 s; NB-105 was `0.752` | dev gains since NB-103 (+0.006 / +0.016) barely transfer: +0.001 sealed |
 | NB-130 | TSMNet-style SPD net (learned filters, BiMap, log-eig, causal session re-centering) sharing the ms slot | FAILED | alone LOSO `0.543`, P04 `0.448` (precondition 0.58 / 0.55 not met); vs NB-116 `+0.0032` (4/8) / `+0.0026` (1/4) | an SPD net from scratch is weak on 2,655 windows; Fable option C closed |
 | NB-131 | known-participant hypothesis: cost of alignment, AdaBN and delay3 re-centering on the known units | CLOSED | known vs NB-116: unaligned nets `-0.036`, no AdaBN `-0.008`, delay3 without re-centering `-0.016` (0/4); AdaBN100 `+0.004` | every invariance step helps the known participants too; weighting is untestable on dev |
+| NB-132 | LEACE erasure of subject (and session) identity from the delay3 tangent features | FAILED (no effect) | vs NB-116 `+0.0000` (3/8) / `-0.0027` (2/4); alone `+0.0009` / `-0.0017` | re-centering already removes the mean subject signal LEACE targets |
+| NB-133 | interface (Graz/BrainHero) adaptation, stage 0: oracle per-interface re-centering + label-free interface detection | CLOSED | oracle `-0.0054` (3/8) / `-0.0100` (1/4); detection AUC `0.58`, run-level `0.54` | the interface is neither useful nor detectable from EEG |
+| NB-134 | label-shift oracle: class-balanced causal re-centering reference with true labels (OSPDIM ceiling) | CLOSED | `+0.0037` (5/8) / `+0.0054` (3/4) on the light model | label shift barely biases the re-centering; OSPDIM cannot pay |
+| NB-135 | research round on the leaders' gap + cue-order audit | NO NEW LEVER | cue agreement `0.355` vs chance `0.333` | cue order is random; literature and public repos offer nothing beyond our stack |
+| NB-136 | nets trained with eyes-open rest as a fourth class | FAILED | vs NB-116 `-0.0014` (4/8) / `-0.0025` (2/4); nets alone `+0.0008` / `-0.0091` | rest data add nothing; training-data changes keep failing |
+| NB-137 | confusion audit + SUB/WORD split by the nets' ratio (score-only) | FAILED | split `-0.0097` (3/8) / `-0.0449` (0/4) | SUB-WORD is the weakest pair; d3 weak alone on it but complementary in the fusion |
+| NB-138 | dedicated binary SUB-vs-WORD delay3 head re-splitting d3 in NB-116 | FAILED | `+0.0042` (5/8) / `-0.0066` (0/4) | binary head no better on the pair: the boundary is not compromised, the information is missing |
 
 NB-027's package was accepted by Codabench warm-up at approximately `0.43`
 cell-mean balanced accuracy. NB-032's OAS package has subsequently been

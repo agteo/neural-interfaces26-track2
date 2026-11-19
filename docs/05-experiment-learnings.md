@@ -755,3 +755,50 @@ warm-up tuning or another unprincipled ensemble sweep.
 - Training-weight schemes cannot be judged on dev: in the known split each training participant has one
   session, so subject-, session- and window-balanced weights coincide.
 - So the leaders' gap is not explained by our invariance design; its source remains unknown.
+
+## Linear subject erasure adds nothing after re-centering (NB-132; 2026-11-19)
+
+- LEACE (Identity Trap paper, arXiv 2606.06647) on delay3's tangent features changes nothing (+0.0000 LOSO,
+  -0.0027 known). It removes only subject differences in the feature MEANS, and per-session re-centering
+  already zeroes each session's mean, so just 6-8 of 53,382 directions were erased. Whatever subject
+  information remains is not linear in the mean; first-moment erasure is redundant with our pipeline.
+
+## The interface leaves no usable trace in the EEG (NB-133; 2026-11-19)
+
+- Even with the TRUE interface, re-centering per (session, interface) instead of per session loses (-0.005 LOSO,
+  -0.010 known on the light OAS model); grouping the prior equalisation by interface does nothing (+0.0006).
+- For unseen subjects the interface cannot be read from the EEG: window AUC 0.58, run-level accuracy 0.54,
+  label-free grouping of later runs with run 1 / run 2 at 0.56. Per-interface adaptation is closed.
+
+## Label shift does not bias our re-centering (NB-134; 2026-11-19)
+
+- Rebuilding the causal reference as a class-balanced mean with TRUE labels gains only +0.004 LOSO / +0.005
+  known (light OAS model). Runs are class-balanced and the N0 30 prior smooths the start, so label-free
+  corrections of the reference (OSPDIM, arXiv 2608.05315) have no room.
+
+## Cue order is random; literature offers no lever beyond our stack (NB-135; 2026-11-19)
+
+- Label sequences agree across runs at 0.355 (chance 0.333); repeats of the previous class 0.29. No shared
+  schedule to exploit beyond per-run class balance (the urn).
+- Public Track 2 repos report about 0.58 LOSO. Large pipeline benchmarks (Barbaste, Vasques et al.) rank tangent
+  space and CSP first; the MEG study of these three tasks finds word-vs-subtraction the hardest pair.
+- The official FAQ allows training on the eyes-open/eyes-closed rest runs (never sent to predict).
+
+## Subtraction vs word generation is the weak pair, but re-weighting it fails (NB-137; 2026-11-19)
+
+- NB-116 on unseen subjects: recall MI 0.76, SUB 0.68, WORD 0.65; pairwise SUB-WORD 0.764 vs 0.81-0.83 for the MI
+  pairs. delay3 alone is poor on SUB-WORD (0.62) where the nets reach 0.74 (known: 0.77 vs 0.80).
+- Splitting the SUB/WORD mass by the nets' ratio loses (-0.010 LOSO, -0.045 known): d3 is complementary on the
+  pair even though weaker alone. A gain on this pair needs new information, not re-weighting.
+
+## Rest recordings do not help the nets (NB-136; 2026-11-19)
+
+- Adding the 616 eyes-open baseline windows as a fourth class (weighted as one task class per subject,
+  rest logit dropped at test): fusion -0.001 LOSO / -0.003 known, nets alone +0.001 / -0.009. The fourth
+  training-data change to fail after external data, crops and extra windows (NB-089/090/091).
+
+## A dedicated SUB-vs-WORD head does not separate the pair better (NB-138; 2026-11-19)
+
+- A binary delay3 LR trained on SUB and WORD windows only is no better on that pair than the 3-class head
+  (-0.005 LOSO, +0.002 known pairwise); in the fusion +0.004 LOSO but -0.007 known (0/4). The 3-class head is
+  not trading the boundary off; delay3 simply lacks the SUB/WORD information.
