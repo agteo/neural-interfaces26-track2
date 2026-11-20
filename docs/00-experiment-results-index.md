@@ -136,6 +136,7 @@ scores when choosing a package candidate.
 | NB-136 | nets trained with eyes-open rest as a fourth class | FAILED | vs NB-116 `-0.0014` (4/8) / `-0.0025` (2/4); nets alone `+0.0008` / `-0.0091` | rest data add nothing; training-data changes keep failing |
 | NB-137 | confusion audit + SUB/WORD split by the nets' ratio (score-only) | FAILED | split `-0.0097` (3/8) / `-0.0449` (0/4) | SUB-WORD is the weakest pair; d3 weak alone on it but complementary in the fusion |
 | NB-138 | dedicated binary SUB-vs-WORD delay3 head re-splitting d3 in NB-116 | FAILED | `+0.0042` (5/8) / `-0.0066` (0/4) | binary head no better on the pair: the boundary is not compromised, the information is missing |
+| NB-139 | non-covariance features (1-Hz log-PSD, Hjorth/entropy, aperiodic) as member and SUB/WORD expert | FAILED | `+0.0004` (5/8) / `-0.0053` (1/4) | alone 0.464; pair expert 0.549 vs d3 0.619 / nets 0.743: spectral shape holds no extra SUB/WORD information |
 
 NB-027's package was accepted by Codabench warm-up at approximately `0.43`
 cell-mean balanced accuracy. NB-032's OAS package has subsequently been

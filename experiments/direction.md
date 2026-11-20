@@ -997,3 +997,5 @@ NB-137 (2026-11-19): SUB-WORD is the weak pair; nets-ratio split FAILED (-0.010 
 NB-136 (2026-11-19): rest-class nets FAILED (-0.001 / -0.003).
 
 NB-138 (2026-11-19): SUB-vs-WORD binary expert FAILED (+0.004 / -0.007); pair line closed.
+
+NB-139 (2026-11-20): non-covariance spectral-shape / complexity features FAILED (+0.0004 / -0.0053); SUB/WORD feature line closed.

@@ -485,3 +485,5 @@ NB-135 research round (analysis only): no new lever; cue order random across run
 `run_nb136_rest_class_nets.py` (GPU, about 65 min): FAILED, -0.0014 / -0.0025 vs NB-116.
 
 `run_nb138_sub_word_expert.py` (CPU, about 10 min): FAILED, +0.0042 / -0.0066 vs NB-116.
+
+`run_nb139_sub_word_spectral_shape.py` (CPU, under 1 min): FAILED, +0.0004 / -0.0053 vs NB-116.

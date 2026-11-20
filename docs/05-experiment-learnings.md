@@ -802,3 +802,10 @@ warm-up tuning or another unprincipled ensemble sweep.
 - A binary delay3 LR trained on SUB and WORD windows only is no better on that pair than the 3-class head
   (-0.005 LOSO, +0.002 known pairwise); in the fusion +0.004 LOSO but -0.007 known (0/4). The 3-class head is
   not trading the boundary off; delay3 simply lacks the SUB/WORD information.
+
+## Spectral-shape and complexity features do not separate SUB from WORD (NB-139; 2026-11-20)
+
+- 1-Hz log-PSD (1-45 Hz), Hjorth mobility/complexity, spectral and permutation entropy and the aperiodic slope,
+  causally re-centred per session: alone 0.464 LOSO (d3 0.583); SUB/WORD expert 0.549 vs d3 0.619 / nets 0.743.
+  As a 0.1 member +0.0004 / -0.0053; as a pair product of experts -0.029 / -0.025. The pair information our
+  models can reach is already in the covariance branches and the nets.
