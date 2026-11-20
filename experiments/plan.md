@@ -501,3 +501,5 @@ NB-135 research round (analysis only): no new lever; cue order random across run
 `run_nb145_self_gated_order_filter.py` (score-only, seconds): FAILED recovery check.
 
 `run_nb146_training_recipe.py` (GPU, about 80 min): FAILED, +0.0006 / +0.0026 vs NB-110.
+
+`run_nb147_teacher_class_means.py` (CPU, about 15 min per seed): FAILED at seed 0, -0.0165 / -0.0134.

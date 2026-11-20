@@ -853,3 +853,9 @@ warm-up tuning or another unprincipled ensemble sweep.
   smoothing 0.1 for 150 epochs. In the fusion: 20 epochs loses (-0.006 / -0.008); 45, 90 and 150 epochs and the
   cosine recipe all sit within +-0.007 of NB-110, the size of the change from simply retraining at 45 epochs with
   new seeds. The nets are on a plateau; training length and schedule are not the bottleneck.
+
+## Teacher-steered class-mean tracking does not help the fusion (NB-147; 2026-11-21)
+
+- Using the fused NB-110 posterior instead of the LDA's own responsibilities stops NB-142's collapse on unseen
+  subjects (tracked LDA alone +0.022 over source means) but not on known sessions (-0.031). The 20-dim LDA (0.47)
+  is far weaker than d3 (0.57); blended into the delay slot it loses -0.017 / -0.013. Closed.
