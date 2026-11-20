@@ -145,6 +145,8 @@ scores when choosing a package candidate.
 | NB-145 | self-gated order filter (label-free gate on excess prediction agreement) | FAILED | no-op on real orders; synthetic blocks `+0.004` | random-order agreement noise overlaps blocked orders; sensitive gate misfires (-0.004 to -0.018) |
 | NB-146 | Shallow nets: longer training (20-150 epochs) and cosine lr + label smoothing | FAILED | `+0.0006` (5/8) / `+0.0026` (1/4) | plateau from 45 epochs; differences within retrain seed noise (~0.007) |
 | NB-147 | class-mean tracking steered by the fused NB-110 posterior (shuffled streams) | FAILED | `-0.0165` (1/8) / `-0.0134` (2/4) | teacher stops the collapse on LOSO (+0.022 alone) but the low-dim LDA base is too weak to add to the fusion |
+| NB-110 sealed | NB-110 (NB-104 package, no urn) submitted | sealed | `0.753` | equal to NB-116: the urn is neutral on the shuffled sealed order |
+| NB-148 | NB-110 with delay3 / AdaBN / alignment priors 10, delay head refit on shuffled replay | packaged | dev shuffled `-0.0013` / `+0.0133` (NB-144) | `submissions/NB-148-delay3-n0-10-adabn-prior.zip`; see `experiments/configs/NB-148-n0-10-package.md` |
 
 NB-027's package was accepted by Codabench warm-up at approximately `0.43`
 cell-mean balanced accuracy. NB-032's OAS package has subsequently been

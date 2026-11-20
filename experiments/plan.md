@@ -503,3 +503,5 @@ NB-135 research round (analysis only): no new lever; cue order random across run
 `run_nb146_training_recipe.py` (GPU, about 80 min): FAILED, +0.0006 / +0.0026 vs NB-110.
 
 `run_nb147_teacher_class_means.py` (CPU, about 15 min per seed): FAILED at seed 0, -0.0165 / -0.0134.
+
+`run_nb148_final_fit.py` + `verify_nb148_package.py` + official replay: NB-148 package built and verified (ZIP sha256 E0A79270...).

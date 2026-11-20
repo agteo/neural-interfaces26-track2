@@ -1013,3 +1013,5 @@ NB-144 (2026-11-20): nets cold-start n0 on shuffled streams FAILED (-0.0013 / +0
 NB-146 (2026-11-20): longer training / cosine + label smoothing for the Shallow nets FAILED (+0.0006 / +0.0026); plateau from 45 epochs.
 
 NB-147 (2026-11-21): teacher-steered class-mean tracking FAILED (-0.0165 / -0.0134). Remaining final-day option: NB-110 with n0 10 priors (Fable option 2).
+
+NB-110 sealed (2026-11-21): 0.753, equal to NB-116 (urn neutral on sealed). NB-148 (n0 10 priors) built and verified as the final-day candidate; ZIP ready, submission is the user's call.
