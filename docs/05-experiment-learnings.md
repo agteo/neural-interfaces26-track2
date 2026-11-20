@@ -859,3 +859,9 @@ warm-up tuning or another unprincipled ensemble sweep.
 - Using the fused NB-110 posterior instead of the LDA's own responsibilities stops NB-142's collapse on unseen
   subjects (tracked LDA alone +0.022 over source means) but not on known sessions (-0.031). The 20-dim LDA (0.47)
   is far weaker than d3 (0.57); blended into the delay slot it loses -0.017 / -0.013. Closed.
+
+## The sealed order change was worth +0.003 (NB-148; 2026-11-21)
+
+- NB-148 (NB-110 with delay3 / AdaBN / alignment priors 10, chosen on shuffled-stream dev) scored 0.756 sealed vs
+  0.753 for NB-110 and NB-116: exactly the +0.003 expected. The first lever chosen on a dev protocol that matches
+  the sealed stream (shuffled) transferred as predicted; chronological-dev gains of +0.005-0.015 had not.

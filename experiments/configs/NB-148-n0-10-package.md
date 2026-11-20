@@ -1,6 +1,6 @@
 # NB-148 — NB-110 with cold-start priors 10 (package)
 
-Status: BUILT AND VERIFIED 2026-11-21 (run by Claude at the user's request), not submitted at the time of writing.
+Status: SUBMITTED 2026-11-21 by the user: SEALED 0.756 (cell-mean BA = BA = accuracy 0.756, 620 s), best sealed score; built and verified by Claude.
 ZIP: submissions/NB-148-delay3-n0-10-adabn-prior.zip, 5,116,401 bytes, sha256 E0A792708C16124C4DB79183CA5F6A90811C8BCE51E3A2B70E73799B4DC225A9
 (submission.py + weights.pt at the root, contents byte-checked). weights.pt sha256 CEFAB579B5FB2B2187C593992BCA6EA1541969EEE10AAE28D40844805C0C48A6;
 submission.py sha256 71AFB25BB1082D2E03D9287A124CAB721D97EBC0369913E69BAC4DBC38288BA5.
