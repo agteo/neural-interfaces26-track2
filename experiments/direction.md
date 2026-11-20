@@ -1005,3 +1005,5 @@ NB-140 (2026-11-20): 13 narrow-band covariance member FAILED (-0.0026 / -0.0077)
 NB-141 (2026-11-20): sealed order is no longer chronological (official page). On shuffled streams the urn loses (-0.0034 LOSO); NB-110 is the safer package; future dev scoring should use shuffled streams. Next (Fable): class-mean EM in a discriminant subspace; smaller n0 cold start.
 
 NB-142 (2026-11-20): label-free class-mean EM FAILED (-0.0196 / -0.0239); oracle shows per-session class-mean drift, EM cannot recover it.
+
+NB-143 (2026-11-20): smaller delay3 n0 on shuffled streams FAILED in fusion (+0.0013 / +0.0050); d3 alone improves.

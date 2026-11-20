@@ -831,3 +831,9 @@ warm-up tuning or another unprincipled ensemble sweep.
   per session. But soft equal-prior EM, causal or full, loses about 0.08 to the source means: unlabeled clusters in
   the subspace are not the classes. In the fusion -0.020 / -0.024 vs shuffled NB-110. The per-session class
   geometry is only reachable with labels.
+
+## Faster re-centering helps delay3 alone, not the fusion (NB-143; 2026-11-20)
+
+- On shuffled streams a smaller re-centering prior lifts delay3 alone (n0 10: +0.013 LOSO 8/8, +0.023 known;
+  n0 5: +0.016 / +0.036), most in the first 30 windows. In the fusion it is +0.001 / +0.005 (best combination
+  +0.007 / +0.004): the nets and the equalisation already cover the early windows.
