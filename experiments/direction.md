@@ -1009,3 +1009,5 @@ NB-142 (2026-11-20): label-free class-mean EM FAILED (-0.0196 / -0.0239); oracle
 NB-143 (2026-11-20): smaller delay3 n0 on shuffled streams FAILED in fusion (+0.0013 / +0.0050); d3 alone improves.
 
 NB-144 (2026-11-20): nets cold-start n0 on shuffled streams FAILED (-0.0013 / +0.0133). NB-145: self-gated order filter FAILED (not separable from chance agreement). Fable's four ideas are all closed.
+
+NB-146 (2026-11-20): longer training / cosine + label smoothing for the Shallow nets FAILED (+0.0006 / +0.0026); plateau from 45 epochs.

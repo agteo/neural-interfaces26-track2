@@ -846,3 +846,10 @@ warm-up tuning or another unprincipled ensemble sweep.
 - A label-free order filter gated on excess agreement of consecutive predictions is a safe no-op on real orders
   but recovers almost nothing on synthetic class-blocked orders (+0.004); a more sensitive gate misfires on random
   shuffles (excess agreement reaches 0.25 by chance) and loses up to 0.018. The order route is closed.
+
+## Longer training and a modern schedule do not help the nets (NB-146; 2026-11-20)
+
+- sh / sha retrained with constant lr to 150 epochs (snapshots 20, 45, 90, 150) and with cosine lr + label
+  smoothing 0.1 for 150 epochs. In the fusion: 20 epochs loses (-0.006 / -0.008); 45, 90 and 150 epochs and the
+  cosine recipe all sit within +-0.007 of NB-110, the size of the change from simply retraining at 45 epochs with
+  new seeds. The nets are on a plateau; training length and schedule are not the bottleneck.
