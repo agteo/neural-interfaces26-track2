@@ -837,3 +837,12 @@ warm-up tuning or another unprincipled ensemble sweep.
 - On shuffled streams a smaller re-centering prior lifts delay3 alone (n0 10: +0.013 LOSO 8/8, +0.023 known;
   n0 5: +0.016 / +0.036), most in the first 30 windows. In the fusion it is +0.001 / +0.005 (best combination
   +0.007 / +0.004): the nets and the equalisation already cover the early windows.
+
+## Faster cold start for the nets and an order filter add nothing (NB-144, NB-145; 2026-11-20)
+
+- Nets re-run on shuffled streams with joint alignment / AdaBN prior n0 10 or 5 (with delay3 n0 10 / 5): fusion
+  -0.001 / +0.013 and +0.001 / +0.012 vs the shuffle-consistent n0 30 stack; the nets alone do not improve. A
+  known-only gain of this size did not transfer before (NB-116).
+- A label-free order filter gated on excess agreement of consecutive predictions is a safe no-op on real orders
+  but recovers almost nothing on synthetic class-blocked orders (+0.004); a more sensitive gate misfires on random
+  shuffles (excess agreement reaches 0.25 by chance) and loses up to 0.018. The order route is closed.

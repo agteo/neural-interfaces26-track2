@@ -141,6 +141,8 @@ scores when choosing a package candidate.
 | NB-141 | decision layer re-scored on within-session shuffled streams (sealed order is no longer chronological) | completed | NB-116 vs NB-110 shuffled `-0.0034` (2/8) / `+0.0004` (2/4) | urn assumes run blocks and loses under shuffle; no equalisation variant +0.015; NB-110 safer |
 | NB-142 | label-free class-mean EM in a 20-dim delay3 LDA subspace (shuffled streams) | FAILED | `-0.0196` (2/8) / `-0.0239` (1/4) | true-label oracle +0.130 on the LDA second half, but EM collapses (-0.08 vs source); unlabeled clusters are not classes |
 | NB-143 | smaller delay3 re-centering prior (n0 5, 10) on shuffled streams | FAILED | `+0.0013` (3/8) / `+0.0050` (3/4) | d3 alone +0.013 / +0.023 at n0 10 but washed out in the fusion |
+| NB-144 | nets alignment + AdaBN prior n0 5/10 on shuffled streams (inference-only) | FAILED | `-0.0013` (2/8) / `+0.0133` (4/4) | nets alone do not gain from a smaller prior; known-only gain |
+| NB-145 | self-gated order filter (label-free gate on excess prediction agreement) | FAILED | no-op on real orders; synthetic blocks `+0.004` | random-order agreement noise overlaps blocked orders; sensitive gate misfires (-0.004 to -0.018) |
 
 NB-027's package was accepted by Codabench warm-up at approximately `0.43`
 cell-mean balanced accuracy. NB-032's OAS package has subsequently been

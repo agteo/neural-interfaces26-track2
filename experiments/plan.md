@@ -495,3 +495,7 @@ NB-135 research round (analysis only): no new lever; cue order random across run
 `run_nb142_class_mean_em.py` (CPU, about 15 min, 3.5 GB): FAILED, -0.0196 / -0.0239 vs shuffled NB-110.
 
 `run_nb143_shuffled_cold_start.py` (CPU, about 25 min): FAILED, +0.0013 / +0.0050 vs shuffled NB-110.
+
+`run_nb144_shuffled_adabn_cold_start.py` (GPU inference, about 15 min): FAILED, -0.0013 / +0.0133.
+
+`run_nb145_self_gated_order_filter.py` (score-only, seconds): FAILED recovery check.
