@@ -139,6 +139,7 @@ scores when choosing a package candidate.
 | NB-139 | non-covariance features (1-Hz log-PSD, Hjorth/entropy, aperiodic) as member and SUB/WORD expert | FAILED | `+0.0004` (5/8) / `-0.0053` (1/4) | alone 0.464; pair expert 0.549 vs d3 0.619 / nets 0.743: spectral shape holds no extra SUB/WORD information |
 | NB-140 | 13 narrow-band covariance (causal re-centred LR) as 4th member | FAILED | `-0.0026` (3/8) / `-0.0077` (1/4) | fine bank alone 0.535 < broad 0.551 < d3 0.583 |
 | NB-141 | decision layer re-scored on within-session shuffled streams (sealed order is no longer chronological) | completed | NB-116 vs NB-110 shuffled `-0.0034` (2/8) / `+0.0004` (2/4) | urn assumes run blocks and loses under shuffle; no equalisation variant +0.015; NB-110 safer |
+| NB-142 | label-free class-mean EM in a 20-dim delay3 LDA subspace (shuffled streams) | FAILED | `-0.0196` (2/8) / `-0.0239` (1/4) | true-label oracle +0.130 on the LDA second half, but EM collapses (-0.08 vs source); unlabeled clusters are not classes |
 
 NB-027's package was accepted by Codabench warm-up at approximately `0.43`
 cell-mean balanced accuracy. NB-032's OAS package has subsequently been

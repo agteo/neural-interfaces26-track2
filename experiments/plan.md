@@ -491,3 +491,5 @@ NB-135 research round (analysis only): no new lever; cue order random across run
 `run_nb140_fine_filterbank_cov.py` (CPU, about 5 min): FAILED, -0.0026 / -0.0077 vs NB-116.
 
 `run_nb141_shuffled_stream_rescore.py` (score-only, about 1 min): urn loses on shuffled streams; NB-110 safer.
+
+`run_nb142_class_mean_em.py` (CPU, about 15 min, 3.5 GB): FAILED, -0.0196 / -0.0239 vs shuffled NB-110.

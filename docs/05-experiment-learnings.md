@@ -823,3 +823,11 @@ warm-up tuning or another unprincipled ensemble sweep.
 - Re-scoring the decision layer on within-session shuffles (3 seeds, saved member probabilities): the urn loses
   (NB-116 vs NB-110 -0.0034 LOSO 2/8, +0.0004 known) and NB-116's known score falls 0.765 -> 0.747. No
   equalisation setting beats NB-110 by +0.015. Explains NB-116 sealed +0.001 over NB-105. Dev should be shuffled.
+
+## Label-free class-mean tracking collapses (NB-142; 2026-11-20)
+
+- delay3 features (re-centred in shuffled order) -> PCA 20 -> shared-covariance LDA. Re-estimating class means from
+  the TRUE labels of the first half lifts the second half by +0.130 LOSO (7/8) / +0.040 known: class means do move
+  per session. But soft equal-prior EM, causal or full, loses about 0.08 to the source means: unlabeled clusters in
+  the subspace are not the classes. In the fusion -0.020 / -0.024 vs shuffled NB-110. The per-session class
+  geometry is only reachable with labels.
