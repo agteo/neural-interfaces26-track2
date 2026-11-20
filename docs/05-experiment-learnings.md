@@ -809,3 +809,17 @@ warm-up tuning or another unprincipled ensemble sweep.
   causally re-centred per session: alone 0.464 LOSO (d3 0.583); SUB/WORD expert 0.549 vs d3 0.619 / nets 0.743.
   As a 0.1 member +0.0004 / -0.0053; as a pair product of experts -0.029 / -0.025. The pair information our
   models can reach is already in the covariance branches and the nets.
+
+## Finer filter bank adds nothing (NB-140; 2026-11-20)
+
+- 13 narrow bands (1-3 ... 45-70 Hz) through the covariance pipeline: alone 0.535 LOSO vs 0.551 for the 7-band
+  control and 0.583 for d3; as a 0.1 member -0.0026 / -0.0077. Narrow bands split the same spatial information
+  more noisily.
+
+## The sealed stream is no longer chronological (NB-141; 2026-11-20)
+
+- Official Track 02 page: "Sealed order updated. Windows no longer follow acquisition chronology." The FAQ no
+  longer says runs are ordered; sessions remain separate streams with resets. All dev replays were chronological.
+- Re-scoring the decision layer on within-session shuffles (3 seeds, saved member probabilities): the urn loses
+  (NB-116 vs NB-110 -0.0034 LOSO 2/8, +0.0004 known) and NB-116's known score falls 0.765 -> 0.747. No
+  equalisation setting beats NB-110 by +0.015. Explains NB-116 sealed +0.001 over NB-105. Dev should be shuffled.

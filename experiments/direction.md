@@ -999,3 +999,7 @@ NB-136 (2026-11-19): rest-class nets FAILED (-0.001 / -0.003).
 NB-138 (2026-11-19): SUB-vs-WORD binary expert FAILED (+0.004 / -0.007); pair line closed.
 
 NB-139 (2026-11-20): non-covariance spectral-shape / complexity features FAILED (+0.0004 / -0.0053); SUB/WORD feature line closed.
+
+NB-140 (2026-11-20): 13 narrow-band covariance member FAILED (-0.0026 / -0.0077).
+
+NB-141 (2026-11-20): sealed order is no longer chronological (official page). On shuffled streams the urn loses (-0.0034 LOSO); NB-110 is the safer package; future dev scoring should use shuffled streams. Next (Fable): class-mean EM in a discriminant subspace; smaller n0 cold start.
