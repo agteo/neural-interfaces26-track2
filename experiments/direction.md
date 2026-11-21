@@ -1051,3 +1051,5 @@ pre-declared spare-slot bar (LOSO and known each >= -0.002, sum >= +0.006). Expe
 REVE is not attempted: 2-3 runs cannot fix a fine-tuning recipe that failed twice.
 
 NB-151 (2026-11-21): no final-day variant passed the spare-slot bar (d3 n0 5 +0.0033 / -0.0030; 36 nets +0.0034 / -0.0054; both +0.0021 / -0.0028). LOSO gains, known losses. NB-152 / NB-153 not run; NB-148 stays final.
+
+NB-154 (2026-11-21): REVE fine-tuning sweep FAILED at stage 1. Best R4 (LoRA + causal alignment + causal session BN) alone 0.617, member -0.0043 (3/6), known -0.0080. Fable hypothesis 1 tested and not supported at this data size; NB-148 stays final.

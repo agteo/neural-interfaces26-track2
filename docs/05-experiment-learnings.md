@@ -874,3 +874,11 @@ warm-up tuning or another unprincipled ensemble sweep.
 - Balanced 3-way clustering of each session fares worse: clusters match classes at 0.45 / 0.42, far below the
   teacher (0.69 / 0.74), and the fused result drops -0.097 / -0.138. Session geometry in these features is not
   class-aligned enough for label-free propagation or clustering. Closed.
+
+## A better REVE fine-tune is still not a useful fusion member (NB-154; 2026-11-21)
+
+- Five recipes with a small per-channel head, augmentation and inner-validation early stopping. Plain LoRA,
+  top-4 unfreezing and layer-wise lr decay sit at 0.45-0.54 alone; LoRA plus NB-108's causal alignment and causal
+  session BN reaches 0.617 (best REVE result; nets alone 0.665). Session adaptation, not the fine-tuning method,
+  is what helps (+0.075). Every recipe is negative as a 0.2 fusion member (-0.004 to -0.009; known -0.008 to
+  -0.021), with P04 later sessions the weak spot. The recipe was not the only problem; REVE stays closed.

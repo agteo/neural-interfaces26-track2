@@ -1,6 +1,6 @@
 # NB-154 — REVE fine-tuning recipe sweep
 
-Status: QUEUED 2026-11-21 (waiting for RAM: track 1 NB-115V is using about 8 GB). Run by Claude at the user's request.
+Status: CLOSED 2026-11-21, FAILED at stage 1 (no recipe advanced). Run by Claude at the user's request (stage 1 took 22 min).
 
 ## Why
 
@@ -38,3 +38,20 @@ Reference NB-103 (chronological), member `equalise(0.35 delay + 0.1 ms + 0.35 ne
 Stage 1 about 60-90 min GPU for all five recipes; stage 2 about 1.5-2 h per recipe. Queue script checks
 free RAM >= 5 GB, GPU memory < 4 GB and no other python job > 2 GB before the smoke test and before each recipe.
 Logs: `outputs/NB-154-smoke.log`, `outputs/NB-154-stage1.log`; results `outputs/NB-154/results_stage1.csv`.
+
+## Result (stage 1, 2026-11-21)
+
+| Recipe | Alone (6 units) | Member vs NB-103 | Known member | Stage 1 |
+|---|---|---|---|---|
+| R0_frozen | 0.474 | -0.0041 (2/6) | -0.0116 | stop |
+| R1_lora | 0.542 | -0.0051 (1/6) | -0.0143 | stop |
+| R2_top4 | 0.451 | -0.0094 (2/6) | -0.0210 | stop |
+| R3_llrd | 0.473 | -0.0042 (3/6) | -0.0157 | stop |
+| R4_lora_cbn | **0.617** | -0.0043 (3/6) | -0.0080 | stop (alone bar met, member bar missed) |
+
+Nets alone on the same units: 0.665. R4 is the best REVE result so far (NB-107 0.491, NB-108 0.526) and beats the
+nets alone on S1 (0.761 vs 0.730; member +0.037), but P04 s2 / s3 stay weak (0.44 / 0.50) and S4 loses (-0.031).
+The session elements (causal alignment + causal BN), not the fine-tuning method, carry the gain: R1 -> R4 +0.075.
+Early stopping picked mid-run epochs (2-12), so the smaller head and augmentation removed NB-107's memorisation,
+but no recipe makes REVE a positive fusion member. REVE route closed again; any follow-up (e.g. R4 with a larger
+fusion weight or more seeds) would be post hoc.
