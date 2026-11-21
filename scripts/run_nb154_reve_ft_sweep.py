@@ -251,6 +251,10 @@ def score(un, stage):
                 for v, s in ((REF, sc(ref)), ("member", sc(fuse(W[0] * d2 + W[1] * ms + W[2] * nets + W[3] * q))),
                              ("alone", sc(q)), ("nets alone", sc(nets))):
                     rows.append(dict(recipe=rname, scope=scope, unit=unit, variant=v, score=s))
+                if stage == 2:                      # POST HOC: REVE weight wr, the NB-103 members scaled by (1 - wr)
+                    for wr in (0.1, 0.3, 0.4):
+                        mix = (1 - wr) * (0.4 * d2 + 0.1 * ms + 0.5 * nets) + wr * q
+                        rows.append(dict(recipe=rname, scope=scope, unit=unit, variant=f"posthoc w{wr}", score=sc(fuse(mix))))
     r = pd.DataFrame(rows)
     if r.empty:
         print("nothing to score yet"); return
@@ -276,6 +280,12 @@ def score(un, stage):
             print(f"    {scope}: member vs NB-103 {m:+.4f} (SE {se:.4f}) up {up}/{n}; alone {ts['alone'].mean():.4f}")
         if len(gate) == 2:
             print("    " + gate_line(f"GATE [{rname} member]", gate["loso"], gate["known"]))
+            for v in sorted(c for c in g.variant.unique() if c.startswith("posthoc")):
+                pg = {}
+                for scope in ("loso", "known"):
+                    ts = g[g.scope == scope].pivot(index="unit", columns="variant", values="score")
+                    pg[scope] = paired(ts, v, REF)[:3]
+                print(f"    {v} (POST HOC): loso {pg['loso'][0]:+.4f} up {pg['loso'][1]}/8, known {pg['known'][0]:+.4f} up {pg['known'][1]}/4")
 
 
 def main():

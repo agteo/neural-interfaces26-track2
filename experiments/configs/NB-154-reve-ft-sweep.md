@@ -55,3 +55,18 @@ The session elements (causal alignment + causal BN), not the fine-tuning method,
 Early stopping picked mid-run epochs (2-12), so the smaller head and augmentation removed NB-107's memorisation,
 but no recipe makes REVE a positive fusion member. REVE route closed again; any follow-up (e.g. R4 with a larger
 fusion weight or more seeds) would be post hoc.
+
+## POST HOC stage 2: R4 on all 12 units, seeds 0 + 1 (2026-11-21, user asked to proceed)
+
+R4 missed the stage-1 member bar, so this run is post hoc and a pass would need fresh-seed confirmation.
+
+| | LOSO vs NB-103 (8) | known vs NB-103 (4) |
+|---|---|---|
+| member w 0.2 (pre-declared fusion) | **+0.0166** (SE 0.0092, 6/8) | -0.0039 (SE 0.0070, 2/4) |
+| post hoc w 0.1 | +0.0056 (4/8) | +0.0038 (2/4) |
+| post hoc w 0.3 | +0.0196 (6/8) | -0.0120 (1/4) |
+| post hoc w 0.4 | +0.0135 (6/8) | -0.0320 (1/4) |
+
+R4 alone 0.660 LOSO / 0.636 known (nets alone 0.664 overall). Gate A needs LOSO >= +0.02: FAIL by 0.003.
+Largest LOSO member gain since NB-103, about 1.8 SE; known stays the weak side. Not a submission candidate as
+it stands: no fresh-seed confirmation, no NB-148-configuration (shuffled-stream) score, no package or timing check.
