@@ -882,3 +882,15 @@ warm-up tuning or another unprincipled ensemble sweep.
   session BN reaches 0.617 (best REVE result; nets alone 0.665). Session adaptation, not the fine-tuning method,
   is what helps (+0.075). Every recipe is negative as a 0.2 fusion member (-0.004 to -0.009; known -0.008 to
   -0.021), with P04 later sessions the weak spot. The recipe was not the only problem; REVE stays closed.
+
+## NB-156 sealed (2026-11-21): REVE member transferred in full
+
+- NB-148 + REVE R4 member (0.2) scored 0.775 sealed (944 s), +0.019 over NB-148 0.756. Dev predicted +0.016 on
+  LOSO and -0.005 on known units; the sealed gain matched or beat the LOSO gain instead of shrinking to the usual
+  1/6. Decision-layer and delay-branch gains (NB-105 to NB-148) were small on sealed because they mostly tuned the
+  same information; REVE adds a genuinely different representation (pretrained on external EEG), which is the kind
+  of gain that transfers. The 10 new sealed participants likely benefit most, as on dev LOSO.
+- Lesson: the earlier "REVE closed" calls (NB-107, NB-108, NB-154 stage 1) were about the recipe, not the model.
+  Causal per-session alignment + causal session BN + LoRA was the combination that worked. A member that fails a
+  stand-alone bar can still be the biggest fusion gain; dev-to-sealed transfer depends on how new the information
+  is, not only on the dev delta.

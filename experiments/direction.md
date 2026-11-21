@@ -1059,3 +1059,5 @@ NB-154 post hoc stage 2 (2026-11-21): R4 on all units, 2 seeds: member LOSO +0.0
 NB-155 (2026-11-21): R4 confirmed with fresh seeds (gate A PASS, LOSO +0.0242) and holds in the NB-148 configuration (+0.0159 / -0.0045). Proceeding to an NB-148 + R4 package (user approved).
 
 NB-156 (2026-11-21): NB-148 + REVE R4 package built and verified (ZIP sha256 C51ADFE7...; estimate 980 s). Ready for the user to submit; expected sealed effect about +0.003.
+
+NB-156 SEALED (2026-11-21): 0.775 (944 s), +0.019 over NB-148 0.756; best and final track-2 score (last slot used). REVE R4 member gain transferred in full rather than at 1/6.

@@ -34,3 +34,5 @@ alignment, seeds 0 / 1, inner-validation early stop (val subjects 8 and 0).
 Dev (NB-155, NB-148 configuration): LOSO +0.0159 (6/8), known -0.0045 (3/4). Sealed transfer has been about 1/6 of
 dev, so expect roughly +0.003, with known-participant cells possibly slightly worse. Risks: the worker's REVE cache or
 braindecode version differs from local 1.8.1 (load would fail or positions differ); not testable locally.
+
+**Sealed result (2026-11-21):** 0.775 cell-mean BA (BA 0.774, accuracy 0.774), 944 s. +0.019 over NB-148; loaded and ran cleanly on the worker.

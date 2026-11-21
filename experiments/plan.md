@@ -513,3 +513,5 @@ NB-135 research round (analysis only): no new lever; cue order random across run
 `run_nb154_reve_ft_sweep.py` (GPU, stage 1 about 22 min for five recipes): FAILED, no recipe advanced (best R4 alone 0.617, member -0.0043).
 
 `run_nb156_final_fit.py` (GPU, about 7 min) + `verify_nb156_package.py` + official replay + ZIP check: NB-156 package built and verified (ZIP sha256 C51ADFE7...).
+
+NB-156 submitted 2026-11-21: sealed 0.775 (944 s). Track 2 sealed slots exhausted; plan complete.
