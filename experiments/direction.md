@@ -1019,3 +1019,33 @@ NB-110 sealed (2026-11-21): 0.753, equal to NB-116 (urn neutral on sealed). NB-1
 NB-148 sealed (2026-11-21): 0.756, best score; all 7 sealed submissions used. Sealed phase closes 2026-11-21 23:59 CET.
 
 NB-149 / NB-150 (2026-11-21, after sealed close-out): within-session kNN propagation FAILED (-0.0094 / -0.0264) and balanced session clustering FAILED (-0.0970 / -0.1376). Neighbour purity 0.49 / 0.41 is too low. Dev-only; no slots remain.
+
+### Fable review, 2026-11-21 (final day)
+
+No remaining lever changes the standing with zero slots; with slots, only steps far outside dev noise matter.
+Top hypotheses for the gap to the ~0.84 top-10 cluster, none testable before the deadline:
+1. Foundation-model fine-tuning was under-tested (most likely). The tight cluster suggests a shared tool; REVE ships
+   with NeuralBench. Our REVE tests (NB-107/108) were one light LP-FT recipe each; fine-tuned REVE alone (0.491)
+   was below our own ShallowNet, which points at the recipe, not the model. The true-label adaptation ceiling is
+   +0.075, so the gap is not in the decision layer, where NB-085 to NB-150 was mostly spent.
+2. The gates were too blunt. LOSO fold SD 0.10-0.13 vs judged effects of 0.005-0.015; known = 4 units from two
+   participants; ideas tested only as fixed-weight fusion members (NB-126 half-window d3 +0.059 alone, rejected in
+   fusion; NB-095 refit). The protocol predicted sealed levels well; it could not see small steps.
+3. Known-participant cells are under-exploited (weakest on repo evidence: NB-122, NB-129, NB-131).
+After the deadline: split sealed 0.756 into known / new cells (settles 3); reproduce the winners' backbone and add
+our causal adaptation stack (tests 1); refit fusion weights for strong-alone members (tests 2).
+Process lessons: spend early sealed slots as measurements; budget a foundation-model fine-tuning sweep in week one;
+stop gating on effects below fold noise.
+
+### Extra sealed slots, 2026-11-21: NB-151 to NB-153
+
+The organisers opened extra sealed slots (user); the deadline stays 23:59 CET and the GPU has room for 2-3 runs.
+Best score counts, so a slot only needs a variant not expected to be worse than NB-148. Plan
+(`experiments/configs/NB-151-153-final-day-variants.md`):
+1. delay3 prior n0 5 (nets / alignment stay 10): the cold-start direction is the only one that transferred
+   (+0.003 sealed); d3 alone gains further at 5 (NB-143). Inference-side; the package refit is CPU only.
+2. A second net set: 18 session-BN nets (NB-093 recipe) final-fitted on all public data (NB-152, GPU) and averaged
+   with the 24 packaged nets through an appended two-set wrapper (NB-153), as NB-094 (+0.003 / +0.004).
+NB-151 scores both and their combination on shuffled dev streams against the NB-148 configuration, with a
+pre-declared spare-slot bar (LOSO and known each >= -0.002, sum >= +0.006). Expected sealed effect +0.001 to +0.005.
+REVE is not attempted: 2-3 runs cannot fix a fine-tuning recipe that failed twice.

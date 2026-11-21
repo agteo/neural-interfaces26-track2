@@ -170,3 +170,6 @@ branch is cached-logit distillation ablations, beginning with a no-KD control.
 
 | NB-149 | within-session kNN propagation of the fused NB-110 posterior (shuffled streams) | FAILED | `-0.0094` (2/8) / `-0.0264` (0/4) | kNN purity 0.49 LOSO / 0.41 known (chance 0.33) is too low; neighbours dilute the fusion, even the full-session bound loses |
 | NB-150 | balanced session clustering on the NB-149 features, clusters named by the teacher | FAILED | `-0.0970` (0/8) / `-0.1376` (0/4) | clusters match classes at only 0.45 / 0.42 vs teacher 0.69 / 0.74; kill check fired |
+| NB-151 | final-day variants of NB-148 on shuffled streams: delay3 n0 5; + 18 NB-093 session-BN nets (36); both | ready | pending | spare-slot bar: LOSO and known >= -0.002, sum >= +0.006; see `experiments/configs/NB-151-153-final-day-variants.md` |
+| NB-152 | final fit of 18 session-BN nets (NB-093 recipe) on all public windows | ready | pending (GPU, ~10-20 min) | second net set for the NB-153 two-set package |
+| NB-153 | spare-slot package builder (d3 n0 5 refit; appended two-set wrapper) + verify | ready | pending | build only the variants that pass NB-151 |
