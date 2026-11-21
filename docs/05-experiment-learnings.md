@@ -865,3 +865,12 @@ warm-up tuning or another unprincipled ensemble sweep.
 - NB-148 (NB-110 with delay3 / AdaBN / alignment priors 10, chosen on shuffled-stream dev) scored 0.756 sealed vs
   0.753 for NB-110 and NB-116: exactly the +0.003 expected. The first lever chosen on a dev protocol that matches
   the sealed stream (shuffled) transferred as predicted; chronological-dev gains of +0.005-0.015 had not.
+
+## Within-session neighbourhood structure is too weak to refine the fusion (NB-149, NB-150; 2026-11-21)
+
+- In delay3 PCA-64 cosine space, a window's 10 nearest same-session neighbours share its class only 0.49 of the
+  time on unseen subjects and 0.41 on known later sessions (chance 0.33). Smoothing the fused NB-110 posterior over
+  causal neighbours (a 0.3) loses -0.009 / -0.026; even the non-causal full-session bound loses (-0.003 / -0.028).
+- Balanced 3-way clustering of each session fares worse: clusters match classes at 0.45 / 0.42, far below the
+  teacher (0.69 / 0.74), and the fused result drops -0.097 / -0.138. Session geometry in these features is not
+  class-aligned enough for label-free propagation or clustering. Closed.

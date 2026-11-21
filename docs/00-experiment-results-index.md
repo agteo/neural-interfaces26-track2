@@ -168,3 +168,5 @@ branch is cached-logit distillation ablations, beginning with a no-KD control.
 - `experiments/direction.md` — research rationale and priorities.
 - `experiments/plan.md` — commands and promotion criteria.
 
+| NB-149 | within-session kNN propagation of the fused NB-110 posterior (shuffled streams) | FAILED | `-0.0094` (2/8) / `-0.0264` (0/4) | kNN purity 0.49 LOSO / 0.41 known (chance 0.33) is too low; neighbours dilute the fusion, even the full-session bound loses |
+| NB-150 | balanced session clustering on the NB-149 features, clusters named by the teacher | FAILED | `-0.0970` (0/8) / `-0.1376` (0/4) | clusters match classes at only 0.45 / 0.42 vs teacher 0.69 / 0.74; kill check fired |
