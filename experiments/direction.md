@@ -1057,3 +1057,5 @@ NB-154 (2026-11-21): REVE fine-tuning sweep FAILED at stage 1. Best R4 (LoRA + c
 NB-154 post hoc stage 2 (2026-11-21): R4 on all units, 2 seeds: member LOSO +0.0166 (6/8), known -0.0039 (2/4); gate A misses by 0.003. Largest LOSO gain since NB-103; first REVE result worth a confirmation. Not confirmed, not in the NB-148 configuration, no package.
 
 NB-155 (2026-11-21): R4 confirmed with fresh seeds (gate A PASS, LOSO +0.0242) and holds in the NB-148 configuration (+0.0159 / -0.0045). Proceeding to an NB-148 + R4 package (user approved).
+
+NB-156 (2026-11-21): NB-148 + REVE R4 package built and verified (ZIP sha256 C51ADFE7...; estimate 980 s). Ready for the user to submit; expected sealed effect about +0.003.
