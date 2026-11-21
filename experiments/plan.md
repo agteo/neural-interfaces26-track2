@@ -507,3 +507,5 @@ NB-135 research round (analysis only): no new lever; cue order random across run
 `run_nb148_final_fit.py` + `verify_nb148_package.py` + official replay: NB-148 package built and verified (ZIP sha256 E0A79270...).
 
 `run_nb149_session_knn_propagation.py` (CPU, about 10 min incl. cache) and `run_nb150_balanced_session_clustering.py` (CPU, under 1 min): both FAILED, -0.0094 / -0.0264 and -0.0970 / -0.1376.
+
+`run_nb151_final_day_variants.py` (GPU, about 35 s with caches): no variant passed the spare-slot bar; NB-152 / NB-153 not run.

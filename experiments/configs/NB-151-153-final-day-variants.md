@@ -1,6 +1,7 @@
 # NB-151 to NB-153 — final-day spare-slot variants of NB-148
 
-Status: READY 2026-11-21 (scripts written on the Mac, not yet run; caches, checkpoints and packages are on the GPU
+Status: CLOSED 2026-11-21. NB-151 ran (about 35 s); no variant passed the spare-slot bar, so NB-152 / NB-153 were not run.
+Earlier: READY 2026-11-21 (scripts written on the Mac, not yet run; caches, checkpoints and packages are on the GPU
 machine). Organisers opened extra sealed slots; the deadline is still 2026-11-21 23:59 CET.
 
 ## Why
@@ -73,3 +74,14 @@ $env:TRACK2_DATA_DIR = "C:\Users\alext\Documents\BCI\data"
   either fail or equal set A; the "set B alone vs A alone: argmax differs" check catches the second case.
 - The two-set package reads a subdirectory (`set_b/`) of the read-only submission directory. Reading is allowed;
   the official replay exercises it.
+
+## Result (NB-151, 2026-11-21)
+
+| Variant | LOSO vs NB-148 config | known vs NB-148 config | Bar |
+|---|---|---|---|
+| V1 d3 n0 5 | +0.0033 (SE 0.0010, 5/8) | -0.0030 (SE 0.0017, 0/4) | skip |
+| V2 36 nets | +0.0034 (SE 0.0028, 5/8) | -0.0054 (SE 0.0064, 1/4) | skip |
+| V3 both | +0.0021 (SE 0.0035, 5/8) | -0.0028 (SE 0.0087, 2/4) | skip |
+
+The NB-093 nets are better alone (+0.005 LOSO, +0.015 known over NB-083 nets) but do not add to the fusion on
+known sessions. All gains are inside fold noise. NB-148 stays the final submission.

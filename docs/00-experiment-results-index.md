@@ -170,6 +170,6 @@ branch is cached-logit distillation ablations, beginning with a no-KD control.
 
 | NB-149 | within-session kNN propagation of the fused NB-110 posterior (shuffled streams) | FAILED | `-0.0094` (2/8) / `-0.0264` (0/4) | kNN purity 0.49 LOSO / 0.41 known (chance 0.33) is too low; neighbours dilute the fusion, even the full-session bound loses |
 | NB-150 | balanced session clustering on the NB-149 features, clusters named by the teacher | FAILED | `-0.0970` (0/8) / `-0.1376` (0/4) | clusters match classes at only 0.45 / 0.42 vs teacher 0.69 / 0.74; kill check fired |
-| NB-151 | final-day variants of NB-148 on shuffled streams: delay3 n0 5; + 18 NB-093 session-BN nets (36); both | ready | pending | spare-slot bar: LOSO and known >= -0.002, sum >= +0.006; see `experiments/configs/NB-151-153-final-day-variants.md` |
-| NB-152 | final fit of 18 session-BN nets (NB-093 recipe) on all public windows | ready | pending (GPU, ~10-20 min) | second net set for the NB-153 two-set package |
-| NB-153 | spare-slot package builder (d3 n0 5 refit; appended two-set wrapper) + verify | ready | pending | build only the variants that pass NB-151 |
+| NB-151 | final-day variants of NB-148 on shuffled streams: delay3 n0 5; + 18 NB-093 session-BN nets (36); both | FAILED bar | d3 n0 5 `+0.0033` (5/8) / `-0.0030` (0/4); 36 nets `+0.0034` / `-0.0054`; both `+0.0021` / `-0.0028` | all three gain on LOSO but lose on known; none clears the spare-slot bar; see `experiments/configs/NB-151-153-final-day-variants.md` |
+| NB-152 | final fit of 18 session-BN nets (NB-093 recipe) on all public windows | not run | - | not needed: V2 / V3 failed the NB-151 bar |
+| NB-153 | spare-slot package builder (d3 n0 5 refit; appended two-set wrapper) + verify | not run | - | no variant passed NB-151, so no package built |

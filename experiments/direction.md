@@ -1049,3 +1049,5 @@ Best score counts, so a slot only needs a variant not expected to be worse than 
 NB-151 scores both and their combination on shuffled dev streams against the NB-148 configuration, with a
 pre-declared spare-slot bar (LOSO and known each >= -0.002, sum >= +0.006). Expected sealed effect +0.001 to +0.005.
 REVE is not attempted: 2-3 runs cannot fix a fine-tuning recipe that failed twice.
+
+NB-151 (2026-11-21): no final-day variant passed the spare-slot bar (d3 n0 5 +0.0033 / -0.0030; 36 nets +0.0034 / -0.0054; both +0.0021 / -0.0028). LOSO gains, known losses. NB-152 / NB-153 not run; NB-148 stays final.
