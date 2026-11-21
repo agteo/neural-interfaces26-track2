@@ -1055,3 +1055,5 @@ NB-151 (2026-11-21): no final-day variant passed the spare-slot bar (d3 n0 5 +0.
 NB-154 (2026-11-21): REVE fine-tuning sweep FAILED at stage 1. Best R4 (LoRA + causal alignment + causal session BN) alone 0.617, member -0.0043 (3/6), known -0.0080. Fable hypothesis 1 tested and not supported at this data size; NB-148 stays final.
 
 NB-154 post hoc stage 2 (2026-11-21): R4 on all units, 2 seeds: member LOSO +0.0166 (6/8), known -0.0039 (2/4); gate A misses by 0.003. Largest LOSO gain since NB-103; first REVE result worth a confirmation. Not confirmed, not in the NB-148 configuration, no package.
+
+NB-155 (2026-11-21): R4 confirmed with fresh seeds (gate A PASS, LOSO +0.0242) and holds in the NB-148 configuration (+0.0159 / -0.0045). Proceeding to an NB-148 + R4 package (user approved).
