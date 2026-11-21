@@ -894,3 +894,10 @@ warm-up tuning or another unprincipled ensemble sweep.
   Causal per-session alignment + causal session BN + LoRA was the combination that worked. A member that fails a
   stand-alone bar can still be the biggest fusion gain; dev-to-sealed transfer depends on how new the information
   is, not only on the dev delta.
+
+## Track 2 closing summary (2026-11-21)
+
+Final sealed score 0.775 (NB-156). The full retrospective, covering the sealed history, the final model, what worked,
+what was closed and what we would do differently, is in `docs/15-track2-final-retrospective.md`. The two lessons
+that matter most: new-information levers transfer to sealed while tuning transfers at about 1/6, and a direction
+should not be closed because one or two recipes failed.
