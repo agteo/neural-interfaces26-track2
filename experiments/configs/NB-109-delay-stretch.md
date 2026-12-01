@@ -4,11 +4,11 @@ Status: CLOSED 2026-11-17, FAILED stop rule. Known branch alone vs delay3 +0.000
 
 ## Why
 
-Fable review (2026-11-16), rank 2. The delay branch (0.4 of the fusion) only re-centres each session.
+Review (2026-11-16), rank 2. The delay branch (0.4 of the fusion) only re-centres each session.
 After that it standardises with a fixed training mean and SD. The nets also adapt to each session's
 scale (causal AdaBN), worth +0.035 to +0.045 on known sessions (NB-081 / NB-083), and NB-080 traced
 P04's drift to feature scale. `direction.md` has listed a "stretch step" several times; no config ran
-it. Fable's odds: about 12% to pass the gate, about 4% for a sealed gain of +0.02 or more.
+it. The review's odds: about 12% to pass the gate, about 4% for a sealed gain of +0.02 or more.
 
 ## Branch (`scripts/run_nb109_delay_stretch.py`)
 

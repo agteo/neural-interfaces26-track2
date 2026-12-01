@@ -1,4 +1,4 @@
-"""NB-129 stage 1: true-label UPPER BOUND for per-session re-fusion in member space (Fable review 2026-11-19, B).
+"""NB-129 stage 1: true-label UPPER BOUND for per-session re-fusion in member space (review 2026-11-19, B).
 
 Question: is there enough per-session headroom in re-weighting the ~9 members (delay3, ms, msa, 6 net
 families) to justify a label-free version?  NB-095a found little in the 3-d fused space; NB-085's oracle
@@ -12,7 +12,7 @@ nets as in NB-110; delay3 NB-104; ms, msa raw).  Variants, each scored on second
   oracle weights       sum_m w_m log p_m + b, w and b fitted on the first half (9 + 3 params), L2 to the
                        fixed weights (lambda 1)
   oracle full          multinomial LR on all 27 member log-probs (C 0.1), first half
-Pre-declared STOP RULE (Fable): continue to a label-free stage 2 only if oracle weights beats oracle
+Pre-declared STOP RULE (review): continue to a label-free stage 2 only if oracle weights beats oracle
 bias by >= +0.03 on BOTH scopes (the member-weight headroom beyond what equalise already targets) and beats
 NB-116 by >= +0.03 on both scopes.  Otherwise B is closed.
 CPU, < 1 GB, about 1 min.  Writes outputs/NB-129/results.csv atomically.

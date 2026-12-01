@@ -1,6 +1,6 @@
 # NB-111 — similarity-weighted refit of the order-3 delay head
 
-Status: CLOSED 2026-11-17, FAILED at stage 1. Known member vs NB-104 swap3 +0.0013 (1/4; bar +0.01, 3/4); branch alone +0.0078 (3/4); own subject top-weighted 2/4 (P10 yes, P04 picked subject 5). Run by Claude at the user's request.
+Status: CLOSED 2026-11-17, FAILED at stage 1. Known member vs NB-104 swap3 +0.0013 (1/4; bar +0.01, 3/4); branch alone +0.0078 (3/4); own subject top-weighted 2/4 (P10 yes, P04 picked subject 5).
 
 ## Why
 

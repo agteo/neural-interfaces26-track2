@@ -1,4 +1,4 @@
-"""NB-148 package: NB-110 with the cold-start priors at 10 (Fable 2026-11-21 option 2; dev NB-143 / NB-144).
+"""NB-148 package: NB-110 with the cold-start priors at 10 (review 2026-11-21 option 2; dev NB-143 / NB-144).
 
 Package submissions/NB-148-delay3-n0-10-adabn-prior/submission.py = NB-110's file with
   SessionRecenteredOASLogCov.N0 30 -> 10 (delay3 re-centering), BN_N0 30 -> 10 (causal AdaBN),

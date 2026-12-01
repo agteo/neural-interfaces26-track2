@@ -80,7 +80,7 @@ resumable or one-shot and write atomically.
 ## Commands (run manually)
 
 ```powershell
-$env:TRACK2_DATA_DIR = "C:\Users\alext\Documents\BCI\data"
+$env:TRACK2_DATA_DIR = "C:\BCI\data"
 Remove-Item Env:COMPET_SUBMISSION_DIR -ErrorAction SilentlyContinue
 
 # NB-039a: learning curve

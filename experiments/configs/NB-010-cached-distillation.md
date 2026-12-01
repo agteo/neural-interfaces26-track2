@@ -31,7 +31,7 @@ and return to the CTNet baseline or a different hypothesis.
 ## Outcome
 
 - Status: completed
-- Student checkpoint: `C:\Users\alext\Documents\BCI\r\NB010\...\best.ckpt`
+- Student checkpoint: `C:\BCI\r\NB010\...\best.ckpt`
   (SHA-256 `8956ADD4D4B9F7A8924AD0A9A2C628A69CDAFF52EBD28EB9FBB1FD6202165CFF`)
 - Resume checkpoint: epoch 15 / step 360
 - `test/bal_acc_stream_mean`: `0.2841384411`

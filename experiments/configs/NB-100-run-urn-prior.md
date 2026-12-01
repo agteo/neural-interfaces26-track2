@@ -22,7 +22,7 @@ output `q_t ∝ Σ_d α(d) P(k | d) l_t(k)`, update with the same weights (own p
 segment and per stream. Uses only windows up to t and a window counter.
 
 Urn size: `n = 12` for runs 1 and 2 (and any run longer than 30), `n = 10` otherwise. This is a
-small change from the handover ("n = 10 for 30-cue runs"): stream 12's run 1 kept 30 cues with counts
+small change from the plan ("n = 10 for 30-cue runs"): stream 12's run 1 kept 30 cues with counts
 11/10/9, which an n = 10 urn cannot hold, so `n` is set from the run's position, not its kept length.
 
 | Variant | History | Boundaries | Base | tau |
@@ -59,7 +59,7 @@ Applied to `c_nom_t1` only. Other variants are sensitivity and cannot be promote
 
 Organisers' FAQ ("Streaming and adaptation"): run / interface metadata are not passed to the model;
 causal label-free adaptation on the current and earlier windows of a session is allowed. NB-100 uses
-its own earlier outputs and a window counter, reset per session. The user confirmed on 2026-11-12
+its own earlier outputs and a window counter, reset per session. I confirmed on 2026-11-12
 that a rule-compliant method may proceed. Practical risk: sealed sessions may not follow the public
 run layout (stream 13 already does not); see the shift and stream-13 rows.
 

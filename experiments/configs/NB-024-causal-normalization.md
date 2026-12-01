@@ -27,7 +27,7 @@ with the Track 2 submission contract?
 ## Commands
 
 ```powershell
-$env:TRACK2_DATA_DIR = "C:\Users\alext\Documents\BCI\data"
+$env:TRACK2_DATA_DIR = "C:\BCI\data"
 $env:NEURALBENCH_EXTRACT_CPUS = "1"
 benchopt prepare tracks/bci_decoding --config tracks/bci_decoding/training.yml
 benchopt run tracks/bci_decoding --config tracks/bci_decoding/training.yml -s CausalNormEEGNet

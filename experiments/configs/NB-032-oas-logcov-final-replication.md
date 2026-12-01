@@ -18,7 +18,7 @@ global seed before it is considered for another submission package?
 ## Command
 
 ```powershell
-$env:TRACK2_DATA_DIR = "C:\Users\alext\Documents\BCI\data"
+$env:TRACK2_DATA_DIR = "C:\BCI\data"
 $env:NEURALBENCH_EXTRACT_CPUS = "1"
 
 benchopt run tracks/bci_decoding --config experiments/configs/training_nb032_oas_seed48.yml -s FilterBankOASLogCovSeed48

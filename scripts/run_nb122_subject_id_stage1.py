@@ -1,5 +1,5 @@
 """NB-122 stage 1: can an AdaBN subject-ID net recognise a known participant's LATER session, and stay
-unsure on unseen subjects?  (Fable review 2026-11-18: the one untried dispatch route.)
+unsure on unseen subjects?  (review 2026-11-18: the one untried dispatch route.)
 
 NB-079 closed dispatch for static covariance fingerprints: P04's later sessions are farther from P04 s1
 than from other participants.  Hypothesis: a ShallowNet trained to classify SUBJECT, with causal AdaBN at

@@ -33,7 +33,7 @@ Run this yourself before uploading; it validates the exact staging folder
 against the public Track 2 workflow without starting a training run:
 
 ```powershell
-$env:TRACK2_DATA_DIR = "C:\Users\alext\Documents\BCI\data"
+$env:TRACK2_DATA_DIR = "C:\BCI\data"
 $env:NEURALBENCH_EXTRACT_CPUS = "1"
 $env:COMPET_SUBMISSION_DIR = "$PWD\submissions\NB-027-filterbank-logcov"
 benchopt run tracks/bci_decoding --config tracks/bci_decoding/training.yml -s "$PWD\submissions\NB-027-filterbank-logcov\submission.py"

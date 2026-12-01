@@ -36,7 +36,7 @@ staging folder rather than replaying it. For an inference-only replay use
 (see `docs/08`). Original text:
 
 ```powershell
-$env:TRACK2_DATA_DIR = "C:\Users\alext\Documents\BCI\data"
+$env:TRACK2_DATA_DIR = "C:\BCI\data"
 $env:NEURALBENCH_EXTRACT_CPUS = "1"
 $env:COMPET_SUBMISSION_DIR = "$PWD\submissions\NB-032-oas-logcov"
 benchopt run tracks/bci_decoding --config tracks/bci_decoding/training.yml -s "$PWD\submissions\NB-032-oas-logcov\submission.py"

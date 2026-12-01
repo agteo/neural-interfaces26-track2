@@ -20,4 +20,4 @@ behaviour. In-sample accuracy 0.9987 is not a score. Full Benchopt replay is
 still blocked by the missing `benchmark_utils.metrics`.
 Evidence for H: LOSO 0.6719 (NB-067 0.6318), P10 0.7670 / 0.8383 (same-run
 NB-067 0.7354 / 0.8086). Leaderboard reference: NB-069 scored 0.683.
-Not submitted; submission is the user's call.
+Not submitted; submission is my call.

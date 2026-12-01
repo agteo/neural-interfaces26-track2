@@ -1,4 +1,4 @@
-"""NB-144: faster cold start for the nets (input alignment + AdaBN prior n0) on shuffled streams (Fable idea D, stage 1).
+"""NB-144: faster cold start for the nets (input alignment + AdaBN prior n0) on shuffled streams (review idea D, stage 1).
 
 Basis: NB-143 - on shuffled streams a smaller re-centering prior lifts delay3 alone (+0.013 LOSO, +0.023 known at
 n0 10) but not the fusion, where the nets (0.5 weight) still adapt with n0 30 in chronological order.  Here the

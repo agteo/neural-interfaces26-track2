@@ -84,7 +84,7 @@ split is a single untouched check per configuration (see
 Commands (resumable; the CSV is the checkpoint):
 
 ```powershell
-$env:TRACK2_DATA_DIR = "C:\Users\alext\Documents\BCI\data"
+$env:TRACK2_DATA_DIR = "C:\BCI\data"
 .venv\Scripts\python.exe scripts\cache_oas_covariances.py
 .venv\Scripts\python.exe scripts\run_nb034_convex_head_cv.py --bands all7
 .venv\Scripts\python.exe scripts\run_nb034_convex_head_cv.py --bands no_45_70,no_1_4 --heads lr:0.001 --pcas 0
@@ -103,7 +103,7 @@ protocol and LR C=1e-3 head as Phase 5. Needs a cache that also stores each
 window's BIDS run (acquisition order). Commands (resumable):
 
 ```powershell
-$env:TRACK2_DATA_DIR = "C:\Users\alext\Documents\BCI\data"
+$env:TRACK2_DATA_DIR = "C:\BCI\data"
 $env:NEURALBENCH_EXTRACT_CPUS = "1"
 .venv\Scripts\python.exe scripts\cache_oas_covariances.py --out tracks\bci_decoding\outputs\NB-036\oas_cov_run.npz
 .venv\Scripts\python.exe scripts\run_nb036_session_recentering_cv.py
@@ -119,7 +119,7 @@ Design and pre-declared acceptance in
 stale `COMPET_SUBMISSION_DIR` first):
 
 ```powershell
-$env:TRACK2_DATA_DIR = "C:\Users\alext\Documents\BCI\data"
+$env:TRACK2_DATA_DIR = "C:\BCI\data"
 $env:NEURALBENCH_EXTRACT_CPUS = "1"
 Remove-Item Env:COMPET_SUBMISSION_DIR -ErrorAction SilentlyContinue
 .venv\Scripts\python.exe tracks\bci_decoding\test_recentered_oas.py
@@ -136,7 +136,7 @@ Design and pre-declared adoption rule in
 test scoring. Commands (resumable):
 
 ```powershell
-$env:TRACK2_DATA_DIR = "C:\Users\alext\Documents\BCI\data"
+$env:TRACK2_DATA_DIR = "C:\BCI\data"
 .venv\Scripts\python.exe scripts\run_nb038_recentering_refinements_cv.py
 .venv\Scripts\python.exe scripts\run_nb038_recentering_refinements_cv.py --summary-only
 ```
@@ -211,7 +211,7 @@ local Benchopt workflow in `tracks/bci_decoding/README.md`. Do not package or
 upload a debug-only checkpoint.
 
 
-## Phase 17 — diverse-learner fusion and band-power nets (NB-065 to NB-069)
+## Phase 17 â€” diverse-learner fusion and band-power nets (NB-065 to NB-069)
 
 NB-065/067 save per-fold probabilities (`outputs/NB-065`, `NB-067`) so blends are
 evaluated offline with `scripts/analyze_nb065.py` / `analyze_nb067.py`. Promotion
@@ -221,7 +221,7 @@ needs +0.01 (+0.015 for new families) with >=5/8 folds and a P10 guard
 --subject-balanced`. Next: causal re-centering of band-power inputs and more
 band-power architectures (NB-070+).
 
-## Phase 18 — alignment, hybrid and regularisation (NB-070 to NB-077)
+## Phase 18 â€” alignment, hybrid and regularisation (NB-070 to NB-077)
 
 Per-fold probabilities are saved in `outputs/NB-070`, `NB-072`, `NB-075`, `NB-077`
 and P10 probabilities in `NB-073`, `NB-076`, so blends are scored offline with
@@ -326,7 +326,7 @@ covbal 0.551 / 0.565. NB-100 to NB-102 all closed; NB-087 remains the held base.
 delay branch at C 3e-4 for confirmation, about 1-1.5 h CPU). See
 `experiments/configs/NB-103-delay-swap.md`. Outcome (2026-11-13): PASSED gate B
 (LOSO +0.0066, 6/8; known +0.0225, 4/4); confirmation +0.0066 / +0.0238 (3/4).
-Packaging is the user decision.
+Packaging is my decision.
 
 ## Phase 30 - order-3 delay embedding (NB-104)
 

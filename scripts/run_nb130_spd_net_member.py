@@ -1,4 +1,4 @@
-"""NB-130: TSMNet-style SPD network as a fusion member (Fable review 2026-11-19, option C).
+"""NB-130: TSMNet-style SPD network as a fusion member (review 2026-11-19, option C).
 
 Why: no SPD network has been tried.  delay3 (fixed filter bank + covariance + per-session re-centering)
 is the branch most robust on P04; the conv nets learn their filters but pool band power.  An SPD net learns
@@ -15,7 +15,7 @@ Net ("spd", after Kobler et al. 2022 TSMNet, written here from the description; 
   Inference (causal): per stream, mean_t = (30 * training-mean + sum_{i<=t} L_i) / (30 + t), the AdaBN rule.
 
 Pre-declared.  Reference NB-116 = urn(equalise(0.4 d3 + 0.1 ms + 0.5 nets)).
-  PRECONDITION (Fable): spd alone >= 0.58 LOSO mean and >= 0.55 P04 mean; otherwise FAIL whatever the fusion.
+  PRECONDITION (review): spd alone >= 0.58 LOSO mean and >= 0.55 P04 mean; otherwise FAIL whatever the fusion.
   PRIMARY  urn(equalise(0.4 d3 + 0.1 (ms + spd) / 2 + 0.5 nets)) vs NB-116; GATE A or B (and the precondition).
   Also (not promotable): spd as a 7th net family, nets' = (6 nets + spd) / 7; error overlap with d3 and nets.
 GPU, about 1.5 GB RAM, about 30-40 min (9 units x 3 seeds).  Resumable (checkpoint per net, npz per unit), atomic.

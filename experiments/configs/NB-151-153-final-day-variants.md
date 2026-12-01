@@ -18,7 +18,7 @@ the NB-148 configuration:
    change least likely to hurt.
 
 Expected sealed effect of either: +0.001 to +0.005 (dev gains have transferred at about 1/6, NB-116).
-Not a route toward the ~0.84 leaders (see the 2026-11-21 Fable review in `experiments/direction.md`).
+Not a route toward the ~0.84 leaders (see the 2026-11-21 review in `experiments/direction.md`).
 
 ## Runs
 
@@ -39,7 +39,7 @@ Variants: V1 d3 n0 5; V2 36 nets; V3 both. If several pass, submit in the order 
 ```powershell
 git pull
 Remove-Item Env:COMPET_SUBMISSION_DIR -ErrorAction SilentlyContinue
-$env:TRACK2_DATA_DIR = "C:\Users\alext\Documents\BCI\data"
+$env:TRACK2_DATA_DIR = "C:\BCI\data"
 
 # 1. GPU: start the long pole first (it does not depend on the dev result)
 .venv\Scripts\python.exe scripts/run_nb152_final_fit_session_bn_nets.py *> tracks/bci_decoding/outputs/NB-152.log

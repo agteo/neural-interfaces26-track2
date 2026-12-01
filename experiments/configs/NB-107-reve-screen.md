@@ -9,7 +9,7 @@ worth about +0.01 each. Even with true labels, per-session adaptation adds at mo
 so the gap is in the representation, not in how we adapt it. REVE (`brain-bzh/reve-base`, 22 layers,
 512 wide, pretrained on 92 EEG datasets) was our strongest neural family on the early NeuralBench
 proxy (NB-018 0.391). That run used the NeuralBench recipe, and REVE has never been scored under the
-current protocol. The checkpoint is in the local HF cache (NB-064). The Fable review ranks this
+current protocol. The checkpoint is in the local HF cache (NB-064). The review ranks this
 first: the most likely gain is 0 to +0.02, with perhaps a 20% chance of +0.03 or more.
 
 Evidence against: REVE was below static log-covariance on the proxy split, and NB-099 found larger
@@ -58,7 +58,7 @@ Reference: **NB-103** (submitted, sealed 0.752).
   - A: LOSO >= +0.02 with >= 5/8 up, and known >= -0.01.
   - B: LOSO >= -0.01, and known >= +0.02 with >= 3/4 up.
 - The probe arms are secondary. A probe pass needs a confirmation re-fit at C 3e-4. A pass of either
-  kind goes to the user as a packaging decision. A fine-tuned package would need an all-public fit
+  kind goes to me as a packaging decision. A fine-tuned package would need an all-public fit
   and a timing check against the 60-minute limit.
 
 ## Cost

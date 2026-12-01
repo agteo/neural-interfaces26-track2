@@ -62,7 +62,7 @@
 - The Track 2 contract allows label-free causal adaptation only within a
   session, with a reset on every new session. It forbids future windows,
   labels, and state transfer across sessions.
-- On Windows, use `TRACK2_DATA_DIR=C:\Users\alext\Documents\BCI\data` and
+- On Windows, use `TRACK2_DATA_DIR=C:\BCI\data` and
   `NEURALBENCH_EXTRACT_CPUS=1` for the Benchopt PROTEUS path. This avoids
   legacy long-path failures and cache-extraction races.
 - Preserve weights, full local training state, exact configuration, package
@@ -541,7 +541,7 @@ warm-up tuning or another unprincipled ensemble sweep.
 
 ## A session-adaptive head does not rescue REVE (NB-108; 2026-11-15)
 
-- Post-hoc rescue of NB-107, designed with Fable: causal per-session
+- Post-hoc rescue of NB-107, designed after a review: causal per-session
   alignment on the input, then pooled REVE features through a BatchNorm that
   updates causally per session at test time (the AdaBN analogue), trained on
   single-session batches; 5 head epochs, 3 light fine-tune epochs (encoder
@@ -567,7 +567,7 @@ warm-up tuning or another unprincipled ensemble sweep.
   the NB-104 swap.
 - The NB-104 swap reproduced: +0.0039 LOSO, +0.0090 known vs NB-103.
 - The final nets were already fitted with subject-balanced weights
-  (run_nb069 / run_nb074 use group_weights), so Fable's final-fit
+  (run_nb069 / run_nb074 use group_weights), so the review's final-fit
   composition concern does not apply.
 - Lesson: AdaBN's known-session gain comes from per-channel normalisation
   inside the nets, not from a global scale the covariance branch lacks.
@@ -664,7 +664,7 @@ warm-up tuning or another unprincipled ensemble sweep.
 - The lag structure that helps the covariance branch does not help the nets
   across sessions: per-channel phase offsets seem to be session-specific.
 
-## Fable review of the LOSO-vs-known trade-off (2026-11-18; read-only)
+## Review of the LOSO-vs-known trade-off (2026-11-18; read-only)
 
 - One window flip moves a unit by about 0.005; NB-121's known -0.009 is two
   units changed and two unchanged (about 7 windows).
@@ -726,9 +726,9 @@ warm-up tuning or another unprincipled ensemble sweep.
 - Fitting a per-class bias, per-member weights or a full LR on the TRUE labels of each session's first
   half and scoring the second half loses to NB-116 everywhere (known -0.05 to -0.06, 0/4; LOSO -0.01 to
   -0.02). Class balance and member reliability drift within a session, so half-session calibration does
-  not transfer; the causal equaliser plus the urn already do better. Fable's option B is closed.
+  not transfer; the causal equaliser plus the urn already do better. The review's option B is closed.
 - The FAQ says the sealed known cells are later sessions of ALL ten public participants (plus ten new
-  ones), not only P04/P10. Up-weighting P04/P10 in training (Fable option A) can only reach a small share
+  ones), not only P04/P10. Up-weighting P04/P10 in training (review option A) can only reach a small share
   of sealed cells.
 
 ## NB-116 sealed: 0.753 (2026-11-19)
@@ -740,7 +740,7 @@ warm-up tuning or another unprincipled ensemble sweep.
 ## SPD net member and the public field (NB-130, research; 2026-11-19)
 
 - A TSMNet-style SPD net trained from scratch is weak alone (LOSO 0.543, P04 0.448) and adds +0.003 / +0.003
-  in the ms slot (fail). Fable's review options A-C are all closed or deprioritised.
+  in the ms slot (fail). The review's review options A-C are all closed or deprioritised.
 - Leaderboard 17 Nov: 263 entries, top 10 at 0.834-0.859 (a tight cluster: probably a shared recipe),
   organisers' best sealed baseline SincShallowNet 0.588. Final ranking uses the best sealed score.
   Public entrant repos (Agnuxo1 0.458 sealed, AGRamirezz REVE-LoRA, dpny518 LOSO 57.7%) offer nothing new.

@@ -1,5 +1,36 @@
 # Neural Interfaces 2026 — Track 2
 
+## About this repository
+
+My entry for Track 2 (BCI decoding) of the
+[Neural Interfaces 2026 challenge](https://neural-interfaces26.github.io/), part of the Brain and
+Body Workshop at NeurIPS 2026. From 4 seconds of 41-channel EEG (the PROTEUS dataset), the
+model has to tell which of three mental tasks someone is doing: imagining a hand movement,
+doing subtraction, or thinking of words. Half the sealed test is new sessions from known
+people, and half is new people.
+
+**Result:** sealed balanced accuracy of 0.775 (chance is 0.333). The organisers' baselines
+scored 0.493 (EEGNet) and 0.588 (SincShallowNet), and the leaders were around 0.85.
+
+**Start here:**
+
+- [`docs/15-track2-final-retrospective.md`](docs/15-track2-final-retrospective.md): the final model,
+  what worked and what didn't.
+- [`docs/00-experiment-results-index.md`](docs/00-experiment-results-index.md): every experiment and
+  its result.
+- [`experiments/ledger.csv`](experiments/ledger.csv): one row per run.
+
+**How this was done:** on one home PC with an Nvidia RTX 4060 Ti (16 GB), alongside a
+Mac for analysis. I used Claude and ChatGPT agents as research assistants: they helped
+write the experiment and training scripts and keep these notes. Where the notes mention
+a "review" or "review pass", that was an AI model checking the evidence and suggesting
+next steps. "I" in the notes is me; "we" is me working with those assistants.
+
+No datasets, checkpoints or submission files are included. The datasets keep their own
+licences, so download them from the original sources.
+
+## Workspace
+
 Personal research workspace for the BCI Decoding track of the EEG/EMG
 Foundation Challenge 2026.
 
@@ -44,10 +75,10 @@ git clone https://github.com/neural-interfaces26/2026-competition.git competitio
 `competition-kit/` is intentionally ignored. Record the upstream commit in an
 experiment record whenever it affects a result or submission.
 
-## NB-001 status
+## First run (NB-001)
 
 The first public PROTEUS EEGNet run completed with streamed balanced accuracy
 of 0.29919. Its retained checkpoint is suitable for a first package/replay
-test, but it is below the 33.3% constant-class reference and is not yet a
-competitive model.
+test, but it was below the 33.3% constant-class reference. Later experiments
+are in the results index above.
 

@@ -68,7 +68,7 @@ atomically per variant, so a freeze loses at most the variant in progress.
 ## Commands (run manually)
 
 ```powershell
-$env:TRACK2_DATA_DIR = "C:\Users\alext\Documents\BCI\data"
+$env:TRACK2_DATA_DIR = "C:\BCI\data"
 .venv\Scripts\python.exe scripts\run_nb038_recentering_refinements_cv.py
 .venv\Scripts\python.exe scripts\run_nb038_recentering_refinements_cv.py --summary-only
 ```

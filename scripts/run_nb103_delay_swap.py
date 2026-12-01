@@ -9,7 +9,7 @@ but adding it at weight 0.1 gained little.  NB-103 tests the swap, with the weig
 
 This hypothesis was chosen after seeing the NB-102 units, so a pass is weak evidence.  Decision rule
 (pre-declared): PASS only if the primary meets the gate AND the confirmation meets the gate.  A pass goes
-to the user for a decision; packaging is a separate step.
+to me for a decision; packaging is a separate step.
 Gate (paired per unit vs NB-087; pass if either): A LOSO >= +0.02 with >= 5/8 up and known >= -0.01;
                                                   B LOSO >= -0.01 and known >= +0.02 with >= 3/4 up.
 

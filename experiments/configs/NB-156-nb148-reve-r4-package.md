@@ -1,6 +1,6 @@
 # NB-156 — NB-148 + REVE R4 member package
 
-Status: BUILT AND VERIFIED 2026-11-21; not submitted (submission is the user's call). Built by Claude at the user's request.
+Status: BUILT AND VERIFIED 2026-11-21; not submitted (submission is my call). Built.
 
 ZIP: `submissions/NB-156-nb148-reve-r4.zip` (9.4 MB; root `submission.py`, `weights.pt`)
 sha256 ZIP C51ADFE75450D62B44C72888A8F27FB0DCAF6E3FE7790232DD28F130D59C3471

@@ -1,6 +1,6 @@
 # NB-103 — replace covbal by the NB-102 delay-covariance branch in the fusion
 
-Status: PASSED 2026-11-13 (gate B, primary and confirmation). Swap LOSO +0.0066 (6/8), known +0.0225 (4/4); C 3e-4 re-fit +0.0066 (6/8) / +0.0238 (3/4). Packaging is the user decision.
+Status: PASSED 2026-11-13 (gate B, primary and confirmation). Swap LOSO +0.0066 (6/8), known +0.0225 (4/4); C 3e-4 re-fit +0.0066 (6/8) / +0.0238 (3/4). Packaging is my decision.
 
 ## Why
 
@@ -33,7 +33,7 @@ Gate, paired per unit vs NB-087 (pass if either holds):
 - B: LOSO >= ref - 0.01, and known >= ref + 0.02 with >= 3/4 up.
 
 **NB-103 passes only if both the primary and the confirmation meet the gate.** If the primary fails,
-NB-103 fails and the re-fit is not run. A pass goes to the user for a decision, not to packaging.
+NB-103 fails and the re-fit is not run. A pass goes to me for a decision, not to packaging.
 
 ## Packaging cost if it passes (for the decision, not built)
 

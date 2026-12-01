@@ -1,6 +1,6 @@
 """NB-109: causal per-session re-stretch of the order-3 delay branch (NB-104), as a member of the fusion.
 
-Why (Fable review 2026-11-16): the delay branch only re-centres each session (causal reference), then
+Why (review 2026-11-16): the delay branch only re-centres each session (causal reference), then
 standardises with FIXED training mean / SD.  The nets also adapt scale per session (causal AdaBN, worth
 +0.035 to +0.045 on known, NB-081/083) and NB-080 traced P04's drift to feature scale.  direction.md has
 listed a "stretch step" several times; no config ran it.

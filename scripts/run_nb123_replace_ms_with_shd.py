@@ -1,6 +1,6 @@
 """NB-123: replace the multiscale member (0.1) with NB-121's delay-embedded ShallowNet (score-only).
 
-Why: Fable's 2026-11-18 diagnosis: ms collapses to class 0 on P04's later sessions (balanced 0.38 / 0.39),
+Why: the 2026-11-18 review's diagnosis: ms collapses to class 0 on P04's later sessions (balanced 0.38 / 0.39),
 while NB-121's shD is a strong single net (LOSO alone near the 6-family nets).  NB-121 put shD inside the
 nets average (1/7 of 0.5); NB-123 puts it in ms's 0.1 slot instead.
 

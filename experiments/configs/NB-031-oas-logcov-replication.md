@@ -19,7 +19,7 @@ seed?
 ## Command
 
 ```powershell
-$env:TRACK2_DATA_DIR = "C:\Users\alext\Documents\BCI\data"
+$env:TRACK2_DATA_DIR = "C:\BCI\data"
 $env:NEURALBENCH_EXTRACT_CPUS = "1"
 
 benchopt run tracks/bci_decoding --config experiments/configs/training_nb031_oas_seed47.yml -s FilterBankOASLogCovSeed47

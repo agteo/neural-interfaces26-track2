@@ -1,6 +1,6 @@
 """NB-141 stage 0: re-score the decision layer on shuffled (non-chronological) session streams (2026-11-20).
 
-Basis (Fable review 2026-11-20, verified on the official Track 02 page the same day): "Sealed order updated.
+Basis (review 2026-11-20, verified on the official Track 02 page the same day): "Sealed order updated.
 Windows no longer follow acquisition chronology."  The FAQ no longer says runs are ordered; sessions are still
 separate streams with resets.  Every dev score since NB-086 replays chronological streams, and NB-116's urn
 assumes run blocks (36, 36, 30 x 4) by window position.  NB-116 sealed +0.001 over NB-105 vs dev +0.005/+0.0135.

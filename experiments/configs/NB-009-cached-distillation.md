@@ -32,7 +32,7 @@ clears that gate.
 ## Outcome
 
 - Status: completed
-- Student checkpoint: `C:\Users\alext\Documents\BCI\r\NB009\...\best.ckpt`
+- Student checkpoint: `C:\BCI\r\NB009\...\best.ckpt`
   (SHA-256 `8D92D038A300FFAA2E9AE342C2E0E836051C55613FDBA3826A4C02BF70E12C5C`)
 - Resume checkpoint: epoch 12 / step 288
 - `test/bal_acc_stream_mean`: `0.2987092733`

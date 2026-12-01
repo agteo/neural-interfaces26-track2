@@ -1,4 +1,4 @@
-"""NB-147: teacher-guided class-mean tracking on shuffled streams (Fable 2026-11-21, idea 1).
+"""NB-147: teacher-guided class-mean tracking on shuffled streams (review 2026-11-21, idea 1).
 
 Basis: NB-142 - class means in a 20-dim delay3 LDA subspace move per session (true-label first-half means lift the
 second half +0.130 LOSO), but label-free EM collapsed because the LDA's OWN responsibilities steered the update.
@@ -13,7 +13,7 @@ Per unit and shuffle seed (0, 1, 2; within-stream permutation BEFORE re-centerin
   tracked:  window t scored with means from windows < t (prior n0 = 10 per class at the source means), then the
             means are updated with responsibilities q_t (the teacher's posterior for window t).  Causal.
   PRIMARY (pre-declared): NB-147 = equalise(0.4 (0.5 d3s + 0.5 tracked) + 0.1 ms + 0.5 nets); REF = NB-110s.
-Bar (pre-declared, Fable): >= +0.02 on BOTH scopes, mean over the 3 seeds; otherwise drop.  Early stop: if seed 0
+Bar (pre-declared, review): >= +0.02 on BOTH scopes, mean over the 3 seeds; otherwise drop.  Early stop: if seed 0
   is below +0.01 on both scopes, seeds 1 and 2 are skipped (the bar is out of reach).
 CPU (4 threads), about 3.5 GB RAM peak, about 15 min per seed.  Resumable (npz per seed and unit), atomic.
 """

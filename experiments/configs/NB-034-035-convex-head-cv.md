@@ -120,7 +120,7 @@ feature set.
 ## Commands (as run)
 
 ```powershell
-$env:TRACK2_DATA_DIR = "C:\Users\alext\Documents\BCI\data"
+$env:TRACK2_DATA_DIR = "C:\BCI\data"
 .venv\Scripts\python.exe scripts\run_nb034_convex_head_cv.py --bands all7
 .venv\Scripts\python.exe scripts\run_nb034_convex_head_cv.py --bands no_45_70,no_1_4 --heads lr:0.001 --pcas 0
 ```

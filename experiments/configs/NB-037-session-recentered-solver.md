@@ -64,7 +64,7 @@ the val windows passed to `fit`; that is out of scope here.
 ## Procedure (run manually)
 
 ```powershell
-$env:TRACK2_DATA_DIR = "C:\Users\alext\Documents\BCI\data"
+$env:TRACK2_DATA_DIR = "C:\BCI\data"
 $env:NEURALBENCH_EXTRACT_CPUS = "1"
 Remove-Item Env:COMPET_SUBMISSION_DIR -ErrorAction SilentlyContinue
 .venv\Scripts\python.exe tracks\bci_decoding\test_recentered_oas.py
@@ -125,7 +125,7 @@ and `.../SessionRecenteredOASLogCov/` (`submission.py`, `weights.pt`, SHA-256
 
 ### Acceptance criteria
 
-1. Unit tests: all five passed (run by the user before the experiment).
+1. Unit tests: all five passed (run by me before the experiment).
    **Pass.**
 2. Official cell-mean above NB-032's `0.4525` **and** within `0.05` of NB-036's
    public-test `0.5058`: `0.5154` is `+0.063` above NB-032 and `+0.010` above

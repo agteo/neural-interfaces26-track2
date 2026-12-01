@@ -1,4 +1,4 @@
-"""NB-142 stage 0: label-free class-mean tracking in a low-dimensional discriminant subspace (Fable idea B, 2026-11-20).
+"""NB-142 stage 0: label-free class-mean tracking in a low-dimensional discriminant subspace (review idea B, 2026-11-20).
 
 Basis: NB-141 / official Track 02 page - sealed sessions arrive in a non-chronological order, so every prefix of a
 stream is a sample of the whole session.  NB-097b: true-label refits of both branches would give +0.075 LOSO; the

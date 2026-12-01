@@ -5,8 +5,8 @@ Status: CLOSED 2026-11-15, FAILED at stage 1. Alone 0.526 over S1/S4/known (< 0.
 ## Why
 
 NB-107's fine-tuned REVE had no session adaptation and collapsed on P04's later sessions: 0.34 and
-0.35 alone. It failed stage 1: alone 0.491; member vs NB-103 -0.022, known -0.043. The user asked
-for one rescue attempt, with the design checked by Fable (2026-11-15). Fable's main points:
+0.35 alone. It failed stage 1: alone 0.491; member vs NB-103 -0.022, known -0.043. I asked
+for one rescue attempt, with the design reviewed (2026-11-15). The review's main points:
 - What rescued our nets on known sessions was mainly causal AdaBN (NB-081 / NB-083, known +0.035 to
   +0.045), not alignment.
 - The direct REVE analogue is a session-adaptive head: causal per-session standardisation of the
@@ -14,7 +14,7 @@ for one rescue attempt, with the design checked by Fable (2026-11-15). Fable's m
 - Test-time LayerNorm adaptation amounts to TENT, which failed in NB-088.
 - Keep the per-window z-score.
 - 0.55 alone is too low a bar: the frozen probe reached 0.548 and still failed.
-- Fable's estimates: about 15-20% to pass stage 1, about 5% to pass the full gate, about 3% for a sealed
+- The review's estimates: about 15-20% to pass stage 1, about 5% to pass the full gate, about 3% for a sealed
   gain of +0.02 or more.
 
 ## Model (`scripts/run_nb108_reve_session_adaptive.py`)

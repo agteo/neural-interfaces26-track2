@@ -29,7 +29,7 @@ before changing KD parameters.
 ## Outcome
 
 - Status: completed
-- Student checkpoint: `C:\Users\alext\Documents\BCI\r\NB008\...\best.ckpt`
+- Student checkpoint: `C:\BCI\r\NB008\...\best.ckpt`
   (SHA-256 `49E2792B2417F87F8703F69B5F89E01E2968DD9BB576963756DA60B33B60EB91`)
 - Resume checkpoint: epoch 11 / step 264
 - `test/bal_acc_stream_mean`: `0.2947156727`

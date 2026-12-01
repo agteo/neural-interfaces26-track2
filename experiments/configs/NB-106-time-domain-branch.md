@@ -8,7 +8,7 @@ Since NB-087, every branch works on power or covariance. The covariance branches
 phase, the Shallow / FB nets use log-power, and the multiscale net ends in a global average pool. No
 member sees the signed, time-locked waveform. Two observations suggest that waveform may carry class
 information: feedback starts inside the window, at cue + 3 s, and dropping 1-4 Hz hurt earlier. The
-Fable review (2026-11-14) ranks this second: it is cheap, and it is the only information source not
+Review (2026-11-14) ranks this second: it is cheap, and it is the only information source not
 yet tested. Expected gain is probably zero, with a small chance of a large one.
 
 ## Branch (`scripts/run_nb106_time_domain_branch.py`)
@@ -41,7 +41,7 @@ n0 30.
   - A: LOSO >= +0.02 with >= 5/8 up, and known >= -0.01.
   - B: LOSO >= -0.01, and known >= +0.02 with >= 3/4 up.
 - A pass needs a confirmation re-fit at C 3e-4, as NB-103 had, before any packaging. Packaging is
-  the user's decision.
+  my decision.
 - Sensitivity, not promotable: the same fusion with `td1` and with `td_nrc`; the branches alone vs
   delay and covbal alone; error overlap with NB-103.
 

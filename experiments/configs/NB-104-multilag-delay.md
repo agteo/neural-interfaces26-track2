@@ -40,7 +40,7 @@ B LOSO >= -0.01 and known >= +0.02 with >= 3/4 up.
 
 **Selection rule:** NB-104 replaces NB-103 as the package candidate only if the primary passes the gate
 **and** its paired mean vs the NB-103 swap is >= +0.005 LOSO and >= 0 known. Otherwise NB-103 stays the
-candidate. Either way the packaging decision is the user's.
+candidate. Either way the packaging decision is mine.
 
 ## Cost
 

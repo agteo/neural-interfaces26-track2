@@ -1,4 +1,4 @@
-"""NB-154: REVE fine-tuning recipe sweep (the Fable 2026-11-21 review's top hypothesis).
+"""NB-154: REVE fine-tuning recipe sweep (the 2026-11-21 review's top hypothesis).
 
 NB-107 (LP-FT, full encoder, 84k-dim flatten head, 10 FT epochs) memorised the training set (loss 1e-4) and
 scored 0.491 alone on the screen units; NB-108 (aligned input, causal-BN head, 3 FT epochs) 0.526; the FROZEN

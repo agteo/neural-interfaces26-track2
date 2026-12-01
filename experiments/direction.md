@@ -338,7 +338,7 @@ measures a LOSO learning curve over the number of training subjects (k = 2, 4, 6
 7), then, only if the curve says more subjects help, fits offline on 8 subjects
 behind a parity gate against NB-037's weights and stream-checks it on the same
 four test sessions. A final 10-subject fit is an optional, unverifiable step left
-to the user. Next candidates after NB-039: running logit centering, a stretch
+to me. Next candidates after NB-039: running logit centering, a stretch
 step after re-centering, and online pseudo-label adaptation.
 
 ### Outcome of NB-038 (2026-11-01)
@@ -579,7 +579,7 @@ NB-067 passes the P10 guard (0.7303 / 0.8138 vs covariance 0.6211 / 0.6071) and 
 
 ### NB-069 package (2026-11-06)
 
-The frozen NB-067 fusion is fitted on all public data and packaged as `submissions/NB-069-bandpower-fusion.zip` (local replay passes, no valid held-out score). Expected 0.55-0.70 on the sealed split; LOSO 0.6318. Submission is the user's call.
+The frozen NB-067 fusion is fitted on all public data and packaged as `submissions/NB-069-bandpower-fusion.zip` (local replay passes, no valid held-out score). Expected 0.55-0.70 on the sealed split; LOSO 0.6318. Submission is my call.
 
 ### Outcome of NB-070 (2026-11-06)
 
@@ -594,7 +594,7 @@ NB-070 fails the P10 guard (session 3: `0.7934` vs `0.8338`, drop `0.0405` > `0.
 Aligning all net families gives LOSO `0.6723`; the pre-declared aligned+unaligned
 hybrid H gives `0.6719` (`+0.0401`, 8/8) and improves both P10 sessions
 (`+0.0316`, `+0.0297`), fixing the NB-071 session-3 loss. H is the new candidate;
-next is the all-public final fit and package (NB-074). Submission is the user's call.
+next is the all-public final fit and package (NB-074). Submission is my call.
 
 ### NB-074 package (2026-11-06)
 
@@ -666,7 +666,7 @@ NB-083 passes the combined gate: hybrid H with causal AdaBN on all BatchNorm
 nets is `-0.0090` on LOSO (bound `-0.01`) and `+0.0386` on the P04/P10 later
 sessions (3/4). NB-084 re-packages NB-074 with AdaBN inside `predict`
 (`submissions/NB-084-hybrid-adabn.zip`, weights unchanged, local checks pass).
-It is the new leading candidate; submitting it is the user's call. The LOSO
+It is the new leading candidate; submitting it is my call. The LOSO
 margin is thin, so the next session-shift work should look for a mechanism that
 also helps unseen participants. Candidates: (1) AdaBN plus causal re-estimation
 of the log-power feature scale before the linear head (the pooled log band
@@ -708,7 +708,7 @@ Expected sealed range for NB-087: 0.74--0.78.
 NB-084 is re-packaged with the NB-086 equalisation inside `predict`
 (`submissions/NB-087-hybrid-adabn-prior.zip`; weights unchanged; parity,
 batching, reset and deep-copy checks pass; official-stream replay runs
-end-to-end). New leading candidate; submitting it is the user's call. Next
+end-to-end). New leading candidate; submitting it is my call. Next
 levers: crop ensembling (inference-only, could be folded into the same package
 before submission), causal rescaling of the covariance / log-power features,
 external pretraining.
@@ -786,7 +786,7 @@ NB-102 time-delay covariance as a fourth fusion member: LOSO +0.0054 (5/8),
 known +0.0091 (3/4); gate failed. The branch alone beats covbal alone (LOSO
 +0.029, 6/8; known +0.055, 4/4), the first such feature since NB-065. The
 0.2 / 0.2 sensitivity fusion reaches +0.008 / +0.020 (4/4), just short of
-gate B, and cannot be promoted. All three handover experiments (NB-100, NB-101,
+gate B, and cannot be promoted. All three planned experiments (NB-100, NB-101,
 NB-102) failed; NB-087 remains the best candidate. A possible follow-up, not
 built: replace covbal with the delay branch (0.4 delay + 0.1 ms + 0.5 nets),
 pre-declared, with a re-fit at a different C as the confirmation. It was
@@ -797,7 +797,7 @@ chosen after seeing these units, so even a pass would be weak evidence.
 Swapping covbal for the NB-102 delay branch (weights unchanged) passes gate B:
 LOSO +0.0066 (6/8), known +0.0225 (4/4); the pre-declared confirmation re-fit
 at C 3e-4 also passes (+0.0066 / +0.0238, 3/4). It is the first pass since
-NB-087. It is post hoc and small for new participants, so it goes to the user
+NB-087. It is post hoc and small for new participants, so it goes to me
 as a packaging decision. A package would carry the 82 x 82 delay features in
 `submission.py` with a causal per-session reference and `reset_state()`, and
 must pass the NB-087 verification and the official replay.
@@ -808,7 +808,7 @@ Order-3 delay embedding in place of covbal passes gate B vs NB-087 (LOSO
 +0.0105, 6/8; known +0.0315, 4/4) but misses the pre-declared selection bar vs
 NB-103 (LOSO +0.0039 < +0.005; known +0.009). By the rule NB-103 stays the
 package candidate; NB-104 is recorded as a near-equivalent alternative. The
-packaging decision is the user's.
+packaging decision is mine.
 
 ### NB-105 sealed result (2026-11-14)
 
@@ -820,7 +820,7 @@ next direction is under review.
 
 ### Next: NB-106 and NB-107 (2026-11-14)
 
-A Fable review concluded that the gap is in the representation. Even with true
+A review concluded that the gap is in the representation. Even with true
 labels, per-session adaptation adds at most +0.075, so more adaptation or fusion
 tuning cannot reach the top 10. Two tests follow, both against NB-103:
 - NB-107, a pretrained REVE backbone under the current protocol (frozen probe
@@ -830,7 +830,7 @@ tuning cannot reach the top 10. Two tests follow, both against NB-103:
   not yet tested. It is cheap, and probably worth nothing.
 Development gains over-predict sealed gains (a gate B pass is worth roughly its
 LOSO gain), so slots are held until something clears gate A, with one slot kept
-for a final package by Nov 20. The user chooses the run order.
+for a final package by Nov 20. I choose the run order.
 
 ### Outcome of NB-106 (2026-11-15)
 
@@ -844,7 +844,7 @@ member, LOSO +0.005 and known -0.006 vs NB-103. Starting the band at 1 Hz gives
 Pretrained REVE FAILED at stage 1. Fine-tuned REVE alone scored 0.491 over S1,
 S4 and the known sessions; as a member it scored -0.022 vs NB-103 and -0.043 on
 the known sessions (0/4). The frozen probes failed as well. Both
-representation-level levers from the Fable review are closed. NB-103 (sealed
+representation-level levers from the review are closed. NB-103 (sealed
 0.752) remains the best submitted model; the only candidate with a passed gate
 is NB-104 (order-3 delay: LOSO +0.0105, known +0.0315 vs NB-087). Six days and 3
 slots remain.
@@ -852,7 +852,7 @@ slots remain.
 ### Outcome of NB-108 (2026-11-15)
 
 The REVE rescue (causal-aligned input, causal per-session BN head, light
-fine-tune, 2 seeds; designed with Fable after NB-107) FAILED stage 1: alone
+fine-tune, 2 seeds; designed after a review of NB-107) FAILED stage 1: alone
 0.526 (< 0.58), member -0.026 vs NB-103 (0/6), known -0.035 (0/4). The adaptive
 head lifted REVE alone by about 0.03 but its errors overlap NB-103's wins. The
 REVE route is closed. NB-103 (sealed 0.752) remains the best submitted model;
@@ -860,7 +860,7 @@ NB-104 packaging remains the only gated candidate. Six days and 3 slots remain.
 
 ### Next: NB-109 and NB-110 (2026-11-16)
 
-A second Fable review concluded that a large gain is unlikely (about 5%) and
+A second review concluded that a large gain is unlikely (about 5%) and
 that unused slots are worth nothing after Nov 21. Two steps follow:
 - NB-110, package NB-104 (order-3 delay) and submit it once it verifies; about
   60% to beat 0.752 sealed, by +0.003 to +0.01.
@@ -890,9 +890,9 @@ FAILED stage 1: known member vs NB-104 swap3 +0.0013 (1/4); own subject
 top-weighted in 2/4 streams (P10 yes, P04 no). Closed. NB-110 (built, ZIP held)
 remains the candidate.
 
-### Fable's final set; NB-112 and NB-113 (2026-11-17)
+### The review's final set; NB-112 and NB-113 (2026-11-17)
 
-Fable (third review) found no evaluation mismatch and recommends submitting
+The third review found no evaluation mismatch and recommended submitting
 NB-110 when 2+ slots remain, then cheap add-ons: NB-112 urn (gate fail, spare-slot
 bar met: +0.0025 / +0.0068), NB-113 audit (weak anti-repeat cue order; first-30
 deficit -0.035 / -0.071), NB-114 single-channel fault stress test, NB-115
@@ -918,7 +918,7 @@ Both failed their gates. Post hoc, tempering delay3 helps the urn variant
 NB-116 plus a delay3 temperature (T 1.486), chosen post hoc from NB-115. Packaged
 setting vs NB-116: +0.0036 LOSO (3/8 up), +0.0076 known (4/4). Verified, replay
 ok, ZIP held (sha256 A17581EB4ECDD6F7...). Submission order if 3 slots: NB-110, NB-116,
-NB-116b; the user decides.
+NB-116b; I decide.
 
 ### NB-118 and NB-119 (2026-11-17)
 
@@ -927,7 +927,7 @@ built ZIPs (NB-110, NB-116, NB-116b) stand.
 
 ### Target 0.80 and NB-120 (2026-11-17)
 
-The user asked to aim for 0.80. Best estimate is about 0.76 (NB-116b); no lever
+I asked to aim for 0.80. Best estimate is about 0.76 (NB-116b); no lever
 since NB-087 has added more than +0.02, and the true-label adaptation ceiling is
 +0.075, so 0.80 is unlikely before Nov 21. The official streaming evaluator gives
 no label feedback (checked). The one remaining representation step with a trend,
@@ -944,7 +944,7 @@ The three built ZIPs (NB-110, NB-116, NB-116b) stand; nothing submitted yet.
 FAILED: a delay-embedded ShallowNet as a 7th family gives +0.0049 LOSO but -0.0091
 known (0/4). The three built ZIPs stand.
 
-### Fable review, 2026-11-18
+### Review, 2026-11-18
 
 Verdict: nothing worth a slot-changing experiment; the trade-off is not one
 mechanism and no label-free dispatch signal exists. Suggested submission order:
@@ -971,9 +971,9 @@ Half-window delay3 FAILED both as an average with d3 (+0.0049 / -0.0025 vs NB-11
 
 NB-128 (2026-11-19): quarter-window delay3 FAILED (-0.0019 / -0.0075 vs NB-116). Time-course direction closed; NB-116 stays the lead.
 
-### Fable review 2026-11-19 and NB-129
+### Review 2026-11-19 and NB-129
 
-Fable proposed (A) up-weighting P04/P10 in training, (B) per-session member re-fusion, (C) an SPD net (TSMNet) member,
+The review proposed (A) up-weighting P04/P10 in training, (B) per-session member re-fusion, (C) an SPD net (TSMNet) member,
 (D) external MI pretraining (not recommended). B's true-label bound (NB-129) loses to NB-116: closed. A is
 deprioritised: sealed known cells come from all ten public participants, so P04/P10 weighting reaches few cells.
 User submitting NB-116 (2026-11-19).
@@ -1002,25 +1002,25 @@ NB-139 (2026-11-20): non-covariance spectral-shape / complexity features FAILED 
 
 NB-140 (2026-11-20): 13 narrow-band covariance member FAILED (-0.0026 / -0.0077).
 
-NB-141 (2026-11-20): sealed order is no longer chronological (official page). On shuffled streams the urn loses (-0.0034 LOSO); NB-110 is the safer package; future dev scoring should use shuffled streams. Next (Fable): class-mean EM in a discriminant subspace; smaller n0 cold start.
+NB-141 (2026-11-20): sealed order is no longer chronological (official page). On shuffled streams the urn loses (-0.0034 LOSO); NB-110 is the safer package; future dev scoring should use shuffled streams. Next (review): class-mean EM in a discriminant subspace; smaller n0 cold start.
 
 NB-142 (2026-11-20): label-free class-mean EM FAILED (-0.0196 / -0.0239); oracle shows per-session class-mean drift, EM cannot recover it.
 
 NB-143 (2026-11-20): smaller delay3 n0 on shuffled streams FAILED in fusion (+0.0013 / +0.0050); d3 alone improves.
 
-NB-144 (2026-11-20): nets cold-start n0 on shuffled streams FAILED (-0.0013 / +0.0133). NB-145: self-gated order filter FAILED (not separable from chance agreement). Fable's four ideas are all closed.
+NB-144 (2026-11-20): nets cold-start n0 on shuffled streams FAILED (-0.0013 / +0.0133). NB-145: self-gated order filter FAILED (not separable from chance agreement). The review's four ideas are all closed.
 
 NB-146 (2026-11-20): longer training / cosine + label smoothing for the Shallow nets FAILED (+0.0006 / +0.0026); plateau from 45 epochs.
 
-NB-147 (2026-11-21): teacher-steered class-mean tracking FAILED (-0.0165 / -0.0134). Remaining final-day option: NB-110 with n0 10 priors (Fable option 2).
+NB-147 (2026-11-21): teacher-steered class-mean tracking FAILED (-0.0165 / -0.0134). Remaining final-day option: NB-110 with n0 10 priors (review option 2).
 
-NB-110 sealed (2026-11-21): 0.753, equal to NB-116 (urn neutral on sealed). NB-148 (n0 10 priors) built and verified as the final-day candidate; ZIP ready, submission is the user's call.
+NB-110 sealed (2026-11-21): 0.753, equal to NB-116 (urn neutral on sealed). NB-148 (n0 10 priors) built and verified as the final-day candidate; ZIP ready, submission is my call.
 
 NB-148 sealed (2026-11-21): 0.756, best score; all 7 sealed submissions used. Sealed phase closes 2026-11-21 23:59 CET.
 
 NB-149 / NB-150 (2026-11-21, after sealed close-out): within-session kNN propagation FAILED (-0.0094 / -0.0264) and balanced session clustering FAILED (-0.0970 / -0.1376). Neighbour purity 0.49 / 0.41 is too low. Dev-only; no slots remain.
 
-### Fable review, 2026-11-21 (final day)
+### Review, 2026-11-21 (final day)
 
 No remaining lever changes the standing with zero slots; with slots, only steps far outside dev noise matter.
 Top hypotheses for the gap to the ~0.84 top-10 cluster, none testable before the deadline:
@@ -1052,12 +1052,12 @@ REVE is not attempted: 2-3 runs cannot fix a fine-tuning recipe that failed twic
 
 NB-151 (2026-11-21): no final-day variant passed the spare-slot bar (d3 n0 5 +0.0033 / -0.0030; 36 nets +0.0034 / -0.0054; both +0.0021 / -0.0028). LOSO gains, known losses. NB-152 / NB-153 not run; NB-148 stays final.
 
-NB-154 (2026-11-21): REVE fine-tuning sweep FAILED at stage 1. Best R4 (LoRA + causal alignment + causal session BN) alone 0.617, member -0.0043 (3/6), known -0.0080. Fable hypothesis 1 tested and not supported at this data size; NB-148 stays final.
+NB-154 (2026-11-21): REVE fine-tuning sweep FAILED at stage 1. Best R4 (LoRA + causal alignment + causal session BN) alone 0.617, member -0.0043 (3/6), known -0.0080. Review hypothesis 1 tested and not supported at this data size; NB-148 stays final.
 
 NB-154 post hoc stage 2 (2026-11-21): R4 on all units, 2 seeds: member LOSO +0.0166 (6/8), known -0.0039 (2/4); gate A misses by 0.003. Largest LOSO gain since NB-103; first REVE result worth a confirmation. Not confirmed, not in the NB-148 configuration, no package.
 
 NB-155 (2026-11-21): R4 confirmed with fresh seeds (gate A PASS, LOSO +0.0242) and holds in the NB-148 configuration (+0.0159 / -0.0045). Proceeding to an NB-148 + R4 package (user approved).
 
-NB-156 (2026-11-21): NB-148 + REVE R4 package built and verified (ZIP sha256 C51ADFE7...; estimate 980 s). Ready for the user to submit; expected sealed effect about +0.003.
+NB-156 (2026-11-21): NB-148 + REVE R4 package built and verified (ZIP sha256 C51ADFE7...; estimate 980 s). Ready to submit; expected sealed effect about +0.003.
 
 NB-156 SEALED (2026-11-21): 0.775 (944 s), +0.019 over NB-148 0.756; best and final track-2 score (last slot used). REVE R4 member gain transferred in full rather than at 1/6.

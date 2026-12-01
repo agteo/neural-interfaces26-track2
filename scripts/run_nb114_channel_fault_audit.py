@@ -1,4 +1,4 @@
-"""NB-114: single-channel fault audit and stress test of the NB-110 package (Fable review 2026-11-17, rank 3).
+"""NB-114: single-channel fault audit and stress test of the NB-110 package (review 2026-11-17, rank 3).
 
 (a) Audit: per stream and channel, the median log-variance of the raw windows.  A channel is flagged
     when its value is more than 3 robust SD (1.4826 * MAD across streams) from the median over streams.

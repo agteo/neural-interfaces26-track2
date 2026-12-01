@@ -1,6 +1,6 @@
 # NB-155 — R4 fresh-seed confirmation and NB-148-configuration rescore
 
-Status: DONE 2026-11-21, DECISION PROCEED to package (both pre-declared conditions met). Run by Claude at the user's request.
+Status: DONE 2026-11-21, DECISION PROCEED to package (both pre-declared conditions met).
 
 Script `scripts/run_nb155_reve_r4_confirm.py`: NB-154 R4 retrained with fresh seeds 2 and 3 (averaged), predictions in
 chronological order (n0 30, vs NB-103) and in the NB-142 shuffle (alignment and causal BN n0 10, vs the NB-148

@@ -37,7 +37,7 @@ FilterBankLogCov three-seed reference of `0.4217688507`.
 ## Command
 
 ```powershell
-$env:TRACK2_DATA_DIR = "C:\Users\alext\Documents\BCI\data"
+$env:TRACK2_DATA_DIR = "C:\BCI\data"
 $env:NEURALBENCH_EXTRACT_CPUS = "1"
 
 benchopt run tracks/bci_decoding --config experiments/configs/training_nb030_oas_logcov.yml -s FilterBankOASLogCov

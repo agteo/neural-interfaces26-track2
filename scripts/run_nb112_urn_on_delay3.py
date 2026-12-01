@@ -1,13 +1,13 @@
 """NB-112: NB-100's per-run urn prior (nominal schedule, unchanged) on the NB-104 swap3 fusion.
 
 NB-100 on NB-087: LOSO +0.003 (5/8), known +0.011 (3/4); gate failed but positive on both scopes.
-Never evaluated on the delay3 fusion.  Score-only from saved outputs (Fable review 2026-11-17, rank 1).
+Never evaluated on the delay3 fusion.  Score-only from saved outputs (review 2026-11-17, rank 1).
 
 Pre-declared.  Reference: NB-104 swap3 = equalise(0.4 delay3 + 0.1 ms + 0.5 nets) (the NB-110 package).
   PRIMARY  NB-100's primary unchanged: exact urn forward filter, own posterior, nominal schedule
            (36, 36, 30, 30, 30, 30), tau 1, applied to the equalised swap3 output.
   GATE     A or B vs swap3 (gate_line).
-  SPARE-SLOT bar (weaker than the gate; using it is the user's decision): LOSO >= 0, known >= +0.005
+  SPARE-SLOT bar (weaker than the gate; using it is my decision): LOSO >= 0, known >= +0.005
            with >= 3/4 up.
   Sensitivity (not promotable): true-run ceiling (b_true), shift -3 schedule.
 CPU, < 1 GB, about 2 min.  Writes outputs/NB-112/results_nb112.csv atomically.

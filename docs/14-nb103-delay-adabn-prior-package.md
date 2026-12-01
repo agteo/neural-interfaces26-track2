@@ -39,8 +39,8 @@ over NB-103. No competition score was used to select anything.
 ## Replay status
 
 `scripts/verify_nb103_package.py` and `scripts/replay_official_stream.py --package
-submissions/NB-103-delay-adabn-prior` were run by the user, with
-`TRACK2_DATA_DIR=C:\Users\alext\Documents\BCI\data` set. The replay fails
+submissions/NB-103-delay-adabn-prior` were run by me, with
+`TRACK2_DATA_DIR=C:\BCI\data` set. The replay fails
 without it, because benchopt's data path is only defined inside a benchopt run.
 
 ## Leaderboard

@@ -1,9 +1,9 @@
-"""NB-145: self-gated order filter (Fable idea C, 2026-11-20).  Score-only, saved member probabilities.
+"""NB-145: self-gated order filter (review idea C, 2026-11-20).  Score-only, saved member probabilities.
 
 Basis: the sealed order is no longer chronological and its new structure is private (NB-141).  If the hidden
 order happened to be class-structured (blocks, sorting), the model's own consecutive predictions would agree far
 more (or less) often than chance; under an exchangeable shuffle they agree at about sum_k f_k^2 (f = predicted
-class frequencies).  Expected under structure: rare (Fable: ~5 %), so the filter must be a no-op otherwise.
+class frequencies).  Expected under structure: rare (review estimate: ~5 %), so the filter must be a no-op otherwise.
 
 Filter (causal, label-free, per stream; state resets per stream):
   base q_t = NB-110 output (equalise(0.4 d3 + 0.1 ms + 0.5 nets), gamma 1, n0 30) in stream order.
@@ -15,7 +15,7 @@ Stage 0 checks (pre-declared):
   1. no-op: fire rate on dev streams, chronological and 3 within-stream shuffles, must be 0 (else redesign);
   2. recovery: on a synthetic class-blocked order (true-label blocks of 6 and 12 windows, block order random;
      labels used only to build the ORDER, never by the filter) the gate fires and the filter gains >= +0.05.
-  If both hold, the filter is a zero-cost insurance layer; shipping it is the user's call (it targets the
+  If both hold, the filter is a zero-cost insurance layer; shipping it is my call (it targets the
   evaluation order, not the EEG).  CPU, seconds.
 """
 import os, sys

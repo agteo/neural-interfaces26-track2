@@ -1,10 +1,10 @@
 # NB-154 — REVE fine-tuning recipe sweep
 
-Status: CLOSED 2026-11-21, FAILED at stage 1 (no recipe advanced). Run by Claude at the user's request (stage 1 took 22 min).
+Status: CLOSED 2026-11-21, FAILED at stage 1 (no recipe advanced). Run (stage 1 took 22 min).
 
 ## Why
 
-The 2026-11-21 Fable review ranks under-tested foundation-model fine-tuning as the most likely cause of the gap to
+The 2026-11-21 review ranks under-tested foundation-model fine-tuning as the most likely cause of the gap to
 the ~0.84 leaders. Our two REVE fine-tunes were one recipe each and both scored below the frozen probe
 (NB-107 LP-FT 0.491 alone, train loss 1e-4; NB-108 0.526; frozen channel probe 0.548). Fine-tuning hurt, which
 points at over-fitting with ~2k windows and an 84k-dim flatten head, not at the model.

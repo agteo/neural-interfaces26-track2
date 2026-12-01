@@ -67,7 +67,7 @@ Known issues, recorded before running:
    under Track 02 with no competition-use label; Dreyer 2023 is labelled
    "Alternative public data". Sources: `.personal-publish/codabench/pages/terms.md`,
    https://neural-interfaces26.github.io/tracks.html
-2. **Licence (decided 2026-11-08: proceed with BNCI 2015-004, organisers not asked; the user is not competing for the cash award).** BNCI 2015-004 is CC BY-NC-ND 4.0
+2. **Licence (decided 2026-11-08: proceed with BNCI 2015-004, organisers not asked; I am not competing for the cash award).** BNCI 2015-004 is CC BY-NC-ND 4.0
    (BNCI Horizon database entry and NEMAR nm000144). No page addresses
    competitions or trained models. The open questions are whether a
    prize-eligible entry is "non-commercial" and whether trained weights are

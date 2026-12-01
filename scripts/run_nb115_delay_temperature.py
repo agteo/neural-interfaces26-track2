@@ -1,4 +1,4 @@
-"""NB-115: temper the delay3 head's probabilities before fusion (Fable review 2026-11-17, rank 4).
+"""NB-115: temper the delay3 head's probabilities before fusion (review 2026-11-17, rank 4).
 
 The delay3 head is an LR on 53k dims with train accuracy 1.0; the nets are 18-model averages.  One
 scalar T per evaluation unit: delay3 <- normalise(p ** (1 / T)), fitted by NLL on the OTHER units'

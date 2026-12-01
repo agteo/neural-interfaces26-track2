@@ -1,4 +1,4 @@
-"""NB-113: cue-order structure and stream-position audit (Fable review 2026-11-17, rank 2).
+"""NB-113: cue-order structure and stream-position audit (review 2026-11-17, rank 2).
 
 1. Cue order within runs, labels of the train + val splits only (the public test split selects
    nothing): repeat probability P(y_t == y_{t-1}), longest same-class streak, and the fraction of

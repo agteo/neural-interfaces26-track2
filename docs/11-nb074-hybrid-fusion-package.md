@@ -30,4 +30,4 @@ Alignment in `submission.py` matches the training-time code exactly (max diff 0.
 One-window replay with deep copy and per-session reset is deterministic and
 class-balanced (253/252/252); reset restores first-window behaviour. Full Benchopt
 replay is blocked by the missing `benchmark_utils.metrics` (as for NB-045/069). No
-valid held-out score exists. Not submitted; submission is the user's call.
+valid held-out score exists. Not submitted; submission is my call.

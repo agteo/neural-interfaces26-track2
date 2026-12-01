@@ -1,4 +1,4 @@
-"""NB-143 stage 0: smaller re-centering prior (n0) for delay3 on shuffled streams (Fable idea D, 2026-11-20).
+"""NB-143 stage 0: smaller re-centering prior (n0) for delay3 on shuffled streams (review idea D, 2026-11-20).
 
 Basis: sealed sessions are no longer chronological (NB-141).  n0 = 30 (prior weight of the training reference in
 the causal per-session re-centering) was tuned on chronological, drifting streams (NB-038).  In a shuffled stream

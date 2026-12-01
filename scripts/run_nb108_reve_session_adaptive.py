@@ -3,7 +3,7 @@
 NB-107: fine-tuned REVE (stateless, unaligned) collapsed on P04's later sessions (alone 0.34 / 0.35)
 and failed stage 1 (alone 0.491; member vs NB-103 -0.022, known -0.043).  Our nets survive session
 drift mainly through causal AdaBN (NB-081 / NB-083: known +0.035 to +0.045), helped by causal
-Euclidean alignment.  REVE has neither.  Design checked with Fable (2026-11-15).  POST HOC: chosen after
+Euclidean alignment.  REVE has neither.  Design reviewed (2026-11-15).  POST HOC: chosen after
 the NB-107 screen units were seen, so even a pass is weak evidence and must be confirmed with fresh seeds.
 
 Model per window:

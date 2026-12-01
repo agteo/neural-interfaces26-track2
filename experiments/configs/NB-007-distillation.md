@@ -61,7 +61,7 @@ full-state `last.ckpt`.
 ## Outcome
 
 - Status: completed
-- Student checkpoint: `C:\Users\alext\Documents\BCI\r\NB007\...\best.ckpt`
+- Student checkpoint: `C:\BCI\r\NB007\...\best.ckpt`
   (SHA-256 `E46E65AA689AC9530D70EF6F93D16488DBEC39A4CD452F4B641474815CB5008B`)
 - Resume checkpoint: full-state `last.ckpt`, epoch 16 / step 384
 - Teacher: NB-004 CTNet seed 33 (SHA-256
@@ -69,7 +69,7 @@ full-state `last.ckpt`.
 - `test/bal_acc_stream_mean`: `0.2987827659`
 - Other metrics: pooled balanced accuracy `0.2990419567`, accuracy
   `0.2980132401`, macro F1 `0.2868880630`
-- Record: `C:\Users\alext\Documents\BCI\results\NB-007\20261030T015446Z\result.json`
+- Record: `C:\BCI\results\NB-007\20261030T015446Z\result.json`
 
 This is below matched ordinary EEGNet seed 33 (`0.2991852760`) and well below
 CTNet seed 33 (`0.3490490913`). Do not replicate this fixed `T=2.0`, KD-weight

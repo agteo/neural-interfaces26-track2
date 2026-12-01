@@ -53,7 +53,7 @@ Reference NB-087 = `equalise(0.4 covbal + 0.1 ms + 0.5 nets)` (gamma 1, n0 30, r
 - B: LOSO >= ref - 0.01, and known >= ref + 0.02 with >= 3/4 up.
 
 Two related branches (NB-101, NB-102) are tested against one gate, so a single pass is weak evidence.
-A pass goes to the user for a decision (confirmation: the other branch added, and a re-fit with a
+A pass goes to me for a decision (confirmation: the other branch added, and a re-fit with a
 different C), not to packaging.
 
 ## Cost (to be replaced with the measured S0 timing)

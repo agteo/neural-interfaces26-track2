@@ -103,7 +103,7 @@ per-session model copy and be cleared by `reset_state()`.
 ## Commands (run manually)
 
 ```powershell
-$env:TRACK2_DATA_DIR = "C:\Users\alext\Documents\BCI\data"
+$env:TRACK2_DATA_DIR = "C:\BCI\data"
 $env:NEURALBENCH_EXTRACT_CPUS = "1"
 .venv\Scripts\python.exe scripts\cache_oas_covariances.py --out tracks\bci_decoding\outputs\NB-036\oas_cov_run.npz
 .venv\Scripts\python.exe scripts\run_nb036_session_recentering_cv.py

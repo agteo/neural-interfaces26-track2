@@ -27,7 +27,7 @@ Inference-only replay of the staging folder against the public PROTEUS stream
 (`training=False`, run `benchopt_run_2026-11-01_14h59m07`):
 
 ```powershell
-$env:TRACK2_DATA_DIR = "C:\Users\alext\Documents\BCI\data"
+$env:TRACK2_DATA_DIR = "C:\BCI\data"
 $env:NEURALBENCH_EXTRACT_CPUS = "1"
 $env:COMPET_SUBMISSION_DIR = "$PWD\submissions\NB-037-session-recentered"
 benchopt run tracks/bci_decoding -d "BCI[study=dreyer2026proteus]" -s "$PWD\submissions\NB-037-session-recentered\submission.py"
